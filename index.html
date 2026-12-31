@@ -109,6 +109,10 @@ kbd{font:12px Arial;border:1px solid #ffffff54;background:#ffffff15;padding:3px 
 #result small{color:#b5dfd0;letter-spacing:3px}#result strong{display:block;font:700 51px Arial;color:var(--sun);margin-top:13px}#result p{font-size:17px;margin:12px 0 27px}#result div{display:flex;justify-content:center;gap:9px}#result #again{color:#153636;background:var(--sun)}
 @media(max-width:860px),(pointer:coarse){#match #playHint{max-width:53vw;font-size:12px;padding:7px 10px}#scoreboard{gap:8px;padding:8px 12px;font-size:13px}#scoreboard b{font-size:21px}#scoreboard i{padding-left:8px;font-size:12px}#match .out{padding:8px;top:70px}#match #meter{width:47vw}#match .kick{bottom:19%;padding:14px 17px}#match #passBtn{bottom:calc(19% + 54px)}#matchFoot{bottom:8px}#shout{font-size:12px}}
 @media(max-height:490px){#scoreboard{margin-top:6px}#match .out{top:9px}#shout{margin-top:4px}#pad{width:94px;height:94px}#pad i{inset:26px}#result{top:56%;padding:14px}}
+html.rot body{position:fixed;top:0;overflow:hidden;transform:rotate(90deg);transform-origin:0 0}
+html.rot #world{width:100%;height:100%}
+html.rot .sheet{width:min(860px,92vh);max-height:calc(100vw - 24px)}
+html.rot #toast{max-width:84vh}
 </style>
 <canvas id="world"></canvas>
 <div id="hud">
@@ -3611,7 +3615,9 @@ let pad=$('pad')
 pad.onpointerdown=e=>{pad.setPointerCapture(e.pointerId);pad.onpointermove(e)}
 pad.onpointermove=e=>{
  if(!pad.hasPointerCapture(e.pointerId))return
- let b=pad.getBoundingClientRect(),x=e.clientX-b.x-b.width/2,z=e.clientY-b.y-b.height/2,L=Math.max(32,Math.hypot(x,z))
+ let b=pad.getBoundingClientRect(),x,z
+ if(rotated){x=e.clientY-b.y-b.height/2;z=b.x+b.width/2-e.clientX}else{x=e.clientX-b.x-b.width/2;z=e.clientY-b.y-b.height/2}
+ let L=Math.max(32,Math.hypot(x,z))
  stickXY=[x/L,z/L];pad.firstChild.style.transform='translate('+stickXY[0]*32+'px,'+stickXY[1]*32+'px)'
 }
 pad.onlostpointercapture=resetPad
@@ -3948,11 +3954,14 @@ canvas.onpointerdown=e=>{
  if(air){let t=performance.now();if(t-tapTime<300)dist=dist<154?311:dist*.64;tapTime=t}
  canvas.setPointerCapture(e.pointerId);drag={id:e.pointerId,x:e.clientX,y:e.clientY}
 }
+const touchLook=1.8
 canvas.onpointermove=e=>{
  if(document.pointerLockElement||shot!==-1||!$('modal').hidden)return
  if(e.pointerType==='mouse')return
  if(!drag||e.pointerId!==drag.id)return
- look(e.clientX-drag.x,e.clientY-drag.y);drag.x=e.clientX;drag.y=e.clientY
+ let dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.x=e.clientX;drag.y=e.clientY
+ if(rotated){let t=dx;dx=dy;dy=-t}
+ look(dx*touchLook,dy*touchLook)
 }
 canvas.onpointerup=e=>{if(drag?.id===e.pointerId)drag=null}
 document.onmousemove=mouseTurn
@@ -3966,7 +3975,9 @@ document.onpointerlockchange=()=>{
 }
 canvas.onwheel=e=>{if(play.active||shot!==-1)return;if(air)dist=clamp(dist*Math.exp(e.deltaY*.001),42,480);else cameraLength=clamp(cameraLength+e.deltaY*.004,2.25,7.72)}
 let stick=$('stick')
-function stickMove(e){if(!stick.hasPointerCapture(e.pointerId))return;let b=stick.getBoundingClientRect(),x=e.clientX-b.x-50,y=e.clientY-b.y-50,q=Math.max(32,Math.hypot(x,y));joy=[x/q,y/q];stick.firstElementChild.style.transform='translate('+joy[0]*32+'px,'+joy[1]*32+'px)'}
+function stickMove(e){if(!stick.hasPointerCapture(e.pointerId))return;let b=stick.getBoundingClientRect(),x,y
+ if(rotated){x=e.clientY-b.y-b.height/2;y=b.x+b.width/2-e.clientX}else{x=e.clientX-b.x-b.width/2;y=e.clientY-b.y-b.height/2}
+ let q=Math.max(32,Math.hypot(x,y));joy=[x/q,y/q];stick.firstElementChild.style.transform='translate('+joy[0]*32+'px,'+joy[1]*32+'px)'}
 stick.onpointerdown=e=>{stick.setPointerCapture(e.pointerId);stickMove(e)};stick.onpointermove=stickMove;stick.onlostpointercapture=()=>{joy=[0,0];stick.firstElementChild.style.transform=''}
 let resolution=1,timeSum=0,samples=0,skipUntil=0
 try{let v=localStorage.getItem('hzQuality42');if(['0','1','2'].includes(v))quality=Number(v)}catch{}
@@ -3980,10 +3991,19 @@ function setQuality(k,save=true){
  toast('画质 · '+qualityNames[k]+'　L 切换')}
 }
 $('quality').onclick=()=>setQuality((quality+1)%3)
+let rotated=false
+function fitTurn(){
+ const on=matchMedia('(pointer:coarse)').matches&&innerHeight>innerWidth
+ rotated=on;document.documentElement.classList.toggle('rot',on)
+ const b=document.body.style
+ b.width=on?innerHeight+'px':'';b.height=on?innerWidth+'px':'';b.left=on?innerWidth+'px':''
+ resize()
+}
 function resize(){
- camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();redraw=true
- let scale=Math.min(devicePixelRatio,[1,1.15,1.5][quality],Math.sqrt([970000,1690000,2770000][quality]/innerWidth/innerHeight))*resolution
- renderer.setPixelRatio(scale);renderer.setSize(innerWidth,innerHeight,false)
+ let W=rotated?innerHeight:innerWidth,H=rotated?innerWidth:innerHeight
+ camera.aspect=W/H;camera.updateProjectionMatrix();redraw=true
+ let scale=Math.min(devicePixelRatio,[1,1.15,1.5][quality],Math.sqrt([970000,1690000,2770000][quality]/W/H))*resolution
+ renderer.setPixelRatio(scale);renderer.setSize(W,H,false)
 }
 function tune(t,ms){
  if(quality===2||t<skipUntil||ms>210||ms<=0||document.hidden)return
@@ -3993,7 +4013,7 @@ function tune(t,ms){
  let value=mean>27?Math.max(.64,resolution-.12):mean<17.8?Math.min(1,resolution+.06):resolution
  if(Math.abs(value-resolution)>.02){resolution=value;resize();skipUntil=t+1900}
 }
-onresize=resize
+onresize=fitTurn
 let last=0,checkTime=-100
 function loop(t){
  let dt=Math.min((t-last)*.001,.08);if($('modal').hidden)tune(t,t-last);last=t
@@ -4273,7 +4293,7 @@ const cannon=(()=>{
 
 async function start(){
  await Promise.all(Object.entries(sources).map(async ([key,v])=>{let img=new Image();img.src=v;await img.decode();maps[key]=makeMap(img)}))
- resize();build();indexWorld();buildHero();protectAvatar();play.init();jump(0,true);loop(0);$('loader').hidden=true;toast('当前画质 · '+qualityNames[quality]+'　按 L 切换画质')
+ fitTurn();build();indexWorld();buildHero();protectAvatar();play.init();jump(0,true);loop(0);$('loader').hidden=true;toast('当前画质 · '+qualityNames[quality]+'　按 L 切换画质')
  console.log('Ready',JSON.stringify(renderer.info.render),stops.map(p=>check(p[3],p[4])).join(','))
 }
 start().catch(e=>{console.error(e);$('status').innerText=e.message})
