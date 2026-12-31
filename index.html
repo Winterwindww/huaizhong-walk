@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover"><title>淮中漫步 4.9 · 江苏省淮阴中学</title>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover"><title>淮中漫步 5.0 · 江苏省淮阴中学</title>
 <style>
 *{box-sizing:border-box}body{margin:0;overflow:hidden;background:#c9dced;font:14px "Microsoft YaHei",sans-serif;color:#fff;user-select:none;touch-action:none}
 canvas{display:block}#world{width:100vw;height:100dvh;cursor:crosshair}
@@ -119,7 +119,7 @@ html.rot #toast{max-width:84vh}
 <canvas id="world"></canvas>
 <div id="hud">
  <div class="top">
- <div class="brand"><svg viewBox="0 0 54 54"><path d="M4 44h46M2 48h50M5 40V21h12v19M37 40V21h12v19M3 21l5-5h9M51 21l-5-5h-9M15 16 27 7l12 9H15m5 2v22m14 0V18m-10 22V30h6v10M9 26h4m-4 5h4m-4 5h4m28-10h4m-4 5h4m-4 5h4"/><circle cx="27" cy="23" r="3.4"/></svg><div><div class="title">淮中漫步</div><div class="sub">解放东路本部 · 4.9</div></div></div>
+ <div class="brand"><svg viewBox="0 0 54 54"><path d="M4 44h46M2 48h50M5 40V21h12v19M37 40V21h12v19M3 21l5-5h9M51 21l-5-5h-9M15 16 27 7l12 9H15m5 2v22m14 0V18m-10 22V30h6v10M9 26h4m-4 5h4m-4 5h4m28-10h4m-4 5h4m-4 5h4"/><circle cx="27" cy="23" r="3.4"/></svg><div><div class="title">淮中漫步</div><div class="sub">解放东路本部 · 5.0</div></div></div>
  <div class="bar glass"><button id="quality" title="切换流畅、均衡、高清 L">流畅</button><i></i><button id="tod" title="切换时段 T"></button><i></i><button id="camera" title="切换视角 V"></button><i></i><button id="snap" title="保存无界面照片 P"></button><button id="full" title="全屏"></button><button id="info" title="操作说明"></button></div>
  </div>
  <button id="miniBox" class="glass" title="打开校园地图"><canvas id="mini" width="416" height="300"></canvas><div class="loc"><span id="pin"></span><span id="where">学校正门</span><small id="total"></small></div></button>
@@ -134,7 +134,7 @@ html.rot #toast{max-width:84vh}
 <select id="side" aria-label="教学楼"><option value="0">10 高一教学楼</option><option value="1">11 高二教学楼</option></select>
 <select id="level" aria-label="楼层"><option value="0">一楼</option><option value="1">二楼</option><option value="2">三楼</option><option value="3">四楼</option><option value="4">五楼</option></select>
 <button id="hoops">篮球场 · 投篮</button><button id="pitchGo">足球场 · 3 对 3</button><button id="room">进教室</button><button id="steps">一楼楼梯口</button><button id="lib">新馆中庭</button><button id="history">校史馆入口</button><button id="garden">淮中赋</button><button id="robots">老馆 · 2F 机器人</button><button id="arts">艺术楼门厅</button><button id="pc">11 号楼 · 5F 机房一</button><button id="pc2">5F 机房二</button><button id="music">排练室</button><button id="gallery9">美术教室</button><button id="lobby9">艺术楼外台阶</button><button id="hall9">报告厅内</button><button id="flightHall">老馆 · 3F 航空展厅</button><button id="gymStairs">体育馆外梯</button><button id="badminton">体育馆 · 2F 羽毛球</button></section><section id="checkshots"><b>实景对照</b></section><div id="panel"><canvas id="plan" width="900" height="900"></canvas><div id="places"></div></div><footer>依据<a href="https://www.huaizhong.com.cn/index.php?a=show&c=index&catid=91&id=378&m=content" target="_blank" rel="noopener">校方实景</a>和<a href="https://www.huaizhong.com.cn/index.php?a=show&c=index&catid=77&id=676&m=content" target="_blank" rel="noopener">公开课照片</a>近似复原。楼间距、房间编号和陈设按照片及俯瞰图近似设计，不能用于现实导航。</footer></div>
-<div id="guide" hidden><h2>漫步指南</h2><p>淮安市解放东路 99 号 · 校园漫游 4.9</p>
+<div id="guide" hidden><h2>漫步指南</h2><p>淮安市解放东路 99 号 · 校园漫游 5.0</p>
 <b>步行</b>　W A S D 或方向键移动，按住 Shift 奔跑，按空格跳跃。移动鼠标即可转向，单击画面可锁定鼠标并连续转身。按 Esc 释放鼠标并暂停转向，再次单击画面恢复。<br>
 <b>角色</b>　默认第一人称，按 V 切换第三人称。滚轮调节跟随距离，靠墙时镜头自动收近，转向时保留第三人称。<br>
 <b>飞行</b>　F 起飞或降落。起飞时默认第一人称，人物会完全隐藏。按 V 可在空中切换视角，再次按 F 直接下落，WASD 可调整落点。空格或 E 上升，Q 下降，WASD 水平飞行，Shift 加速。在室内起飞会移至室外。B 单独切换全校俯瞰。<br>
@@ -4008,12 +4008,16 @@ function setQuality(k,save=true){
 }
 // 多指操作时浏览器可能不再派发合成 click（按住摇杆再点跳跃等），触屏按钮改为按下即响应。
 const tapSkip=new Set(['up','down','kickBtn','passBtn'])
-$('hud').addEventListener('pointerdown',e=>{
- if(e.pointerType==='mouse')return
+function hudTap(e){
+ if(e.type==='pointerdown'&&e.pointerType==='mouse')return
  const b=e.target.closest&&e.target.closest('button')
  if(!b||tapSkip.has(b.id)||typeof b.onclick!=='function')return
- b.__tapAt=performance.now();e.preventDefault();b.onclick.call(b,e)
-},true)
+ const now=performance.now()
+ if(b.__tapAt&&now-b.__tapAt<500)return
+ b.__tapAt=now;e.preventDefault();b.onclick.call(b,e)
+}
+$('hud').addEventListener('pointerdown',hudTap,true)
+$('hud').addEventListener('touchstart',hudTap,{capture:true,passive:false})
 $('hud').addEventListener('click',e=>{
  const b=e.target.closest&&e.target.closest('button')
  if(b&&b.__tapAt&&performance.now()-b.__tapAt<900){b.__tapAt=0;e.preventDefault();e.stopPropagation()}
