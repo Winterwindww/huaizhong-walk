@@ -113,6 +113,8 @@ html.rot body{position:fixed;top:0;overflow:hidden;transform:rotate(90deg);trans
 html.rot #world{width:100%;height:100%}
 html.rot .sheet{width:min(860px,92vh);max-height:calc(100vw - 24px)}
 html.rot #toast{max-width:84vh}
+#pace{display:none;position:absolute;top:var(--gap);left:50%;transform:translateX(-50%);padding:10px 17px;border-radius:16px;font-weight:600;letter-spacing:1px}
+@media(pointer:coarse){#stick{display:none}#pace{display:flex}}
 </style>
 <canvas id="world"></canvas>
 <div id="hud">
@@ -121,6 +123,7 @@ html.rot #toast{max-width:84vh}
  <div class="bar glass"><button id="quality" title="切换流畅、均衡、高清 L">流畅</button><i></i><button id="tod" title="切换时段 T"></button><i></i><button id="camera" title="切换视角 V"></button><i></i><button id="snap" title="保存无界面照片 P"></button><button id="full" title="全屏"></button><button id="info" title="操作说明"></button></div>
  </div>
  <button id="miniBox" class="glass" title="打开校园地图"><canvas id="mini" width="416" height="300"></canvas><div class="loc"><span id="pin"></span><span id="where">学校正门</span><small id="total"></small></div></button>
+ <button id="pace" class="glass" title="切换走路 / 奔跑速度">走路</button>
  <div id="stick"><div></div></div><div class="help" id="hints"></div>
  <div id="vertical" hidden><button id="leap" title="跳跃（空格）">跳跃</button><button id="up">上升</button><button id="down">下降</button></div><div id="aimRing" hidden><svg viewBox="0 0 38 38"><circle cx="19" cy="19" r="12"/><circle cx="19" cy="19" r="1.5" fill="currentColor"/><path d="M19 1v9m0 18v9M1 19h9m18 0h9"/></svg><span id="aimName">瞄准建筑</span></div>
  <div id="gunPanel" class="glass" hidden><button id="shoot"><span id="shootWord">开炮</span><kbd>J</kbd></button><button id="restore">复原 <kbd>R</kbd></button><button id="gunSound">音效开</button></div>
@@ -3139,7 +3142,7 @@ function walk(dt){
 
  if(!air&&onRoof&&!jumping&&below(player.x,player.z,player.y+.08)<player.y-.48){onRoof=false;falling=true;return}
  let u=(key.KeyD||key.ArrowRight?1:0)-(key.KeyA||key.ArrowLeft?1:0)+joy[0],v=(key.KeyW||key.ArrowUp?1:0)-(key.KeyS||key.ArrowDown?1:0)-joy[1]
- let fast=key.ShiftLeft||key.ShiftRight||Math.hypot(...joy)>.9,inside=zoneAt(player.x,player.z,player.y)
+ let fast=key.ShiftLeft||key.ShiftRight||(Math.hypot(...joy)>.9&&(runMode||flyMode||air)),inside=zoneAt(player.x,player.z,player.y)
  let pace=air?dist*.55:flyMode?(fast?53:21):inside?(fast?9.8:4.96):(fast?17.6:7.15)
  let r=air?az:yaw,speed=pace*dt/Math.max(1,Math.hypot(u,v)),dx=(u*cos(r)-v*sin(r))*speed,dz=(-v*cos(r)-u*sin(r))*speed
  if(air){focus.x=clamp(focus.x+dx,-164,164);focus.z=clamp(focus.z+dz,-224,104);return}
@@ -3928,8 +3931,8 @@ onkeydown=e=>{
  if(k=='KeyC')seeShot(shot+1);if(k=='KeyF')fly();if(k=='KeyV')viewSwitch();if(k=='KeyB')overview();if(k=='Home'){e.preventDefault();jump(0)};if(k=='KeyT')$('tod').click();if(k=='KeyP')$('snap').click()
  if(k==='KeyL'&&!e.repeat)setQuality((quality+1)%3);if(k=='KeyH')$('hud').hidden=!$('hud').hidden
 }
-onkeyup=e=>{key[e.code]=false;if(play.active)play.up(e.code)};canvas.onpointercancel=()=>drag=null
-onblur=()=>{releaseLook();if(play.active)play.blur();key={};drag=null;joy=[0,0];upTap=0}
+onkeyup=e=>{key[e.code]=false;if(play.active)play.up(e.code)};canvas.onpointercancel=()=>{drag=null;joyStop()}
+onblur=()=>{releaseLook();if(play.active)play.blur();key={};drag=null;joyStop();joy=[0,0];upTap=0}
 function look(x,y){
  if(shot>=0||play.active||!Number.isFinite(x+y))return
  if(air){az-=x*.004;elev=clamp(elev+y*.0035,.24,1.53)}
@@ -3952,18 +3955,22 @@ canvas.onpointerdown=e=>{
  return
  }
  if(air){let t=performance.now();if(t-tapTime<300)dist=dist<154?311:dist*.64;tapTime=t}
- canvas.setPointerCapture(e.pointerId);drag={id:e.pointerId,x:e.clientX,y:e.clientY}
+ canvas.setPointerCapture(e.pointerId)
+ let pt=appPt(e),W=rotated?innerHeight:innerWidth
+ if(joyId===null&&!drag&&pt.x<W*.42){joyStart(e,pt);return}
+ drag={id:e.pointerId,x:e.clientX,y:e.clientY}
 }
-const touchLook=1.8
+const touchLook=3
 canvas.onpointermove=e=>{
  if(document.pointerLockElement||shot!==-1||!$('modal').hidden)return
  if(e.pointerType==='mouse')return
+ if(e.pointerId===joyId){joyMove(e);return}
  if(!drag||e.pointerId!==drag.id)return
  let dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.x=e.clientX;drag.y=e.clientY
  if(rotated){let t=dx;dx=dy;dy=-t}
  look(dx*touchLook,dy*touchLook)
 }
-canvas.onpointerup=e=>{if(drag?.id===e.pointerId)drag=null}
+canvas.onpointerup=e=>{if(e.pointerId===joyId)joyStop();if(drag?.id===e.pointerId)drag=null}
 document.onmousemove=mouseTurn
 document.onpointerlockchange=()=>{
  releaseLook();lockSince=performance.now()
@@ -3975,10 +3982,19 @@ document.onpointerlockchange=()=>{
 }
 canvas.onwheel=e=>{if(play.active||shot!==-1)return;if(air)dist=clamp(dist*Math.exp(e.deltaY*.001),42,480);else cameraLength=clamp(cameraLength+e.deltaY*.004,2.25,7.72)}
 let stick=$('stick')
-function stickMove(e){if(!stick.hasPointerCapture(e.pointerId))return;let b=stick.getBoundingClientRect(),x,y
- if(rotated){x=e.clientY-b.y-b.height/2;y=b.x+b.width/2-e.clientX}else{x=e.clientX-b.x-b.width/2;y=e.clientY-b.y-b.height/2}
- let q=Math.max(32,Math.hypot(x,y));joy=[x/q,y/q];stick.firstElementChild.style.transform='translate('+joy[0]*32+'px,'+joy[1]*32+'px)'}
-stick.onpointerdown=e=>{stick.setPointerCapture(e.pointerId);stickMove(e)};stick.onpointermove=stickMove;stick.onlostpointercapture=()=>{joy=[0,0];stick.firstElementChild.style.transform=''}
+let joyId=null,joyOx=0,joyOy=0
+function appPt(e){return rotated?{x:e.clientY,y:innerWidth-e.clientX}:{x:e.clientX,y:e.clientY}}
+// 浮动摇杆：在屏幕左侧按下即在指尖位置生成，松手消失。
+function joyMove(e){
+ const p=appPt(e),x=p.x-joyOx,y=p.y-joyOy,q=Math.max(32,Math.hypot(x,y));joy=[x/q,y/q]
+ stick.firstElementChild.style.transform='translate('+joy[0]*32+'px,'+joy[1]*32+'px)'
+}
+function joyStart(e,pt){
+ joyId=e.pointerId;joyOx=pt.x;joyOy=pt.y
+ stick.style.left=(pt.x-50)+'px';stick.style.top=(pt.y-50)+'px';stick.style.bottom='auto';stick.style.display='block'
+ joyMove(e)
+}
+function joyStop(){if(joyId===null)return;joyId=null;joy=[0,0];stick.style.display='none';stick.firstElementChild.style.transform=''}
 let resolution=1,timeSum=0,samples=0,skipUntil=0
 try{let v=localStorage.getItem('hzQuality42');if(['0','1','2'].includes(v))quality=Number(v)}catch{}
 const qualityNames=['流畅','均衡','高清']
@@ -3990,6 +4006,8 @@ function setQuality(k,save=true){
  if(save){try{localStorage.setItem('hzQuality42',k)}catch{}
  toast('画质 · '+qualityNames[k]+'　L 切换')}
 }
+let runMode=false
+$('pace').onclick=()=>{runMode=!runMode;$('pace').innerText=runMode?'奔跑':'走路';toast('移动速度 · '+(runMode?'奔跑':'走路'))}
 $('quality').onclick=()=>setQuality((quality+1)%3)
 let rotated=false
 function fitTurn(){
