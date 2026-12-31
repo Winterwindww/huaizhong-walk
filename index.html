@@ -3957,8 +3957,8 @@ canvas.onpointerdown=e=>{
  if(air){let t=performance.now();if(t-tapTime<300)dist=dist<154?311:dist*.64;tapTime=t}
  canvas.setPointerCapture(e.pointerId)
  let pt=appPt(e),W=rotated?innerHeight:innerWidth
- if(joyId===null&&!drag&&pt.x<W*.42){joyStart(e,pt);return}
- drag={id:e.pointerId,x:e.clientX,y:e.clientY}
+ if(pt.x<W*.5){if(joyId===null)joyStart(e,pt);return}
+ if(drag===null)drag={id:e.pointerId,x:e.clientX,y:e.clientY}
 }
 const touchLook=3
 canvas.onpointermove=e=>{
@@ -4006,6 +4006,18 @@ function setQuality(k,save=true){
  if(save){try{localStorage.setItem('hzQuality42',k)}catch{}
  toast('画质 · '+qualityNames[k]+'　L 切换')}
 }
+// 多指操作时浏览器可能不再派发合成 click（按住摇杆再点跳跃等），触屏按钮改为按下即响应。
+const tapSkip=new Set(['up','down','kickBtn','passBtn'])
+$('hud').addEventListener('pointerdown',e=>{
+ if(e.pointerType==='mouse')return
+ const b=e.target.closest&&e.target.closest('button')
+ if(!b||tapSkip.has(b.id)||typeof b.onclick!=='function')return
+ b.__tapAt=performance.now();e.preventDefault();b.onclick.call(b,e)
+},true)
+$('hud').addEventListener('click',e=>{
+ const b=e.target.closest&&e.target.closest('button')
+ if(b&&b.__tapAt&&performance.now()-b.__tapAt<900){b.__tapAt=0;e.preventDefault();e.stopPropagation()}
+},true)
 let runMode=false
 $('pace').onclick=()=>{runMode=!runMode;$('pace').innerText=runMode?'奔跑':'走路';toast('移动速度 · '+(runMode?'奔跑':'走路'))}
 $('quality').onclick=()=>setQuality((quality+1)%3)
