@@ -199,6 +199,14 @@ html.rot #match.chase #tracker18{width:min(28%,42vw)}
 #welcome22 b{color:#ffda8d}
 #welcome22 button{margin:auto;background:#ffda8d;color:#143134;font-size:16px;font-weight:bold;border-radius:28px;width:154px;height:43px}
 #welcome22 button:hover{background:#ffebbc}
+#doorEgg{position:fixed;inset:0;z-index:30;background:#11253585;backdrop-filter:blur(9px);display:grid;place-items:center}
+#doorEgg[hidden]{display:none}
+#doorEgg .eggSheet{width:min(580px,90vw);background:#faf9f2;color:#20383c;border-radius:24px;padding:28px 30px;display:flex;flex-direction:column;gap:14px;box-shadow:0 16px 80px #12272f66}
+#doorEgg h2{font:bold 27px SimSun,serif;margin:0;letter-spacing:2px}
+#doorEgg p{margin:0;font-size:15px;line-height:1.75}
+#doorEgg a{color:#0b6e62;font-weight:700;word-break:break-all;text-decoration:underline}
+#doorEgg button{align-self:flex-end;padding:10px 24px;border-radius:16px;background:#123d3a;color:#fff;font-weight:700;font-size:15px}
+html.rot #doorEgg .eggSheet{width:min(580px,86vh);max-height:calc(100vw - 28px);overflow:auto}
 </style>
 <canvas id="world"></canvas>
 <div id="hud">
@@ -214,6 +222,13 @@ html.rot #match.chase #tracker18{width:min(28%,42vw)}
  <div class="actions"><button id="cannon" class="glass" title="装备或收起加农炮 G"><svg viewBox="0 0 24 24"><path d="M5 13 3 8l15-6 3 7-9 4M16 3l3 7M3 21h17l-7-6"/><circle cx="8" cy="16" r="5"/><circle cx="8" cy="16" r="1"/></svg><span id="cannonTitle">加农炮</span><kbd>G</kbd></button><button id="over" class="glass"></button><button class="glass" id="fly"></button><button class="glass" id="map"></button></div>
  <div id="compare" class="glass" hidden><button id="prevShot" title="上一景"></button><span id="angle"></span><button id="nextShot" title="下一景"></button><a id="original" target="_blank" rel="noopener">校方原图 ↗</a><button id="backShot">返回</button></div><button id="invite" hidden></button><div id="toast"></div><div id="cross"></div>
 </div>
+<div id="doorEgg" hidden><section class="eggSheet">
+ <h2>十年人间 · 门</h2>
+ <p>高三（1）楼 106 教室最边上的这扇门一直关着。凑近看，门板上被人涂得乱七八糟，其间藏着一个网址——</p>
+ <p><a id="doorEggLink" target="_blank" rel="noopener" href="https://winterwindww.github.io/2026/12/07/%E5%8D%81%E5%B9%B4%E4%BA%BA%E9%97%B4%20%C2%B7%20%E9%97%A8/">https://winterwindww.github.io/2026/12/07/十年人间 · 门/</a></p>
+ <p style="color:#5d6f6c;font-size:13px">点击链接可以打开那篇文章</p>
+ <button id="doorEggClose">知道了</button>
+</section></div>
 <div id="modal" hidden><section class="sheet"><button id="close" aria-label="关闭"></button><div id="directory"><h2>校园地图</h2><p id="progress"></p><section class="inside"><b>快速前往</b>
 <select id="side" aria-label="教学楼"><option value="0">10 高一教学楼</option><option value="1">11 高二教学楼</option></select>
 <select id="level" aria-label="楼层"><option value="0">一楼</option><option value="1">二楼</option><option value="2">三楼</option><option value="3">四楼</option><option value="4">五楼</option></select>
@@ -1380,6 +1395,21 @@ function graphics(){
  },true)
 }
 const doorSpan=w=>w*.92
+// 一楼的「门」：贴着满门涂鸦，门板常年关着。
+function closedGraffitiDoor29(x,y,z,w0=1.69,h=2.829){
+ const w=doorSpan(w0),delta=(w0-w)/2
+ for(let s of [-1,1]){
+  box(x+s*(w+delta)/2,y+h/2,z,delta+.118,h,.246,0x815538)
+  bounds(x+s*(w+delta)/2,z,delta+.121,.36,y,y+h)
+  box(x+s*w/2,y+h/2,z,.062,h,.31,0x556062)
+ }
+ box(x,y+h,z,w0+.11,.125,.34,STEEL)
+ bounds(x,z,w,.3,y,y+h)
+ box(x,y+h/2,z,w,h,.07,0x9a6a45)
+ plane(x,y+h/2,z+.041,w+.02,h-.03,'doorGraffiti',0)
+ box(x-w/2+.17,y+1.03,z+.078,.07,.19,.05,0xd8cdb6)
+ box(x-w/2+.17,y+1.03,z-.078,.07,.19,.05,0xd8cdb6)
+}
 function doorway(x,y,z,original,h,face=1){
  const w=doorSpan(original),delta=(original-w)/2
  for(let s of [-1,1]){
@@ -1714,7 +1744,8 @@ function seniorWing(){
  for(let f of [-1,1]){
  solid(c+f*(width/2-.132),y+1.432,-20,.265,2.864,.216,WHITE)
  solid(c+f*offset,y+3.285,-20,1.953,.87,.211,WHITE)
- doorway(c+f*offset,y,-20,1.69,2.829,-1)
+ if(n===0&&k===5&&f===1)closedGraffitiDoor29(c+f*offset,y,-20)
+ else doorway(c+f*offset,y,-20,1.69,2.829,-1)
  }
  box(c,y+2.78,-20.168,1.835,.432,.11,0x24565d)
  label(room,c,y+2.78,-20.232,1.766,.388,'#fff9dc',PI,'Microsoft YaHei','#24565d')
@@ -2974,8 +3005,42 @@ function bamboo(){
  bench(68+2.46*f,-38,-f*PI/2)
  }
 }
+function doorGraffitiMap(){
+ boardMap('doorGraffiti',768,1380,(c,w,h)=>{
+  let g=c.createLinearGradient(0,0,w,0);g.addColorStop(0,'#8d5f3b');g.addColorStop(.5,'#a8774c');g.addColorStop(1,'#875834')
+  c.fillStyle=g;c.fillRect(0,0,w,h)
+  for(let i=0;i<85;i++){c.strokeStyle='rgba(58,34,16,'+(.04+ran()*.09)+')';c.lineWidth=1+ran()*2.2;c.beginPath();let x=ran()*w;c.moveTo(x,0);c.bezierCurveTo(x+(ran()-.5)*16,h*.3,x+(ran()-.5)*16,h*.7,x+(ran()-.5)*12,h);c.stroke()}
+  c.strokeStyle='rgba(48,26,12,.32)';c.lineWidth=9;c.strokeRect(44,52,w-88,h*.30);c.strokeRect(44,h*.34,w-88,h*.60)
+  const cols=['#1b1a1f','#1d2f63','#213e8e','#a82328','#f4efe2','#155041','#d99a2b','#5b3a8d','#e2477a','#e8e1cf']
+  // 满门乱涂的笔迹：波浪线、圈圈、折线、螺旋，不写可读的字
+  for(let k=0;k<150;k++){
+   let x=18+ran()*(w-40),y=26+ran()*(h-50),a=(ran()-.5)*.75,col=cols[Math.floor(ran()*cols.length)],s=10+ran()*26,kind=Math.floor(ran()*5)
+   c.save();c.translate(x,y);c.rotate(a);c.globalAlpha=.35+ran()*.5;c.strokeStyle=col;c.lineWidth=1.2+ran()*2.6;c.lineCap='round';c.lineJoin='round'
+   c.beginPath()
+   if(kind===0){let len=s*(1.6+ran()*3.6),xx=0;c.moveTo(xx,0);while(xx<len){xx+=5+ran()*4;c.lineTo(xx,sin(xx*.28+k)*s*.22+(ran()-.5)*s*.3)}}
+   else if(kind===1){let R=s*(.5+ran()*.7);c.arc(0,0,R,ran()*TAU,ran()*TAU+3+ran()*5)}
+   else if(kind===2){let len=s*(1.3+ran()*2.2),xx=0,ht=s*.42;c.moveTo(0,0);while(xx<len){xx+=s*.36;c.lineTo(xx,(Math.round(xx/(s*.36))%2?ht:-ht)*.9)}}
+   else if(kind===3){let R=s*.28,turns=2+ran()*3;for(let t=0;t<turns*TAU;t+=.3){let r=R*t/(turns*TAU);t?c.lineTo(cos(t)*r,sin(t)*r):c.moveTo(r,0)}}
+   else {let len=s*(1.2+ran()*2.2),xx=0;c.moveTo(0,0);while(xx<len){xx+=7+ran()*6;c.quadraticCurveTo(xx-4,sin(xx*.4+k)*s*.35,xx,(ran()-.5)*s*.5)}}
+   c.stroke();c.restore()
+  }
+  const heart=(x,y,s,col,rot=0)=>{c.save();c.translate(x,y);c.rotate(rot);c.globalAlpha=.82;c.fillStyle=col;c.beginPath();c.moveTo(0,s*.4);c.bezierCurveTo(-s*1.25,-s*.35,-s*.4,-s*1.15,0,-s*.38);c.bezierCurveTo(s*.4,-s*1.15,s*1.25,-s*.35,0,s*.4);c.fill();c.restore()}
+  const star=(x,y,s,col)=>{c.save();c.translate(x,y);c.globalAlpha=.82;c.strokeStyle=col;c.lineWidth=3;c.beginPath();for(let i=0;i<10;i++){let r=i%2?s*.42:s,R=i*PI/5;i?c.lineTo(sin(R)*r,-cos(R)*r):c.moveTo(sin(R)*r,-cos(R)*r)}c.closePath();c.stroke();c.restore()}
+  const smile=(x,y,r,col)=>{c.save();c.globalAlpha=.82;c.strokeStyle=col;c.lineWidth=4;c.beginPath();c.arc(x,y,r,0,TAU);c.stroke();c.beginPath();c.arc(x-r*.34,y-r*.2,r*.11,0,TAU);c.moveTo(x+r*.45,y-r*.2);c.arc(x+r*.34,y-r*.2,r*.11,0,TAU);c.stroke();c.beginPath();c.arc(x,y+r*.08,r*.5,.22,PI-.22);c.stroke();c.restore()}
+  const arrow=(x,y,s,col,rot=0)=>{c.save();c.translate(x,y);c.rotate(rot);c.globalAlpha=.72;c.strokeStyle=col;c.lineWidth=4;c.lineCap='round';c.beginPath();c.moveTo(0,0);c.quadraticCurveTo(s*.6,-s*.35,s*1.2,0);c.stroke();c.beginPath();c.moveTo(s*.9,-s*.26);c.lineTo(s*1.2,0);c.lineTo(s*.86,s*.2);c.stroke();c.restore()}
+  heart(108,250,17,'#b3262b',-.2);heart(660,470,15,'#e2477a',.16);heart(120,940,14,'#f4efe2',.1);heart(640,1120,18,'#b3262b',-.12);heart(300,1330,13,'#e2477a',.2);heart(510,760,20,'#b3262b',.25);heart(230,430,12,'#e2477a',-.15)
+  star(660,92,17,'#f1d98a');star(92,560,14,'#f1d98a');star(690,720,12,'#f4efe2');star(96,1180,13,'#d99a2b');star(400,970,16,'#e2477a');star(560,130,14,'#f1d98a')
+  smile(668,330,22,'#1b1a1f');smile(116,700,19,'#f4efe2');smile(600,920,17,'#213e8e');smile(370,600,25,'#d99a2b')
+  arrow(260,880,54,'#f4efe2',-.25);arrow(470,1160,60,'#f1d98a',.2);arrow(300,180,44,'#213e8e',.12)
+  // 几个随手画的大圈与涂抹块
+  c.save();c.globalAlpha=.28;c.strokeStyle='#f4efe2';c.lineWidth=7;c.beginPath();c.ellipse(384,520,150,90,.1,0,TAU);c.stroke();c.restore()
+  c.save();c.globalAlpha=.22;c.fillStyle='#e2477a';c.beginPath();c.roundRect(520,600,150,60,20);c.fill();c.restore()
+  c.save();c.globalAlpha=.2;c.fillStyle='#213e8e';c.beginPath();c.roundRect(90,1010,160,70,18);c.fill();c.restore()
+  c.globalAlpha=.32;c.fillStyle='#2a1f1a';c.fillRect(0,h-16,w,16)
+ })
+}
 function interiors(){
- graphics();artMaps()
+ graphics();artMaps();doorGraffitiMap()
  boardMap('net',1024,128,(c,w,h)=>{c.fillStyle='#25304a';for(let i=0;i<w;i+=8)c.fillRect(i,0,1.4,h);for(let i=0;i<h;i+=8)c.fillRect(0,i,w,1.4)})
  materials.net.alphaTest=.23
  boardMap('desktop',512,288,(c,w,h)=>{
@@ -3692,6 +3757,38 @@ function ball(orange){
 }
 const friends29=[]
 let paperBall29,friendFocus29=null,asked29=false,pcRoom32
+const cookieGeo29=new T.CylinderGeometry(.5,.5,1,20)
+function addCookie29(parent,x,y,z,s=1){
+ let g=joint(parent,x,y,z);g.scale.setScalar(s);g.rotation.x=-1.3
+ shape(g,cookieGeo29,0xc8914c,0,0,0,.158,.026,.158)
+ for(let [cx,cz,r] of [[.052,.03,.034],[-.038,.052,.03],[.022,-.045,.032],[-.062,-.032,.026],[.066,-.036,.024],[0,.002,.03],[.01,.07,.02]])
+ oval(g,cx,.015,cz,r,.012,r*.95,0x452817)
+ for(let [cx,cz,r] of [[.03,-.02,.03],[-.03,.01,.026],[.02,.04,.024]])
+ oval(g,cx,-.015,cz,r,.01,r*.95,0x452817)
+ return g
+}
+function cookieBoxFront29(){
+ return paint(320,210,(c,w,h)=>{
+ const r=26;c.fillStyle='#d92b2e';c.beginPath();c.roundRect(0,0,w,h,r);c.fill()
+ c.strokeStyle='#f7cf4a';c.lineWidth=10;c.beginPath();c.roundRect(10,10,w-20,h-20,r);c.stroke()
+ c.fillStyle='#ffe27a';c.textAlign='center';c.textBaseline='middle';c.font='bold 112px Microsoft YaHei'
+ c.fillText('趣多多',w/2+6,h*.46)
+ c.font='bold 26px Microsoft YaHei';c.fillStyle='#ffe9b0';c.fillText('香脆曲奇',w/2,h*.84)
+ for(let [cx,cy] of [[54,44],[268,170],[268,40]]){
+ c.fillStyle='#f0b45a';c.beginPath();c.arc(cx,cy,17,0,TAU);c.fill()
+ for(let k=0;k<4;k++){c.fillStyle='#4a2a16';c.beginPath();c.arc(cx+cos(k*1.7)*8,cy+sin(k*1.7)*6,3.2,0,TAU);c.fill()}
+ }
+ })
+}
+function addCookieBox29(parent){
+ let g=joint(parent,0,-.335,.1);g.rotation.x=1.0
+ cube(g,0,0,0,.235,.155,.066,0xd92b2e)
+ cube(g,0,.079,0,.238,.012,.069,0xf2c230)
+ let face=new T.Mesh(PL,new T.MeshBasicMaterial({map:cookieBoxFront29()}))
+ face.scale.set(.232,.152,1);face.position.z=.034;g.add(face)
+ let back=face.clone();back.rotation.y=PI;back.position.z=-.034;g.add(back)
+ return g
+}
 function schoolFriends29(){
  let school=spaces.find(q=>q.owner.id==='senior')
  function addFriend(name,number,x,z,a,scale,talk){
@@ -3745,14 +3842,18 @@ function schoolFriends29(){
  }
  pcRoom32=spaces.find(q=>q.owner.id==='westLab').rooms.find(r=>r.room==='机房一')
  addFriend('薛老师',0,79.35,27.62,1.69,1.05,'来啦？先把程序保存好，再试着运行一下。')
- addFriend('果冻',22,25.75,-18.34,PI/2,1,'嗨，来啦！接得住吗？')
- addFriend('？',22,28.03,-18.34,-PI/2,.94,'你好呀！要不要一起玩？')
+ addFriend('果冻',22,25.75,-18.34,PI/2,1,'要来一块趣多多吗？')
+ addFriend('？',22,28.03,-18.34,-PI/2,.94,'（嚼着趣多多）你问他吧，饼干在他那儿。')
  addFriend('戴',22,23.06,-12.28,2.67,1.015,'去不去机房？')
  addFriend('季',22,29.06,-13.611,-PI/2,1,'趴在桌上睡着了，轻点儿。')
  addFriend('甜',19,-19.09,-18.39,PI,.936,'嗨！下课一起去看黑天鹅吧。')
  addFriend('杜',7,-10.5,-18.35,PI,1.093,'嘿，去操场打会儿球吗？')
  paperBall29=shape(scene,new T.IcosahedronGeometry(.092,0),0xffcc65,0,0,0,1,1,1)
  paperBall29.visible=false
+ // 果冻和「？」在教室后窗边一起吃趣多多
+ let boy=friends29.find(a=>a.name==='果冻'),girl=friends29.find(a=>a.name==='？')
+ if(boy){boy.root.position.x=26.18;addCookie29(boy.elbows[1],0,-.30,.088);addCookieBox29(boy.elbows[0])}
+ if(girl){girl.root.position.x=27.58;addCookie29(girl.elbows[1],0,-.30,.088)}
 }
 function friendsNear29(t){
  let close=null,best=4.15,showBall=false
@@ -3775,7 +3876,6 @@ function friendsNear29(t){
  a.hips.position.y=.53+.009*sin(t*.0024);a.badge.position.y=1.46+.028*sin(t*.002)
  continue
  }
- if(a.pair)showBall=true
  let look=near&&!a.pair?Math.atan2(dx,dz):a.angle
  let delta=look-r.rotation.y
  r.rotation.y+=Math.atan2(sin(delta),cos(delta))*.12
@@ -3783,12 +3883,23 @@ function friendsNear29(t){
  a.head.rotation.z=a.girl?.082*sin(t*.0017):0
  a.hips.position.y=.86+.007*sin(t*.0038)
  if(a.pair){
- let arc=sin(phase)*(a.name==='果冻'?1:-1)
- a.hands[0].rotation.x=-1.17-.36*arc;a.elbows[0].rotation.x=-.57
+ // 一起吃趣多多：右手拿饼干，隔几秒送到嘴边咬一口
+ let cyc=t*.00125+(a.name==='果冻'?0:1.75)
+ let lift=clamp((sin(cyc)+.12)/.7,0,1);lift=lift*lift*(3-2*lift)
+ a.hands[1].rotation.set(-.34-1.02*lift,0,-.07-.24*lift)
+ a.elbows[1].rotation.set(-.62-1.2*lift,0,0)
+ a.head.rotation.x=.085*lift+.012*sin(t*.02)*(lift>.5?1:0)
+ if(a.name==='果冻'){
+ a.hands[0].rotation.set(-.5,0,.24);a.elbows[0].rotation.set(-1.02,0,-.24)
+ }else{
+ a.hands[0].rotation.set(-.12,0,-.09);a.elbows[0].rotation.set(-.3,0,0)
  }
+ }else{
+ a.head.rotation.x=0
  a.hands[1].rotation.z=near?(a.name==='薛老师'?.49:2.13+.26*sin(t*.01)):.105
  if(a.name==='薛老师')a.elbows[1].rotation.x=near?-1.18:-.22
  a.elbows[1].rotation.z=near?.52:.06
+ }
  }
  paperBall29.visible=showBall
  if(showBall){
@@ -3799,8 +3910,7 @@ function friendsNear29(t){
  let samePair=close?.pair&&friendFocus29?.pair
  friendFocus29=close;asked29=false
  if(close&&!samePair&&!close.nap&&$('modal').hidden){
- if(close.pair)toast('果冻和「？」朝你挥挥手：“嗨，一起玩呀！”')
- else toast(close.name+'：“'+close.talk+'”')
+ toast(close.name+'：“'+close.talk+'”')
  }
  }
  return close?'friend'+close.name:''
@@ -3808,6 +3918,18 @@ function friendsNear29(t){
 function talk29(){
  let a=friendFocus29
  if(!a)return
+ if(a.name==='果冻'){
+  if(asked29){
+   asked29=false
+   $('invite').innerHTML='<kbd>E</kbd> 和果冻说话'
+   toast('你接过一块趣多多，咔嚓咬了一口，又香又脆。')
+   return
+  }
+  asked29=true
+  toast('果冻：“要来一块趣多多吗？”')
+  $('invite').innerHTML='<kbd>E</kbd> 来一块'
+  return
+ }
  if(a.name==='戴'&&a.room!==pcRoom32){
  if(asked29){
  asked29=false;friendFocus29=null;lastOffer='';$('invite').hidden=true
@@ -4702,6 +4824,17 @@ function field(){
  return sportsVenue()
 }
 let lastOffer=''
+function nearGraffitiDoor29(){
+ return !air&&shot===-1&&!flyMode&&!campusParts.senior.gone&&Math.abs(player.y-BASE)<1.2&&player.z<-18.35&&player.z>-19.98&&Math.abs(player.x-30.91)<1.08
+}
+function openDoorEgg(){
+ $('doorEgg').hidden=false
+ if(document.pointerLockElement)document.exitPointerLock()
+ releaseLook();key={};joy=[0,0];upTap=0
+}
+function closeDoorEgg(){$('doorEgg').hidden=true}
+$('doorEggClose').onclick=closeDoorEgg
+$('doorEgg').onclick=e=>{if(e.target===$('doorEgg'))closeDoorEgg()}
 function near(t){
  let a=pupil,x=player.x-4.82,z=player.z+18.16,d=Math.hypot(x,z),nearby=!air&&shot===-1&&!campusParts.senior.gone&&Math.abs(player.y-BASE-3*H)<3.31&&d<32
  a.root.visible=nearby
@@ -4722,19 +4855,21 @@ function near(t){
  for(let eye of teacher.eyes)eye.scale.y=t%3840<112?.09:1
  }
  let who=friendsNear29(t)
- let place=field()||who||(atDesk?'teacher':greet?'class':'')
+ let egg=nearGraffitiDoor29()
+ let place=field()||who||(egg?'door':atDesk?'teacher':greet?'class':'')
  if(place===lastOffer)return
  lastOffer=place;$('invite').hidden=!place
  if(who&&who===place){
  $('invite').innerHTML='<kbd>E</kbd> '+(friendFocus29.nap?'看看季':('和'+friendFocus29.name+'说话'));return
  }
- $('invite').innerHTML=place?'<kbd>E</kbd> '+({chase:'试卷窃取 · 收集 16 张试卷',teacher:'和小彩老师打招呼',class:'和 Ww 打招呼',football:'课间足球 · 3 对 3',basket:'罚球挑战 · 五次投篮',race:'田径场 · 400 米',ping:'乒乓球 · 五分赛',bad:'羽毛球 · 五分赛'})[place]:''
+ $('invite').innerHTML=place?'<kbd>E</kbd> '+({door:'仔细看看这扇门',chase:'试卷窃取 · 收集 16 张试卷',teacher:'和小彩老师打招呼',class:'和 Ww 打招呼',football:'课间足球 · 3 对 3',basket:'罚球挑战 · 五次投篮',race:'田径场 · 400 米',ping:'乒乓球 · 五分赛',bad:'羽毛球 · 五分赛'})[place]:''
 }
 function say(msg,t=1.15){txt('shout',msg);msgTime=elapsed+t}
 function start(){
  let which=field()
  if(!which){
  if(lastOffer.startsWith('friend')){talk29();return}
+ if(lastOffer==='door'){openDoorEgg();return}
  if(lastOffer==='teacher')toast('小彩老师说：“路有人同行才更温暖。”')
  if(lastOffer==='class')toast('Ww：“其实这些只是梦境”')
  return
@@ -5403,7 +5538,7 @@ onkeydown=e=>{
  let k=e.code
  if(play.active){if(e.altKey||e.metaKey||e.ctrlKey)return;if(!e.repeat&&!key[k])play.down(k);if(play.active)key[k]=true;e.preventDefault();return}
  if(k==='KeyE'&&!e.repeat&&$('modal').hidden){play.start();return}
- if(k=='Escape'){if(shot===-1&&$('modal').hidden){mouseFree=false;if(document.pointerLockElement)document.exitPointerLock();updateHints()}endShot();closeModal();$('hud').hidden=false;return}
+ if(k=='Escape'){if(!$('doorEgg').hidden){$('doorEgg').hidden=true;return}if(shot===-1&&$('modal').hidden){mouseFree=false;if(document.pointerLockElement)document.exitPointerLock();updateHints()}endShot();closeModal();$('hud').hidden=false;return}
  if(k=='KeyM'&&!e.repeat){if($('modal').hidden)modal();else closeModal();return}
  if(!$('modal').hidden||e.altKey||e.metaKey||e.ctrlKey&&!flyMode)return;if(k=='Space'){e.preventDefault();if(document.activeElement instanceof HTMLButtonElement)document.activeElement.blur()}
  let held=key[k];key[k]=true;if(e.repeat||held)return
