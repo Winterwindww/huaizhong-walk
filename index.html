@@ -6106,7 +6106,10 @@ start().catch(e=>{console.error(e);$('status').innerText=e.message})
 
 
 
-</script></html>
+</script><script>/* 访问统计：仅记录匿名计数，打开次数 + 独立访客（本机去重） */
+!function(){if(!/^https?:$/.test(location.protocol)||!/\.github\.io$/.test(location.hostname))return;var b="https://abacus.jasoncameron.dev/hit/winterwindww/";try{fetch(b+"hz-walk-opens").catch(function(){})}catch(e){}try{if(!localStorage.getItem("hz_uv")){localStorage.setItem("hz_uv","1");fetch(b+"hz-walk-visitors").catch(function(){})}}catch(e){}}();
+</script>
+</html>
 
 
 
