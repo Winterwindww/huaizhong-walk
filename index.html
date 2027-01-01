@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover"><title>淮中漫步 5.0 · 江苏省淮阴中学</title>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover"><title>淮中漫步 5.5 · 江苏省淮阴中学</title>
 <style>
 *{box-sizing:border-box}body{margin:0;overflow:hidden;background:#c9dced;font:14px "Microsoft YaHei",sans-serif;color:#fff;user-select:none;touch-action:none}
 canvas{display:block}#world{width:100vw;height:100dvh;cursor:crosshair}
@@ -115,11 +115,58 @@ html.rot .sheet{width:min(860px,92vh);max-height:calc(100vw - 24px)}
 html.rot #toast{max-width:84vh}
 #pace{display:none;position:absolute;top:var(--gap);left:50%;transform:translateX(-50%);padding:10px 17px;border-radius:16px;font-weight:600;letter-spacing:1px}
 @media(pointer:coarse){#stick{display:none}#pace{display:flex}}
+#stepLeft,#aimRight,#effort,#hitBar,#match:not(.basket) #meter{display:none}
+#match.race:not(.done) #effort,#match:is(.ping,.bad):not(.done) :is(#aimRight,#hitBar),#match:is(.race,.ping,.bad):not(.done) #stepLeft{display:block}
+#match :is(#stepLeft,#aimRight){position:absolute;left:4%;bottom:12%;border-radius:40px;padding:17px 20px;min-width:76px}
+#match #aimRight{left:calc(4% + 83px)}
+#match:is(.race,.ping,.bad) #kickBtn{bottom:12%;min-width:94px;padding:17px 20px}
+#match .next{color:#102d32!important;background:#73f8a6!important;box-shadow:0 0 0 5px #73f8a64d}
+#effort,#hitBar{width:218px;background:#102b31ec;border-radius:20px;text-align:center;padding:6px 12px;font-size:13px;font-weight:bold}
+#effort>div,#hitBar{overflow:hidden;background:#d6e5e552;height:7px;margin:5px 0;border-radius:16px}
+#effortFill,#hitFill{display:block;height:100%;background:#74edbd;border-radius:14px}
+#hitBar{position:relative;padding:0;height:15px;border:3px solid #16373a;background:linear-gradient(90deg,#e7b257 71.36%,#2ec881 71.36%)}
+#hitFill{background:#ffffff80;border-right:4px solid white;border-radius:0}
+#match.done #result strong{font:700 38px "Microsoft YaHei",sans-serif}
+@media(pointer:coarse),(max-width:900px){#match:is(.race,.ping,.bad) #playHint{font-size:11px;max-width:45vw}#match #stepLeft,#match #aimRight,#match:is(.race,.ping,.bad) #kickBtn{bottom:21%;padding:14px;min-width:66px}#match #aimRight{left:calc(4% + 72px)}#matchFoot{gap:4px}#shout{margin:5px}#scoreboard{margin-top:7px}}
+html.rot #match #playHint{max-width:46vh}html.rot #match #meter{width:43vh}
+#match :is(#turbo15,#front15,#back15){display:none;position:absolute;bottom:calc(12% + 66px);right:4%;border:1px solid #ffffff44;min-width:102px;min-height:48px}
+#match:not(.done).race #turbo15,#match:not(.done).bad :is(#front15,#back15){display:block}
+#match.bad :is(#front15,#back15){left:4%;right:auto;min-width:76px;padding:12px}
+#match.bad #back15{left:calc(4% + 83px)}
+#match .lit15{background:#379682;color:#fff}
+#match #turbo15.lit15{color:#193335;background:#ffca54}
+#match #effort{width:min(310px,39%);min-width:217px;border-radius:13px;font-size:12px}
+#matchFoot{width:100%;pointer-events:none;gap:6px}
+#match #beat15,#match #hitBar{position:relative;overflow:visible;height:12px;background:#526663;margin:8px 0}
+#beatTarget{position:absolute;height:100%;left:70.42%;transform:translateX(-50%);background:linear-gradient(90deg,#41b88a 26%,#ffca54 26% 74%,#41b88a 74%);border-radius:3px}
+#match #hitFill,#beatCursor{position:absolute;top:-4px;transform:translateX(-50%);height:20px;width:4px;background:white;box-shadow:0 0 3px #102b31;border:0;border-radius:3px}
+#match #hitBar{width:clamp(195px,36%,420px);height:18px;border:3px solid #102b31}
+#match #playHint{font-size:13px;padding:7px 12px}
+@media(pointer:coarse),(max-width:900px){
+#match :is(#turbo15,#front15,#back15){bottom:calc(21% + 56px);min-height:43px;min-width:68px;padding:10px 12px;font-size:13px}
+#match.bad #back15{left:calc(4% + 72px)}
+#matchFoot{bottom:5px;gap:3px}
+#match #playHint{padding:4px 8px;font-size:11px}
+#match #effort{padding:4px 12px;font-size:11px}
+#match #effort>div:not(#beat15){margin:2px 0;height:4px}
+#match #beat15{margin:5px 0}
+}
+#match:is(.bad,.ping) #kickBtn.goldHit{background:#ffca54!important;color:#153636!important}#tracker18{display:none;position:absolute;left:2%;top:3%;width:min(30%,39vh,344px);background:#0e2529ed;padding:6px 8px 8px;border:1px solid #ffffff47;border-radius:13px}
+#map18{display:block;width:100%}#tracker18>div{height:5px;border-radius:10px;background:#ffffff38;overflow:hidden}#energy18{display:block;height:100%;background:#7bf1b3}
+#match.chase:not(.done){pointer-events:none}
+#match.chase:not(.done) :is(#pad,#passBtn,#tracker18){display:block}
+#match.chase :is(#pad,button){pointer-events:auto}
+#match.chase #pad{touch-action:none;width:108px;height:108px}
+#match.chase #kickBtn{display:none}#match.chase #passBtn{bottom:12%;border-radius:40px;font-size:16px;padding:17px 23px;background:#ffd77e;color:#173530}
+#match.chase.warning18{box-shadow:inset 0 0 68px #ea603394}
+#match.chase #shout{max-width:40%;text-align:center}
+#match.chase #finalScore{font-size:clamp(22px,3vw,31px)}
+@media(max-width:920px),(pointer:coarse){#match.chase #tracker18{width:min(28%,49vh);left:1%}#match.chase #scoreboard{font-size:12px;gap:5px;padding:5px 9px}#match.chase .out{top:10px}#match.chase #shout{font-size:11px;margin-top:3px;padding:3px 7px}#match.chase #playHint{max-width:48%;font-size:11px}#match.chase #pad{width:95px;height:95px}#match.chase #pad i{inset:25px}}
 </style>
 <canvas id="world"></canvas>
 <div id="hud">
  <div class="top">
- <div class="brand"><svg viewBox="0 0 54 54"><path d="M4 44h46M2 48h50M5 40V21h12v19M37 40V21h12v19M3 21l5-5h9M51 21l-5-5h-9M15 16 27 7l12 9H15m5 2v22m14 0V18m-10 22V30h6v10M9 26h4m-4 5h4m-4 5h4m28-10h4m-4 5h4m-4 5h4"/><circle cx="27" cy="23" r="3.4"/></svg><div><div class="title">淮中漫步</div><div class="sub">解放东路本部 · 5.0</div></div></div>
+ <div class="brand"><svg viewBox="0 0 54 54"><path d="M4 44h46M2 48h50M5 40V21h12v19M37 40V21h12v19M3 21l5-5h9M51 21l-5-5h-9M15 16 27 7l12 9H15m5 2v22m14 0V18m-10 22V30h6v10M9 26h4m-4 5h4m-4 5h4m28-10h4m-4 5h4m-4 5h4"/><circle cx="27" cy="23" r="3.4"/></svg><div><div class="title">淮中漫步</div><div class="sub">解放东路本部 · 5.5</div></div></div>
  <div class="bar glass"><button id="quality" title="切换流畅、均衡、高清 L">流畅</button><i></i><button id="tod" title="切换时段 T"></button><i></i><button id="camera" title="切换视角 V"></button><i></i><button id="snap" title="保存无界面照片 P"></button><button id="full" title="全屏"></button><button id="info" title="操作说明"></button></div>
  </div>
  <button id="miniBox" class="glass" title="打开校园地图"><canvas id="mini" width="416" height="300"></canvas><div class="loc"><span id="pin"></span><span id="where">学校正门</span><small id="total"></small></div></button>
@@ -133,8 +180,8 @@ html.rot #toast{max-width:84vh}
 <div id="modal" hidden><section class="sheet"><button id="close" aria-label="关闭"></button><div id="directory"><h2>校园地图</h2><p id="progress"></p><section class="inside"><b>快速前往</b>
 <select id="side" aria-label="教学楼"><option value="0">10 高一教学楼</option><option value="1">11 高二教学楼</option></select>
 <select id="level" aria-label="楼层"><option value="0">一楼</option><option value="1">二楼</option><option value="2">三楼</option><option value="3">四楼</option><option value="4">五楼</option></select>
-<button id="hoops">篮球场 · 投篮</button><button id="pitchGo">足球场 · 3 对 3</button><button id="room">进教室</button><button id="steps">一楼楼梯口</button><button id="lib">新馆中庭</button><button id="history">校史馆入口</button><button id="garden">淮中赋</button><button id="robots">老馆 · 2F 机器人</button><button id="arts">艺术楼门厅</button><button id="pc">11 号楼 · 5F 机房一</button><button id="pc2">5F 机房二</button><button id="music">排练室</button><button id="gallery9">美术教室</button><button id="lobby9">艺术楼外台阶</button><button id="hall9">报告厅内</button><button id="flightHall">老馆 · 3F 航空展厅</button><button id="gymStairs">体育馆外梯</button><button id="badminton">体育馆 · 2F 羽毛球</button></section><section id="checkshots"><b>实景对照</b></section><div id="panel"><canvas id="plan" width="900" height="900"></canvas><div id="places"></div></div><footer>依据<a href="https://www.huaizhong.com.cn/index.php?a=show&c=index&catid=91&id=378&m=content" target="_blank" rel="noopener">校方实景</a>和<a href="https://www.huaizhong.com.cn/index.php?a=show&c=index&catid=77&id=676&m=content" target="_blank" rel="noopener">公开课照片</a>近似复原。楼间距、房间编号和陈设按照片及俯瞰图近似设计，不能用于现实导航。</footer></div>
-<div id="guide" hidden><h2>漫步指南</h2><p>淮安市解放东路 99 号 · 校园漫游 5.0</p>
+<button id="chaseGo">办公楼 · 档案追逐</button><button id="running14">田径场 · 400 米</button><button id="table14">体育馆 · 1F 乒乓球</button><button id="pond14">一品梅园 · 天鹅池</button><button id="hoops">篮球场 · 投篮</button><button id="pitchGo">足球场 · 3 对 3</button><button id="room">进教室</button><button id="steps">一楼楼梯口</button><button id="lib">新馆中庭</button><button id="history">校史馆入口</button><button id="garden">淮中赋</button><button id="robots">老馆 · 2F 机器人</button><button id="arts">艺术楼门厅</button><button id="pc">11 号楼 · 5F 机房一</button><button id="pc2">5F 机房二</button><button id="music">排练室</button><button id="gallery9">美术教室</button><button id="lobby9">艺术楼外台阶</button><button id="hall9">报告厅内</button><button id="flightHall">老馆 · 3F 航空展厅</button><button id="gymStairs">体育馆外梯</button><button id="badminton">体育馆 · 2F 羽毛球</button></section><section id="checkshots"><b>实景对照</b></section><div id="panel"><canvas id="plan" width="900" height="900"></canvas><div id="places"></div></div><footer>依据<a href="https://www.huaizhong.com.cn/index.php?a=show&c=index&catid=91&id=378&m=content" target="_blank" rel="noopener">校方实景</a>和<a href="https://www.huaizhong.com.cn/index.php?a=show&c=index&catid=77&id=676&m=content" target="_blank" rel="noopener">公开课照片</a>近似复原。楼间距、房间编号和陈设按照片及俯瞰图近似设计，不能用于现实导航。</footer></div>
+<div id="guide" hidden><h2>漫步指南</h2><p>淮安市解放东路 99 号 · 校园漫游 5.5</p>
 <b>步行</b>　W A S D 或方向键移动，按住 Shift 奔跑，按空格跳跃。移动鼠标即可转向，单击画面可锁定鼠标并连续转身。按 Esc 释放鼠标并暂停转向，再次单击画面恢复。<br>
 <b>角色</b>　默认第一人称，按 V 切换第三人称。滚轮调节跟随距离，靠墙时镜头自动收近，转向时保留第三人称。<br>
 <b>飞行</b>　F 起飞或降落。起飞时默认第一人称，人物会完全隐藏。按 V 可在空中切换视角，再次按 F 直接下落，WASD 可调整落点。空格或 E 上升，Q 下降，WASD 水平飞行，Shift 加速。在室内起飞会移至室外。B 单独切换全校俯瞰。<br>
@@ -142,14 +189,18 @@ html.rot #toast{max-width:84vh}
 <b>画质</b>　L 在流畅、均衡、高清之间切换。默认高清，前两档自动调节渲染分辨率，高清开启实时光影。<br><b>楼梯</b>　楼梯在半层平台折返。高三楼从大厅左侧小门进楼梯间，楼上从同侧小门进入纵廊，两端通往活动空间和办公楼侧走廊。中间教室的后门通向活动空间。新馆正门朝向教学楼，进门直走上木梯到二楼，再沿侧梯上楼。M 可选择楼层和教室。<br>
 <b>探索</b>　按 M 打开地图，点击地名跳转。走近地标会自动盖章。按 Home 回到校门。<br>
 <b>取景</b>　按 T 切换光照，H 隐藏或显示界面，P 保存照片。<br>
-<b>触屏</b>　左下摇杆移动，右侧滑动转向，点“跳跃”起跳。飞行时长按上升或下降。<br><b>课间球赛</b>　走上篮球场或足球场按 E 开始。投篮时按住空格，在绿色区域松开。足球蓝队向右进攻，WASD 跑动，空格射门或断球，J 传球。R 重开，Esc 离场。<footer>沿两端连廊可到实验楼，卫生间在外侧连廊。11 号楼五楼靠卫生间一侧有两间机房。男女卫生间之间设有饮水区。下落时可用 WASD 调整落点。艺术楼二楼的白色长廊通往报告厅。老馆二楼为创新教室，三楼为航空展厅。竹林在老馆与办公楼之间。体育馆一楼是乒乓球馆，二楼是羽毛球馆，可沿教学楼一侧室外大楼梯直达。<br>按 M 打开地图，选择“实景对照”可查看对应角度和校方原图。按 C 循环切换，Esc 返回。<br>本部地标参照校方照片和公开视频封面建模。楼间距、教室布局、人物浮雕及石刻纹样均为近似表现，未复刻碑文。<br>3D 引擎为 Three.js，使用 MIT 许可。</footer><div id="videolinks">另参考了 B 站公开视频封面<br><a href="https://www.bilibili.com/video/BV1Gq4y177qV/" target="_blank" rel="noopener">主楼航拍</a><a href="https://www.bilibili.com/video/BV1XRKGzRE3u/" target="_blank" rel="noopener">广场和花坛</a><a href="https://www.bilibili.com/video/BV1SY411j7tA/" target="_blank" rel="noopener">校门街景</a><a href="https://www.bilibili.com/video/BV1UByhYWEkm/" target="_blank" rel="noopener">运动场航拍</a></div><details id="refs"><summary>查看 95 张参考图的校方原图链接</summary><p style="margin:8px 0">按场景选取，部分活动照片仅用于参考服装、设施或色彩。点击编号可联网打开原图，游戏本身可离线运行。</p><p class="groupTitle">校园航拍与地标</p><div class="sourceLinks"><a href="https://www.huaizhong.com.cn/uploadfile/2023/0109/20230109110342874.jpg" target="_blank" rel="noopener" title="校园航拍与地标">01</a><a href="https://www.huaizhong.com.cn/uploadfile/2023/0109/20230109110342740.jpg" target="_blank" rel="noopener" title="校园航拍与地标">02</a><a href="https://www.huaizhong.com.cn/uploadfile/2023/0109/20230109110343701.jpg" target="_blank" rel="noopener" title="校园航拍与地标">03</a><a href="https://www.huaizhong.com.cn/uploadfile/2023/0109/20230109110343391.jpg" target="_blank" rel="noopener" title="校园航拍与地标">04</a><a href="https://www.huaizhong.com.cn/uploadfile/2023/0109/20230109110343203.jpg" target="_blank" rel="noopener" title="校园航拍与地标">05</a><a href="https://www.huaizhong.com.cn/uploadfile/2023/0109/20230109110343976.jpg" target="_blank" rel="noopener" title="校园航拍与地标">06</a><a href="https://www.huaizhong.com.cn/uploadfile/2023/0109/20230109110343715.jpg" target="_blank" rel="noopener" title="校园航拍与地标">07</a><a href="https://www.huaizhong.com.cn/uploadfile/2023/0109/20230109110343320.jpg" target="_blank" rel="noopener" title="校园航拍与地标">08</a><a href="https://www.huaizhong.com.cn/uploadfile/2023/0109/20230109110344410.jpg" target="_blank" rel="noopener" title="校园航拍与地标">09</a><a href="https://www.huaizhong.com.cn/uploadfile/2023/0109/20230109110344664.jpg" target="_blank" rel="noopener" title="校园航拍与地标">10</a><a href="https://www.huaizhong.com.cn/uploadfile/2023/0109/20230109110344754.jpg" target="_blank" rel="noopener" title="校园航拍与地标">11</a><a href="https://www.huaizhong.com.cn/uploadfile/2023/0109/20230109110344104.jpg" target="_blank" rel="noopener" title="校园航拍与地标">12</a><a href="https://www.huaizhong.com.cn/uploadfile/2023/0109/20230109110344237.jpg" target="_blank" rel="noopener" title="校园航拍与地标">13</a><a href="https://www.huaizhong.com.cn/uploadfile/2023/0109/20230109110345680.jpg" target="_blank" rel="noopener" title="校园航拍与地标">14</a><a href="https://www.huaizhong.com.cn/uploadfile/2023/0109/20230109110345297.jpg" target="_blank" rel="noopener" title="校园航拍与地标">15</a><a href="https://www.huaizhong.com.cn/uploadfile/2023/0109/20230109110345336.jpg" target="_blank" rel="noopener" title="校园航拍与地标">16</a><a href="https://www.huaizhong.com.cn/uploadfile/2023/0109/20230109110345616.jpg" target="_blank" rel="noopener" title="校园航拍与地标">17</a><a href="https://www.huaizhong.com.cn/uploadfile/2023/0109/20230109110345633.jpg" target="_blank" rel="noopener" title="校园航拍与地标">18</a><a href="https://www.huaizhong.com.cn/uploadfile/2023/0109/20230109110345421.jpg" target="_blank" rel="noopener" title="校园航拍与地标">19</a><a href="https://www.huaizhong.com.cn/uploadfile/2023/0109/20230109110345173.jpg" target="_blank" rel="noopener" title="校园航拍与地标">20</a><a href="https://www.huaizhong.com.cn/uploadfile/2023/0109/20230109110345936.jpg" target="_blank" rel="noopener" title="校园航拍与地标">21</a><a href="https://www.huaizhong.com.cn/uploadfile/2023/0109/20230109110346626.jpg" target="_blank" rel="noopener" title="校园航拍与地标">22</a><a href="https://www.huaizhong.com.cn/uploadfile/2023/0109/20230109110346746.jpg" target="_blank" rel="noopener" title="校园航拍与地标">23</a><a href="https://www.huaizhong.com.cn/uploadfile/2023/0109/20230109110346479.jpg" target="_blank" rel="noopener" title="校园航拍与地标">24</a></div><p class="groupTitle">普通教室与公开课</p><div class="sourceLinks"><a href="https://www.huaizhong.com.cn/uploadfile/2024/0530/20240530034854994.jpg" target="_blank" rel="noopener" title="普通教室与公开课">25</a><a href="https://www.huaizhong.com.cn/uploadfile/2024/0530/20240530035024649.jpg" target="_blank" rel="noopener" title="普通教室与公开课">26</a><a href="https://www.huaizhong.com.cn/uploadfile/2024/0530/20240530035700923.jpg" target="_blank" rel="noopener" title="普通教室与公开课">27</a><a href="https://www.huaizhong.com.cn/uploadfile/2024/0530/20240530035752371.jpg" target="_blank" rel="noopener" title="普通教室与公开课">28</a><a href="https://www.huaizhong.com.cn/uploadfile/2024/0523/20240523094137794.jpg" target="_blank" rel="noopener" title="普通教室与公开课">29</a><a href="https://www.huaizhong.com.cn/uploadfile/2023/0510/20230510111142312.jpg" target="_blank" rel="noopener" title="普通教室与公开课">30</a><a href="https://www.huaizhong.com.cn/uploadfile/2023/0510/20230510111446522.jpg" target="_blank" rel="noopener" title="普通教室与公开课">31</a><a href="https://www.huaizhong.com.cn/uploadfile/2023/0510/20230510111504106.jpg" target="_blank" rel="noopener" title="普通教室与公开课">32</a><a href="https://www.huaizhong.com.cn/uploadfile/2023/1218/20231218085158666.jpg" target="_blank" rel="noopener" title="普通教室与公开课">33</a><a href="https://www.huaizhong.com.cn/uploadfile/2023/1218/20231218085217768.jpg" target="_blank" rel="noopener" title="普通教室与公开课">34</a><a href="https://www.huaizhong.com.cn/uploadfile/2023/1218/20231218085939426.jpg" target="_blank" rel="noopener" title="普通教室与公开课">35</a><a href="https://www.huaizhong.com.cn/uploadfile/2023/1218/20231218092248194.jpg" target="_blank" rel="noopener" title="普通教室与公开课">36</a><a href="https://www.huaizhong.com.cn/uploadfile/2023/1218/20231218092432148.jpg" target="_blank" rel="noopener" title="普通教室与公开课">37</a><a href="https://www.huaizhong.com.cn/uploadfile/2023/1218/20231218092724501.jpg" target="_blank" rel="noopener" title="普通教室与公开课">38</a><a href="https://www.huaizhong.com.cn/uploadfile/2023/1218/20231218092754997.jpg" target="_blank" rel="noopener" title="普通教室与公开课">39</a><a href="https://www.huaizhong.com.cn/uploadfile/2023/1218/20231218092810535.jpg" target="_blank" rel="noopener" title="普通教室与公开课">40</a><a href="https://www.huaizhong.com.cn/uploadfile/2023/1218/20231218092837511.jpg" target="_blank" rel="noopener" title="普通教室与公开课">41</a><a href="https://www.huaizhong.com.cn/uploadfile/2023/1218/20231218092915687.jpg" target="_blank" rel="noopener" title="普通教室与公开课">42</a></div><p class="groupTitle">报告厅与阶梯教室</p><div class="sourceLinks"><a href="https://www.huaizhong.com.cn/uploadfile/2024/0523/20240523091420158.jpg" target="_blank" rel="noopener" title="报告厅与阶梯教室">43</a><a href="https://www.huaizhong.com.cn/uploadfile/2024/0523/20240523091432235.jpg" target="_blank" rel="noopener" title="报告厅与阶梯教室">44</a><a href="https://www.huaizhong.com.cn/uploadfile/2024/0523/20240523091445718.jpg" target="_blank" rel="noopener" title="报告厅与阶梯教室">45</a><a href="https://www.huaizhong.com.cn/uploadfile/2024/0523/20240523091504358.jpg" target="_blank" rel="noopener" title="报告厅与阶梯教室">46</a><a href="https://www.huaizhong.com.cn/uploadfile/2023/0510/20230510110622239.jpg" target="_blank" rel="noopener" title="报告厅与阶梯教室">47</a><a href="https://www.huaizhong.com.cn/uploadfile/2023/0510/20230510110655511.jpg" target="_blank" rel="noopener" title="报告厅与阶梯教室">48</a><a href="https://www.huaizhong.com.cn/uploadfile/2023/0510/20230510110711908.jpg" target="_blank" rel="noopener" title="报告厅与阶梯教室">49</a><a href="https://www.huaizhong.com.cn/uploadfile/2023/0510/20230510110755269.jpg" target="_blank" rel="noopener" title="报告厅与阶梯教室">50</a><a href="https://www.huaizhong.com.cn/uploadfile/2023/0510/20230510111052102.jpg" target="_blank" rel="noopener" title="报告厅与阶梯教室">51</a><a href="https://www.huaizhong.com.cn/uploadfile/2023/0510/20230510111106512.jpg" target="_blank" rel="noopener" title="报告厅与阶梯教室">52</a><a href="https://www.huaizhong.com.cn/uploadfile/2023/0510/20230510111201312.jpg" target="_blank" rel="noopener" title="报告厅与阶梯教室">53</a><a href="https://www.huaizhong.com.cn/uploadfile/2023/0510/20230510111333336.jpg" target="_blank" rel="noopener" title="报告厅与阶梯教室">54</a><a href="https://www.huaizhong.com.cn/uploadfile/2023/0510/20230510111349310.jpg" target="_blank" rel="noopener" title="报告厅与阶梯教室">55</a><a href="https://www.huaizhong.com.cn/uploadfile/2023/0905/20230905041739800.png" target="_blank" rel="noopener" title="报告厅与阶梯教室">56</a><a href="https://www.huaizhong.com.cn/uploadfile/2023/0905/20230905041944111.jpg" target="_blank" rel="noopener" title="报告厅与阶梯教室">57</a><a href="https://www.huaizhong.com.cn/uploadfile/2023/0905/20230905042104871.jpg" target="_blank" rel="noopener" title="报告厅与阶梯教室">58</a><a href="https://www.huaizhong.com.cn/uploadfile/2024/0523/20240523090218118.jpg" target="_blank" rel="noopener" title="报告厅与阶梯教室">59</a></div><p class="groupTitle">庭院、连廊与室外活动</p><div class="sourceLinks"><a href="https://www.huaizhong.com.cn/uploadfile/2024/0523/20240523094011719.jpg" target="_blank" rel="noopener" title="庭院、连廊与室外活动">60</a><a href="https://www.huaizhong.com.cn/uploadfile/2024/0523/20240523094105435.jpg" target="_blank" rel="noopener" title="庭院、连廊与室外活动">61</a><a href="https://www.huaizhong.com.cn/uploadfile/2024/0523/20240523094213722.jpg" target="_blank" rel="noopener" title="庭院、连廊与室外活动">62</a><a href="https://www.huaizhong.com.cn/uploadfile/2025/0522/20250522023640230.jpg" target="_blank" rel="noopener" title="庭院、连廊与室外活动">63</a><a href="https://www.huaizhong.com.cn/uploadfile/2025/0522/20250522023651213.jpg" target="_blank" rel="noopener" title="庭院、连廊与室外活动">64</a><a href="https://www.huaizhong.com.cn/uploadfile/2025/0522/20250522023800269.jpg" target="_blank" rel="noopener" title="庭院、连廊与室外活动">65</a><a href="https://www.huaizhong.com.cn/uploadfile/2025/0522/20250522023728545.jpg" target="_blank" rel="noopener" title="庭院、连廊与室外活动">66</a></div><p class="groupTitle">看台、跑道与球架</p><div class="sourceLinks"><a href="https://www.huaizhong.com.cn/uploadfile/2023/0109/20230109104102200.jpg" target="_blank" rel="noopener" title="看台、跑道与球架">67</a><a href="https://www.huaizhong.com.cn/uploadfile/2023/0109/20230109104102958.jpg" target="_blank" rel="noopener" title="看台、跑道与球架">68</a><a href="https://www.huaizhong.com.cn/uploadfile/2023/0109/20230109104102408.jpg" target="_blank" rel="noopener" title="看台、跑道与球架">69</a><a href="https://www.huaizhong.com.cn/uploadfile/2023/0109/20230109103711240.jpg" target="_blank" rel="noopener" title="看台、跑道与球架">70</a><a href="https://www.huaizhong.com.cn/uploadfile/2023/0109/20230109103712177.jpg" target="_blank" rel="noopener" title="看台、跑道与球架">71</a><a href="https://www.huaizhong.com.cn/uploadfile/2023/0109/20230109103714550.jpg" target="_blank" rel="noopener" title="看台、跑道与球架">72</a><a href="https://www.huaizhong.com.cn/uploadfile/2023/0109/20230109103714703.jpg" target="_blank" rel="noopener" title="看台、跑道与球架">73</a><a href="https://www.huaizhong.com.cn/uploadfile/2023/0109/20230109103714957.jpg" target="_blank" rel="noopener" title="看台、跑道与球架">74</a><a href="https://www.huaizhong.com.cn/uploadfile/2025/0528/20250528054836297.jpg" target="_blank" rel="noopener" title="看台、跑道与球架">75</a><a href="https://www.huaizhong.com.cn/uploadfile/2025/0528/20250528054846750.jpg" target="_blank" rel="noopener" title="看台、跑道与球架">76</a><a href="https://www.huaizhong.com.cn/uploadfile/2025/0528/20250528054905494.jpg" target="_blank" rel="noopener" title="看台、跑道与球架">77</a><a href="https://www.huaizhong.com.cn/uploadfile/2025/0528/20250528054916167.jpg" target="_blank" rel="noopener" title="看台、跑道与球架">78</a><a href="https://www.huaizhong.com.cn/uploadfile/2025/0528/20250528054925558.jpg" target="_blank" rel="noopener" title="看台、跑道与球架">79</a><a href="https://www.huaizhong.com.cn/uploadfile/2025/0528/20250528054936855.jpg" target="_blank" rel="noopener" title="看台、跑道与球架">80</a></div><p class="groupTitle">舞台、观众席与展览</p><div class="sourceLinks"><a href="https://www.huaizhong.com.cn/uploadfile/2023/0109/20230109104000544.png" target="_blank" rel="noopener" title="舞台、观众席与展览">81</a><a href="https://www.huaizhong.com.cn/uploadfile/2023/0109/20230109104002409.png" target="_blank" rel="noopener" title="舞台、观众席与展览">82</a><a href="https://www.huaizhong.com.cn/uploadfile/2024/0522/20240522034241752.jpg" target="_blank" rel="noopener" title="舞台、观众席与展览">83</a><a href="https://www.huaizhong.com.cn/uploadfile/2024/0522/20240522034332184.jpg" target="_blank" rel="noopener" title="舞台、观众席与展览">84</a><a href="https://www.huaizhong.com.cn/uploadfile/2024/0522/20240522033320499.jpg" target="_blank" rel="noopener" title="舞台、观众席与展览">85</a><a href="https://www.huaizhong.com.cn/uploadfile/2024/0522/20240522033341397.jpg" target="_blank" rel="noopener" title="舞台、观众席与展览">86</a><a href="https://www.huaizhong.com.cn/uploadfile/2025/0528/20250528054649960.jpg" target="_blank" rel="noopener" title="舞台、观众席与展览">87</a><a href="https://www.huaizhong.com.cn/uploadfile/2025/0528/20250528054731764.jpg" target="_blank" rel="noopener" title="舞台、观众席与展览">88</a><a href="https://www.huaizhong.com.cn/uploadfile/2025/0528/20250528054745673.jpg" target="_blank" rel="noopener" title="舞台、观众席与展览">89</a><a href="https://www.huaizhong.com.cn/uploadfile/2025/0528/20250528054757370.jpg" target="_blank" rel="noopener" title="舞台、观众席与展览">90</a><a href="https://www.huaizhong.com.cn/uploadfile/2023/0109/20230109103859208.png" target="_blank" rel="noopener" title="舞台、观众席与展览">91</a><a href="https://www.huaizhong.com.cn/uploadfile/2023/0109/20230109103901987.png" target="_blank" rel="noopener" title="舞台、观众席与展览">92</a><a href="https://www.huaizhong.com.cn/uploadfile/2023/0109/20230109103902950.png" target="_blank" rel="noopener" title="舞台、观众席与展览">93</a><a href="https://www.huaizhong.com.cn/uploadfile/2023/0109/20230109103907676.png" target="_blank" rel="noopener" title="舞台、观众席与展览">94</a><a href="https://www.huaizhong.com.cn/uploadfile/2023/0109/20230109103910424.png" target="_blank" rel="noopener" title="舞台、观众席与展览">95</a></div></details></div></section></div>
+<b>触屏</b>　左下摇杆移动，右侧滑动转向，点“跳跃”起跳。飞行时长按上升或下降。<br><b>双楼追逐</b>　进入办公楼按 E 开局。办公楼和高三楼各开放前三层，通过左右连廊换楼。每栋每层随机放置 4 份档案，靠近地图黄点自动收集，共 24 份。清和凯比走路快，走廊里迎面相遇会被抓。按住 Shift 疾跑，穿过相邻办公室绕开追兵。手机点疾跑切换速度，滑动右侧转向。<br><b>田径场</b>　按 E 或点提示开跑，交替按 A、D 或点左右脚。白线进入绿区时迈下一步，弯道减慢，直道加快。空格切换冲刺，注意体力。<br><b>体育馆</b>　一楼乒乓球，二楼羽毛球。每次来球按 A、D 选左或右，羽毛球短球还要按 W 上网，S 回后场。到位后按空格或点“击球”。绿区稳接，金区自动拉球、扣杀或放网。稍早打斜线，稍晚打直线。先得 5 分获胜。<br><b>课间球赛</b>　走上篮球场或足球场按 E 开始。投篮时按住空格，在绿色区域松开。足球蓝队向右进攻，WASD 跑动，空格射门或断球，J 传球。R 重开，Esc 离场。<footer>沿两端连廊可到实验楼，卫生间在外侧连廊。11 号楼五楼靠卫生间一侧有两间机房。男女卫生间之间设有饮水区。下落时可用 WASD 调整落点。艺术楼二楼的白色长廊通往报告厅。老馆二楼为创新教室，三楼为航空展厅。竹林在老馆与办公楼之间。体育馆一楼是乒乓球馆，二楼是羽毛球馆，可沿教学楼一侧室外大楼梯直达。<br>按 M 打开地图，选择“实景对照”可查看对应角度和校方原图。按 C 循环切换，Esc 返回。<br>本部地标参照校方照片和公开视频封面建模。楼间距、教室布局、人物浮雕及石刻纹样均为近似表现，未复刻碑文。<br>3D 引擎为 Three.js，使用 MIT 许可。</footer><div id="videolinks">另参考了 B 站公开视频封面<br><a href="https://www.bilibili.com/video/BV1Gq4y177qV/" target="_blank" rel="noopener">主楼航拍</a><a href="https://www.bilibili.com/video/BV1XRKGzRE3u/" target="_blank" rel="noopener">广场和花坛</a><a href="https://www.bilibili.com/video/BV1SY411j7tA/" target="_blank" rel="noopener">校门街景</a><a href="https://www.bilibili.com/video/BV1UByhYWEkm/" target="_blank" rel="noopener">运动场航拍</a></div><details id="refs"><summary>查看 95 张参考图的校方原图链接</summary><p style="margin:8px 0">按场景选取，部分活动照片仅用于参考服装、设施或色彩。点击编号可联网打开原图，游戏本身可离线运行。</p><p class="groupTitle">校园航拍与地标</p><div class="sourceLinks"><a href="https://www.huaizhong.com.cn/uploadfile/2023/0109/20230109110342874.jpg" target="_blank" rel="noopener" title="校园航拍与地标">01</a><a href="https://www.huaizhong.com.cn/uploadfile/2023/0109/20230109110342740.jpg" target="_blank" rel="noopener" title="校园航拍与地标">02</a><a href="https://www.huaizhong.com.cn/uploadfile/2023/0109/20230109110343701.jpg" target="_blank" rel="noopener" title="校园航拍与地标">03</a><a href="https://www.huaizhong.com.cn/uploadfile/2023/0109/20230109110343391.jpg" target="_blank" rel="noopener" title="校园航拍与地标">04</a><a href="https://www.huaizhong.com.cn/uploadfile/2023/0109/20230109110343203.jpg" target="_blank" rel="noopener" title="校园航拍与地标">05</a><a href="https://www.huaizhong.com.cn/uploadfile/2023/0109/20230109110343976.jpg" target="_blank" rel="noopener" title="校园航拍与地标">06</a><a href="https://www.huaizhong.com.cn/uploadfile/2023/0109/20230109110343715.jpg" target="_blank" rel="noopener" title="校园航拍与地标">07</a><a href="https://www.huaizhong.com.cn/uploadfile/2023/0109/20230109110343320.jpg" target="_blank" rel="noopener" title="校园航拍与地标">08</a><a href="https://www.huaizhong.com.cn/uploadfile/2023/0109/20230109110344410.jpg" target="_blank" rel="noopener" title="校园航拍与地标">09</a><a href="https://www.huaizhong.com.cn/uploadfile/2023/0109/20230109110344664.jpg" target="_blank" rel="noopener" title="校园航拍与地标">10</a><a href="https://www.huaizhong.com.cn/uploadfile/2023/0109/20230109110344754.jpg" target="_blank" rel="noopener" title="校园航拍与地标">11</a><a href="https://www.huaizhong.com.cn/uploadfile/2023/0109/20230109110344104.jpg" target="_blank" rel="noopener" title="校园航拍与地标">12</a><a href="https://www.huaizhong.com.cn/uploadfile/2023/0109/20230109110344237.jpg" target="_blank" rel="noopener" title="校园航拍与地标">13</a><a href="https://www.huaizhong.com.cn/uploadfile/2023/0109/20230109110345680.jpg" target="_blank" rel="noopener" title="校园航拍与地标">14</a><a href="https://www.huaizhong.com.cn/uploadfile/2023/0109/20230109110345297.jpg" target="_blank" rel="noopener" title="校园航拍与地标">15</a><a href="https://www.huaizhong.com.cn/uploadfile/2023/0109/20230109110345336.jpg" target="_blank" rel="noopener" title="校园航拍与地标">16</a><a href="https://www.huaizhong.com.cn/uploadfile/2023/0109/20230109110345616.jpg" target="_blank" rel="noopener" title="校园航拍与地标">17</a><a href="https://www.huaizhong.com.cn/uploadfile/2023/0109/20230109110345633.jpg" target="_blank" rel="noopener" title="校园航拍与地标">18</a><a href="https://www.huaizhong.com.cn/uploadfile/2023/0109/20230109110345421.jpg" target="_blank" rel="noopener" title="校园航拍与地标">19</a><a href="https://www.huaizhong.com.cn/uploadfile/2023/0109/20230109110345173.jpg" target="_blank" rel="noopener" title="校园航拍与地标">20</a><a href="https://www.huaizhong.com.cn/uploadfile/2023/0109/20230109110345936.jpg" target="_blank" rel="noopener" title="校园航拍与地标">21</a><a href="https://www.huaizhong.com.cn/uploadfile/2023/0109/20230109110346626.jpg" target="_blank" rel="noopener" title="校园航拍与地标">22</a><a href="https://www.huaizhong.com.cn/uploadfile/2023/0109/20230109110346746.jpg" target="_blank" rel="noopener" title="校园航拍与地标">23</a><a href="https://www.huaizhong.com.cn/uploadfile/2023/0109/20230109110346479.jpg" target="_blank" rel="noopener" title="校园航拍与地标">24</a></div><p class="groupTitle">普通教室与公开课</p><div class="sourceLinks"><a href="https://www.huaizhong.com.cn/uploadfile/2024/0530/20240530034854994.jpg" target="_blank" rel="noopener" title="普通教室与公开课">25</a><a href="https://www.huaizhong.com.cn/uploadfile/2024/0530/20240530035024649.jpg" target="_blank" rel="noopener" title="普通教室与公开课">26</a><a href="https://www.huaizhong.com.cn/uploadfile/2024/0530/20240530035700923.jpg" target="_blank" rel="noopener" title="普通教室与公开课">27</a><a href="https://www.huaizhong.com.cn/uploadfile/2024/0530/20240530035752371.jpg" target="_blank" rel="noopener" title="普通教室与公开课">28</a><a href="https://www.huaizhong.com.cn/uploadfile/2024/0523/20240523094137794.jpg" target="_blank" rel="noopener" title="普通教室与公开课">29</a><a href="https://www.huaizhong.com.cn/uploadfile/2023/0510/20230510111142312.jpg" target="_blank" rel="noopener" title="普通教室与公开课">30</a><a href="https://www.huaizhong.com.cn/uploadfile/2023/0510/20230510111446522.jpg" target="_blank" rel="noopener" title="普通教室与公开课">31</a><a href="https://www.huaizhong.com.cn/uploadfile/2023/0510/20230510111504106.jpg" target="_blank" rel="noopener" title="普通教室与公开课">32</a><a href="https://www.huaizhong.com.cn/uploadfile/2023/1218/20231218085158666.jpg" target="_blank" rel="noopener" title="普通教室与公开课">33</a><a href="https://www.huaizhong.com.cn/uploadfile/2023/1218/20231218085217768.jpg" target="_blank" rel="noopener" title="普通教室与公开课">34</a><a href="https://www.huaizhong.com.cn/uploadfile/2023/1218/20231218085939426.jpg" target="_blank" rel="noopener" title="普通教室与公开课">35</a><a href="https://www.huaizhong.com.cn/uploadfile/2023/1218/20231218092248194.jpg" target="_blank" rel="noopener" title="普通教室与公开课">36</a><a href="https://www.huaizhong.com.cn/uploadfile/2023/1218/20231218092432148.jpg" target="_blank" rel="noopener" title="普通教室与公开课">37</a><a href="https://www.huaizhong.com.cn/uploadfile/2023/1218/20231218092724501.jpg" target="_blank" rel="noopener" title="普通教室与公开课">38</a><a href="https://www.huaizhong.com.cn/uploadfile/2023/1218/20231218092754997.jpg" target="_blank" rel="noopener" title="普通教室与公开课">39</a><a href="https://www.huaizhong.com.cn/uploadfile/2023/1218/20231218092810535.jpg" target="_blank" rel="noopener" title="普通教室与公开课">40</a><a href="https://www.huaizhong.com.cn/uploadfile/2023/1218/20231218092837511.jpg" target="_blank" rel="noopener" title="普通教室与公开课">41</a><a href="https://www.huaizhong.com.cn/uploadfile/2023/1218/20231218092915687.jpg" target="_blank" rel="noopener" title="普通教室与公开课">42</a></div><p class="groupTitle">报告厅与阶梯教室</p><div class="sourceLinks"><a href="https://www.huaizhong.com.cn/uploadfile/2024/0523/20240523091420158.jpg" target="_blank" rel="noopener" title="报告厅与阶梯教室">43</a><a href="https://www.huaizhong.com.cn/uploadfile/2024/0523/20240523091432235.jpg" target="_blank" rel="noopener" title="报告厅与阶梯教室">44</a><a href="https://www.huaizhong.com.cn/uploadfile/2024/0523/20240523091445718.jpg" target="_blank" rel="noopener" title="报告厅与阶梯教室">45</a><a href="https://www.huaizhong.com.cn/uploadfile/2024/0523/20240523091504358.jpg" target="_blank" rel="noopener" title="报告厅与阶梯教室">46</a><a href="https://www.huaizhong.com.cn/uploadfile/2023/0510/20230510110622239.jpg" target="_blank" rel="noopener" title="报告厅与阶梯教室">47</a><a href="https://www.huaizhong.com.cn/uploadfile/2023/0510/20230510110655511.jpg" target="_blank" rel="noopener" title="报告厅与阶梯教室">48</a><a href="https://www.huaizhong.com.cn/uploadfile/2023/0510/20230510110711908.jpg" target="_blank" rel="noopener" title="报告厅与阶梯教室">49</a><a href="https://www.huaizhong.com.cn/uploadfile/2023/0510/20230510110755269.jpg" target="_blank" rel="noopener" title="报告厅与阶梯教室">50</a><a href="https://www.huaizhong.com.cn/uploadfile/2023/0510/20230510111052102.jpg" target="_blank" rel="noopener" title="报告厅与阶梯教室">51</a><a href="https://www.huaizhong.com.cn/uploadfile/2023/0510/20230510111106512.jpg" target="_blank" rel="noopener" title="报告厅与阶梯教室">52</a><a href="https://www.huaizhong.com.cn/uploadfile/2023/0510/20230510111201312.jpg" target="_blank" rel="noopener" title="报告厅与阶梯教室">53</a><a href="https://www.huaizhong.com.cn/uploadfile/2023/0510/20230510111333336.jpg" target="_blank" rel="noopener" title="报告厅与阶梯教室">54</a><a href="https://www.huaizhong.com.cn/uploadfile/2023/0510/20230510111349310.jpg" target="_blank" rel="noopener" title="报告厅与阶梯教室">55</a><a href="https://www.huaizhong.com.cn/uploadfile/2023/0905/20230905041739800.png" target="_blank" rel="noopener" title="报告厅与阶梯教室">56</a><a href="https://www.huaizhong.com.cn/uploadfile/2023/0905/20230905041944111.jpg" target="_blank" rel="noopener" title="报告厅与阶梯教室">57</a><a href="https://www.huaizhong.com.cn/uploadfile/2023/0905/20230905042104871.jpg" target="_blank" rel="noopener" title="报告厅与阶梯教室">58</a><a href="https://www.huaizhong.com.cn/uploadfile/2024/0523/20240523090218118.jpg" target="_blank" rel="noopener" title="报告厅与阶梯教室">59</a></div><p class="groupTitle">庭院、连廊与室外活动</p><div class="sourceLinks"><a href="https://www.huaizhong.com.cn/uploadfile/2024/0523/20240523094011719.jpg" target="_blank" rel="noopener" title="庭院、连廊与室外活动">60</a><a href="https://www.huaizhong.com.cn/uploadfile/2024/0523/20240523094105435.jpg" target="_blank" rel="noopener" title="庭院、连廊与室外活动">61</a><a href="https://www.huaizhong.com.cn/uploadfile/2024/0523/20240523094213722.jpg" target="_blank" rel="noopener" title="庭院、连廊与室外活动">62</a><a href="https://www.huaizhong.com.cn/uploadfile/2025/0522/20250522023640230.jpg" target="_blank" rel="noopener" title="庭院、连廊与室外活动">63</a><a href="https://www.huaizhong.com.cn/uploadfile/2025/0522/20250522023651213.jpg" target="_blank" rel="noopener" title="庭院、连廊与室外活动">64</a><a href="https://www.huaizhong.com.cn/uploadfile/2025/0522/20250522023800269.jpg" target="_blank" rel="noopener" title="庭院、连廊与室外活动">65</a><a href="https://www.huaizhong.com.cn/uploadfile/2025/0522/20250522023728545.jpg" target="_blank" rel="noopener" title="庭院、连廊与室外活动">66</a></div><p class="groupTitle">看台、跑道与球架</p><div class="sourceLinks"><a href="https://www.huaizhong.com.cn/uploadfile/2023/0109/20230109104102200.jpg" target="_blank" rel="noopener" title="看台、跑道与球架">67</a><a href="https://www.huaizhong.com.cn/uploadfile/2023/0109/20230109104102958.jpg" target="_blank" rel="noopener" title="看台、跑道与球架">68</a><a href="https://www.huaizhong.com.cn/uploadfile/2023/0109/20230109104102408.jpg" target="_blank" rel="noopener" title="看台、跑道与球架">69</a><a href="https://www.huaizhong.com.cn/uploadfile/2023/0109/20230109103711240.jpg" target="_blank" rel="noopener" title="看台、跑道与球架">70</a><a href="https://www.huaizhong.com.cn/uploadfile/2023/0109/20230109103712177.jpg" target="_blank" rel="noopener" title="看台、跑道与球架">71</a><a href="https://www.huaizhong.com.cn/uploadfile/2023/0109/20230109103714550.jpg" target="_blank" rel="noopener" title="看台、跑道与球架">72</a><a href="https://www.huaizhong.com.cn/uploadfile/2023/0109/20230109103714703.jpg" target="_blank" rel="noopener" title="看台、跑道与球架">73</a><a href="https://www.huaizhong.com.cn/uploadfile/2023/0109/20230109103714957.jpg" target="_blank" rel="noopener" title="看台、跑道与球架">74</a><a href="https://www.huaizhong.com.cn/uploadfile/2025/0528/20250528054836297.jpg" target="_blank" rel="noopener" title="看台、跑道与球架">75</a><a href="https://www.huaizhong.com.cn/uploadfile/2025/0528/20250528054846750.jpg" target="_blank" rel="noopener" title="看台、跑道与球架">76</a><a href="https://www.huaizhong.com.cn/uploadfile/2025/0528/20250528054905494.jpg" target="_blank" rel="noopener" title="看台、跑道与球架">77</a><a href="https://www.huaizhong.com.cn/uploadfile/2025/0528/20250528054916167.jpg" target="_blank" rel="noopener" title="看台、跑道与球架">78</a><a href="https://www.huaizhong.com.cn/uploadfile/2025/0528/20250528054925558.jpg" target="_blank" rel="noopener" title="看台、跑道与球架">79</a><a href="https://www.huaizhong.com.cn/uploadfile/2025/0528/20250528054936855.jpg" target="_blank" rel="noopener" title="看台、跑道与球架">80</a></div><p class="groupTitle">舞台、观众席与展览</p><div class="sourceLinks"><a href="https://www.huaizhong.com.cn/uploadfile/2023/0109/20230109104000544.png" target="_blank" rel="noopener" title="舞台、观众席与展览">81</a><a href="https://www.huaizhong.com.cn/uploadfile/2023/0109/20230109104002409.png" target="_blank" rel="noopener" title="舞台、观众席与展览">82</a><a href="https://www.huaizhong.com.cn/uploadfile/2024/0522/20240522034241752.jpg" target="_blank" rel="noopener" title="舞台、观众席与展览">83</a><a href="https://www.huaizhong.com.cn/uploadfile/2024/0522/20240522034332184.jpg" target="_blank" rel="noopener" title="舞台、观众席与展览">84</a><a href="https://www.huaizhong.com.cn/uploadfile/2024/0522/20240522033320499.jpg" target="_blank" rel="noopener" title="舞台、观众席与展览">85</a><a href="https://www.huaizhong.com.cn/uploadfile/2024/0522/20240522033341397.jpg" target="_blank" rel="noopener" title="舞台、观众席与展览">86</a><a href="https://www.huaizhong.com.cn/uploadfile/2025/0528/20250528054649960.jpg" target="_blank" rel="noopener" title="舞台、观众席与展览">87</a><a href="https://www.huaizhong.com.cn/uploadfile/2025/0528/20250528054731764.jpg" target="_blank" rel="noopener" title="舞台、观众席与展览">88</a><a href="https://www.huaizhong.com.cn/uploadfile/2025/0528/20250528054745673.jpg" target="_blank" rel="noopener" title="舞台、观众席与展览">89</a><a href="https://www.huaizhong.com.cn/uploadfile/2025/0528/20250528054757370.jpg" target="_blank" rel="noopener" title="舞台、观众席与展览">90</a><a href="https://www.huaizhong.com.cn/uploadfile/2023/0109/20230109103859208.png" target="_blank" rel="noopener" title="舞台、观众席与展览">91</a><a href="https://www.huaizhong.com.cn/uploadfile/2023/0109/20230109103901987.png" target="_blank" rel="noopener" title="舞台、观众席与展览">92</a><a href="https://www.huaizhong.com.cn/uploadfile/2023/0109/20230109103902950.png" target="_blank" rel="noopener" title="舞台、观众席与展览">93</a><a href="https://www.huaizhong.com.cn/uploadfile/2023/0109/20230109103907676.png" target="_blank" rel="noopener" title="舞台、观众席与展览">94</a><a href="https://www.huaizhong.com.cn/uploadfile/2023/0109/20230109103910424.png" target="_blank" rel="noopener" title="舞台、观众席与展览">95</a></div></details></div></section></div>
 <div id="match" hidden>
+<div id="tracker18"><canvas id="map18" width="760" height="544"></canvas><div><i id="energy18"></i></div></div>
 <div id="scoreboard"><span id="sLeft"></span><b id="points"></b><span id="sRight"></span><i id="clockText"></i></div><button id="out" class="out">离场</button>
-<div id="shout"></div><div id="matchFoot"><div id="meter"><div id="sweet"></div><div id="needle"></div></div><div id="playHint"></div></div>
+<div id="shout"></div><button id="turbo15">冲刺</button><button id="front15">W　前</button><button id="back15">S　后</button><button id="stepLeft"></button><button id="aimRight"></button><div id="matchFoot">
+<div id="effort"><b id="beatText"></b><div id="beat15"><i id="beatTarget"></i><i id="beatCursor"></i></div><label id="effortText"></label><div><i id="effortFill"></i></div></div>
+<div id="hitBar"><i id="hitFill"></i></div><div id="meter"><div id="sweet"></div><div id="needle"></div></div><div id="playHint"></div></div>
 <div id="pad"><i></i></div><button id="passBtn">传球</button><button class="kick" id="kickBtn"></button>
 <div id="result" hidden><small id="eventName"></small><strong id="finalScore"></strong><p id="recap"></p><div><button id="backGame">返回校园</button><button id="again">再来一场</button></div></div>
 </div><div id="loader"><strong>淮中漫步</strong><span id="status">正在加载校园…</span></div>
 <script>window.onerror=function(e){document.getElementById('status').textContent='加载失败，请用支持 WebGL 的新版浏览器打开。'+e}</script>
+
 <script>/*The MIT License
 
 Copyright © 2010-2023 three.js authors
@@ -981,18 +1032,8 @@ function park(){let prev=seed
  for(let i=0;i<4600;i++){c.fillStyle=pick(['#ffffff26','#052c3740','#e4ecce42']);c.fillRect(ran()*w,ran()*h,ran()*31,ran()*2)}})
  material('water',{map:pond})
 
- for(let k=0;k<28;k++){
- let z=-28+2.72*k,x=-155-2.55*sin(.16*k),w=9+1.54*sin(.57*k)
- box(x,.052,z,w,.051,2.728,0xffffff,'water',0,false)
- bounds(x,z,w,2.722,0,.21)
- for(let t of [-1,1]){
- let u=x+t*w*.5
- if(t===1&&z>14)continue
- for(let j of [-1,0,1])ell(u+.32*ran(),.174,z+j*.83,1.62,.55+.43*ran(),1+ran()*.862,0xa9a396,'stone')
- if(k%3===0)tree(u+2.8*t,z+1.3,6.1+ran()*4,k%2===0?3:0)
- else bush(u+t,z,1.46)
- }
- }
+ path(-155,12,12,79,0x79a45b,'grass',.039)
+ for(let j=0;j<12;j++){tree(-159,-26+j*6.8,6+ran()*3,j%3===0?3:0);bush(-157,-27+j*6.8,1.35)}
  for(let k=0;k<42;k++){
  let x=-168+2.16*sin(k*.163),z=-28+k*2
  if(k>0)connect(x,z,-168+2.16*sin((k-1)*.163),z-2,2.7,0xe6d2b9,'tile',.036+.00018*k)
@@ -1140,10 +1181,7 @@ function extra(){
  label((s<0?'':'← ')+n+(s>0?'':' →'),x,2.304,z-.078,2.193,.411,'#fffcea',PI,'Microsoft YaHei')
  }
  }
- for(let i=0;i<45;i++){
- let t=ran()*TAU,r=ran()*3+4
- disk(-155-2.55*sin(i*.098)+sin(t)*r*.49,.089+ran()*.013,-27+i*1.6,.37+ran()*.43,.036,pick([0x558444,0x608c44,0x809747]))
- }
+ plumPond()
  let water=materials.water
  water.onBeforeCompile=s=>{
  s.uniforms.timeLake=haloTime
@@ -1158,6 +1196,52 @@ function extra(){
 
 
 
+
+
+
+let swans=[]
+function plumPond(){
+ const x=83.2,z=-40.3,rx=5.75,rz=9.6
+ path(x,z,14.4,23.2,0x86a957,'grass',.055)
+ path(92.6,-41,2.1,27.5,0xe9d6b7,'tile',.057)
+ disk(x,.063,z,rx*2,.056,0xffffff,'water',2*rz)
+ for(let j=-19;j<=19;j++){
+ let t=j/20;bounds(x,z+t*rz,2*rx*Math.sqrt(1-t*t),.55,0,.4)
+ }
+ for(let i=0;i<74;i++){
+ let t=i*TAU/74,u=cos(t),v=sin(t),X=x+u*rx,Z=z+v*rz
+ ell(X,.13,Z,.83+ran()*.68,.31+ran()*.45,1.13+ran()*.59,pick([0x968b79,0xbfb49c,0x868474]),'stone')
+ if(i%3===0&&Math.abs(v)>.38){
+ bush(X+u,Z+v,1.24,0x668d43)
+ for(let j=0;j<3;j++)plane(X+.74*u,.44,Z+.74*v,1.82,.91,'petal'+(i%4?2:1),j*1.04)
+ }
+ if(i%11===0&&Math.abs(v)>.42)tree(X+u*1.58,Z+v*1.49,5+ran()*3,3)
+ if(i%7===1)for(let k=0;k<5;k++)disk(X-1.28*u+ran()-.5,.099+k*.003,Z-1.49*v+ran()-.5,.24+ran()*.36,.012,0x638d48)
+ }
+ for(let j of [-1,1]){
+ let g=joint(scene),black=0x202431;g.name='黑天鹅'
+ oval(g,0,.18,0,.57,.45,1.04,black)
+ for(let side of [-1,1])for(let i=0;i<4;i++)oval(g,side*(.183+.012*i),.31+i*.014,-.11-i*.079,.197,.224,.56,i%2?0x363840:0x282b36).rotation.x=.4
+ let arc=new T.CatmullRomCurve3([[0,.26,.28],[0,.54,.39],[0,.92,.16],[0,1.1,.24],[0,1.09,.427]].map(a=>V(...a)))
+ shape(g,new T.TubeGeometry(arc,24,.067,9,false),black,0,0,0,1,1,1)
+ oval(g,0,1.09,.45,.157,.16,.245,black)
+ oval(g,0,1.05,.617,.094,.084,.215,0xe74230).rotation.x=.23
+ oval(g,0,1.032,.693,.064,.061,.042,0xffddbe)
+ for(let f of [-1,1])oval(g,.074*f,1.112,.483,.018,.024,.021,0xffc16a)
+ let wake=new T.Mesh(new T.RingGeometry(.69,.707,40),new T.MeshBasicMaterial({color:0xbad7d0,transparent:true,opacity:.45,side:T.DoubleSide}))
+ wake.rotation.x=-PI/2;wake.scale.x=.74;wake.position.set(0,.034,-.14);g.add(wake)
+ swans.push({g,j})
+ }
+}
+function swim(t){
+ for(let {g,j} of swans){
+ g.visible=!air&&Math.hypot(player.x-83.2,player.z+40.3)<62
+ if(!g.visible)continue
+ let a=t*.000137+(j<0?PI:0)
+ g.position.set(83.2+2.9*cos(a),.084+.008*sin(t*.004),-40.3+4.32*sin(a))
+ g.rotation.y=Math.atan2(-2.9*sin(a),4.32*cos(a))
+ }
+}
 
 
 // 室内建筑
@@ -1345,7 +1429,7 @@ function classroom(c,y,n,k,z,w=9,class8=false){
  for(let s of [-1,1])fan(c+s*2.2,y+3.52,z)
  for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++)if(i||j)glowLamp(c+i*2.65,y+3.53,z+j*3,1.58,PI/2)
  box(c-.92,y+3.074,z,.45,.187,.49,WHITE);box(c-1.15,y+3.075,z,.034,.11,.135,iron)
- let count=w<8.9?4:w>10?6:4+(n+k)%2;for(let j of [-1,0,1])for(let i=0;i<count;i++){
+ let count=w<7.6?3:w<8.9?4:w>12?7:w>10?6:4+(n+k)%2;for(let j of [-1,0,1])for(let i=0;i<count;i++){
  let X=c+.312+(i-(count-1)/2)*1.146,Z=z+j*2.53
  for(let s of [-1,1])benchDesk(X,y,Z+s*.389,PI/2,ran()<.43+.14*k)
  }
@@ -1437,7 +1521,7 @@ function level(x,z,w,d,n,N,sx=x,sz=z,m='terrazzo',dy=H,width=4.5,base=BASE,rev=1
  }
  for(let leg=0;leg<2;leg++){
  let X=leg?down:up,Z=leg?turn:near,dir=leg?rev:-rev,start=y+leg*half,K=Math.ceil(half/.174)
- flights.push({owner,x:X,z:Z,dir,y:start,rise:half,len,rad:r/2})
+ flights.push({owner,x:X,z:Z,dir,y:start,rise:half,len,rad:r/2,steps:K})
  for(let j=0;j<K;j++){
  let p=Z+dir*len*(j+.5)/K,h=start+half*(j+1)/K
  box(X,h-.116,p,r-.009,.232,len/K+.002,0xd9d6ce,'stone')
@@ -1467,15 +1551,20 @@ function pc(x,y,z){
  for(let k=0;k<4;k++)box(x+.181+.04*k,y+.039,z,.022,.008,.43,0x7a8892)
  box(x+.23,y+.023,z-.328,.102,.043,.068,iron)
 }
-const labNames=['物理实验室','化学实验室','生物实验室','地理教室']
+const labNames=['物理实验室','化学实验室','生物实验室','地理教室','综合实验室']
 // 电脑桌的坐姿学生也按楼层合批，和桌椅一起远距隐藏。
 function computerStudent(X,y,z,k){
- const x=X+.666,u=0xf3f6f6,d=0x223d5b,tone=k%2?0xf2bf92:0xe6b18c,ink=k%2?0x26232a:0x362a29
+ const x=X+.666,u=coat,d=0x223d5b,tone=k%2?0xf2bf92:0xe6b18c,ink=k%2?0x26232a:0x362a29
  bounds(x,z,.37,.42,y,y+1.484)
  ell(x,y+.581,z,.36,.19,.388,d)
  ell(x-.041,y+.828,z,.31,.566,.433,u)
  ell(x-.086,y+1.051,z,.309,.179,.475,u)
- ell(x-.087,y+1.108,z,.257,.088,.298,d)
+ const accent=k%2?0xe63c67:skyTrim
+ ell(x-.087,y+1.108,z,.286,.11,.338,accent)
+ ell(x+.033,y+1.019,z,.204,.243,.35,storm)
+ ell(x+.067,y+1.106,z,.161,.084,.307,accent)
+ ell(x-.219,y+.97,z+.112,.019,.082,.082,0xffecca)
+ ell(x-.229,y+.97,z+.112,.014,.067,.067,0xc41c31)
  ell(x-.123,y+1.287,z,.325,.395,.337,tone)
  ell(x-.106,y+1.389,z,.361,.262,.37,ink)
  ell(x-.014,y+1.301,z,.166,.267,.321,ink)
@@ -1487,16 +1576,16 @@ function computerStudent(X,y,z,k){
  ell(x-.45,y+.096,Z,.275,.134,.17,0xe5e7e3)
  let a=z+f*.216,b=z+f*(f>0?.147:.269)
  beam([x-.062,y+1.053,a],[x-.163,y+.84,a],.13,u)
- beam([x-.056,y+1.113,z+f*.14],[x-.084,y+1.067,z+f*.249],.034,0xc44741)
- beam([x-.163,y+.84,a],[x-.369,y+.862,b],.078,tone)
+ beam([x-.056,y+1.113,z+f*.14],[x-.084,y+1.067,z+f*.249],.034,accent)
+ beam([x-.163,y+.84,a],[x-.369,y+.862,b],.112,u)
  ell(x-.418,y+.863,b,.149,.082,.102,tone)
  ell(x-.275,y+1.298,z+.065*f,.02,.029,.02,ink)
  if(k%3===2)box(x-.198,y+1.316,z+f*.151,.191,.017,.02,ink)
  }
 }
-function specialty(x,y,z,k,n,type){
+function specialty(x,y,z,k,n,type,width=9){
  let office=type==='office',computer=type==='pc',bed=type==='dorm'
- plane(x-4.35,y+1.83,z,5.32,1.69,computer?'desktop':'chalk'+(k+n)%3,PI/2)
+ plane(x-width/2+.153,y+1.83,z,5.32,1.69,computer?'desktop':'chalk'+(k+n)%3,PI/2)
  for(let j of [-1,1])for(let u of [-1,1])glowLamp(x+j*2.3,y+3.48,z+u*3)
  if(bed){
  for(let i of [-1,1])for(let j of [-1,1]){
@@ -1509,7 +1598,7 @@ function specialty(x,y,z,k,n,type){
  table(x,z,true,y-BASE);return
  }
  for(let i=0;i<(computer?4:3);i++)for(let j of [-1,0,1]){
- let X=x-2.72+i*(computer?1.54:2.21),Z=z+j*3.04
+ let X=width<8?x-2.31+i*(computer?1.36:1.93):x-2.72+i*(computer?1.54:2.21),Z=z+j*3.04
  solid(X,y+.76,Z,.84,.081,2.02,computer?0xced6d4:office?OAK:0x385661)
  for(let q of [-1,1]){
  box(X,y+.367,Z+q*.872,.64,.74,.077,office?wood:0xa6bdc6)
@@ -1540,7 +1629,7 @@ function windowBay(x,y,z,w,glass){
 }
 // 高三楼一层为贯通门厅，二至五层为临活动厅的整间教室和左侧纵廊。
 function seniorWing(){
- const sx=-8.45,sz=-16.22,w=2.68,door=-11.45,edge=-6.9
+ const sx=-8.65,sz=-16.22,w=3.08,door=-11.45,edge=-6.9
  register('senior','高三教学楼',0,-15.84,64,15.68,5,'teach',13)
  const info=spaces.at(-1)
  Object.assign(info,{sign:-1,count:6,rooms:[],core:sz,stair:sx,stairWidth:w})
@@ -1552,7 +1641,7 @@ function seniorWing(){
  solid(edge,y+H/2,(a+b)/2,.19,H,b-a,WHITE)
  box(edge+.104,y+.109,(a+b)/2,.031,.218,b-a,0x938573)
  }
- for(let z of [-19.89,-8.11])solid(sx,y+H/2,z,3.1,H,.218,WHITE)
+ for(let z of [-19.89,-8.11])solid(sx,y+H/2,z,3.5,H,.218,WHITE)
  solid(edge,y+3.164,door,.199,1.112,1.58,WHITE)
  for(let t of [-1,1])solid(edge,y+1.31,door+t*.79,.277,2.62,.081,0x78553d)
  box(edge,y+2.61,door,.274,.109,1.661,0x78553d)
@@ -1566,8 +1655,8 @@ function seniorWing(){
  }
  }
  }else box(-4.487,y+.109,-14,.041,.218,11.94,0x938573)
- const left=n?[-32,-21,-10]:[-32,-24.6667,-17.3333,-10]
- const right=[6.9,15.2667,23.6333,32]
+ const left=[-32,-24.8,-17.6,-10.4]
+ const right=n?[6.9,19.45,32]:[6.9,15.2667,23.6333,32]
  const pairs=a=>a.slice(1).map((x,j)=>[a[j],x])
  const layout=[...pairs(left),...(n?[[-4.37,6.9]]:[]),...pairs(right)]
  for(let x of new Set(layout.flat())){
@@ -1604,7 +1693,7 @@ function seniorWing(){
  finish()
  }
  if(n)railing(0,y,-23.55,64)
- for(let x of [-31.8,-21,-10,6.9,15.27,23.63,31.8])box(x,y+H/2,-23.46,.365,H,.377,cream)
+ for(let x of [-31.8,-24.8,-17.6,-10.4,6.9,...right.slice(1,-1),31.8])box(x,y+H/2,-23.46,.365,H,.377,cream)
  for(let Z of [-23.68,-8]){
  box(0,y+H-.164,Z,64.33,.246,.49,cream)
  box(0,y+H-.309,Z,64.28,.082,.35,trim)
@@ -1615,10 +1704,17 @@ function seniorWing(){
  roof(0,h+.67,-15.84,17.51,10.65,2.68,PI/2)
  owner=null
 }
+function officeDivider(x,y){
+ for(let [a,b] of [[-58,-57.76],[-56.19,-46]])solid(x,y+H/2,(a+b)/2,.19,H,b-a,WHITE)
+ solid(x,y+3.21,-56.975,.2,1.02,1.57,WHITE)
+ for(let z of [-57.76,-56.19])solid(x,y+1.35,z,.25,2.7,.08,wood)
+ box(x,y+2.7,-56.975,.264,.105,1.67,wood)
+}
 function wing(id,name,x,z,N,place,type='teach',count=4,sign=1){
- let w=10+count*9,d=15.68,cz=z-sign*.16,out=7.68
+ const five=count===5,core=five?x+Math.sign(x)*3.6:x
+ let w=five?46:10+count*9,d=15.68,cz=z-sign*.16,out=7.68
  register(id,name,x,cz,w,d,N,type,place)
- let info=spaces.at(-1);Object.assign(info,{sign,count,rooms:[],core:z,stair:x-2.65,stairWidth:4.38})
+ let info=spaces.at(-1);Object.assign(info,{sign,count:id==='staff'?7:count,rooms:[],core:z,stair:core-2.65,stairWidth:4.38})
  let front=z+sign*4,back=z-sign*8,corr=z+sign*5.84
  for(let n=0;n<N;n++){
  let y=BASE+n*H
@@ -1627,10 +1723,11 @@ function wing(id,name,x,z,N,place,type='teach',count=4,sign=1){
  let a=x+f*w/2
  solid(a,y+H/2,z-sign*2,.235,H,12,brick,'brick')
  for(let j of [-1,1])plane(a+f*.125,y+1.84,z-sign*2+j*2.68,3.69,2.12,'win',f*PI/2)
- solid(x+f*5,y+H/2,z-sign*2,.211,H,12,WHITE)
- solid(x+f*3.54,y+H/2,back,2.92,H,.23,brick,'brick')
+ if(id==='staff'&&f>0)officeDivider(5,y)
+ else solid(core+f*5,y+H/2,z-sign*2,.211,H,12,WHITE)
+ solid(core+f*3.54,y+H/2,back,2.92,H,.23,brick,'brick')
  if(n>0&&id!=='staff'){
- let join=type==='lab'||type==='teach'&&count===4
+ let join=type==='lab'||type==='teach'&&five
  let end=w/2-(join?4:0),start=0
  railing(x+f*(end+start)/2,y,z+sign*(out-.12),end-start)
  let open=id==='staff'||type==='teach'&&x*f<0
@@ -1646,15 +1743,59 @@ function wing(id,name,x,z,N,place,type='teach',count=4,sign=1){
  if(n)windowBay(0,y,z+7.56,4.56,3.26)
  else{doorway(0,y,z+7.56,4.46,2.9);solid(0,y+3.32,z+7.56,4.56,.8,.24,cream)}
  }
- if(type==='lab')solid(x,y+H/2,back,4.16,H,.23,WHITE)
- else if(n>0)railing(x,y,back,4.16)
- else doorway(x,y,back,4.05,3.02,-sign)
+ if(id==='staff'){
+ // 楼梯平台东侧的资料室，入口在平台内侧
+ windowBay(0,y,back,4.16,2.84)
+ solid(.1,y+1.86,-53.9,.18,H,8.05,WHITE)
+ for(let f of [-1,1])solid(2.55+f*1.69,y+1.86,-49.9,1.52,H,.2,WHITE)
+ solid(2.55,y+3.22,-49.9,1.86,1,.2,WHITE)
+ doorway(2.55,y,-49.9,1.8,2.7)
+ label('资料室',2.55,y+3.08,-49.779,1.31,.37,'#fff9dc',0,'Microsoft YaHei','#24565d')
+ info.rooms.push({c:2.55,Z:-53.95,width:4.9,depth:8.1,room:'资料室',n,offset:0})
+ detail(id+'F'+n,0,y+1.6,z,41)
+ for(let f of [-1,1]){
+ let X=2.55+f*1.77
+ solid(X,y+1.08,-53.95,.77,2.16,3.79,wood)
+ for(let j=0;j<5;j++){
+ box(X-f*.398,y+1.1,-55.42+j*.723,.04,2.05,.69,0xe2dcc8)
+ box(X-f*.43,y+1.29,-55.42+j*.723,.04,.115,.32,0x355464)
+ }
+ }
+ glowLamp(2.55,y+3.45,-53.8,1.8)
+ finish()
+ }else if(type==='lab')solid(core,y+H/2,back,4.16,H,.23,WHITE)
+ else if(n>0)railing(core,y,back,4.16)
+ else doorway(core,y,back,4.05,3.02,-sign)
  for(let k=0;k<count;k++){
  let f=k<count/2?-1:1,c=x+f*(9.5+9*(f<0?count/2-1-k:k-count/2)),Z=z-2*sign
- let kind=type==='lab'&&id==='westLab'&&n===4&&k>=2?'pc':type
- let room=kind==='pc'?(k===3?'机房一':'机房二'):kind==='lab'?labNames[k]:type==='office'?['语文组','数学组','外语组','物理组','教研室','教师办公室'][k]:(n+1)+'0'+(k+1)+(type==='dorm'?' 宿舍':' 教室')
+ if(five){let split=x<0?2:3;f=k<split?-1:1;c=x-23+3.6+7.2*k+(f>0?10:0)}
+ let kind=type==='lab'&&id==='westLab'&&n===4&&k>=3?'pc':type
+ let room=kind==='pc'?(k===4?'机房一':'机房二'):kind==='lab'?labNames[k]:type==='office'?['语文组','数学组','外语组','物理组','教研室','教师办公室'][k]:(n+1)+'0'+(k+1)+(type==='dorm'?' 宿舍':' 教室')
+ if(five){
+ const width=7.2,offset=2.55
+ info.rooms.push({c,Z,room,n,width,offset})
+ if(Math.abs(c+f*3.6-x)<22.99)solid(c+f*3.6,y+1.86,Z,.19,H,12,WHITE)
+ windowBay(c,y,back,width,5.09)
+ windowBay(c,y,front,3.28,2.63)
+ for(let j of [-1,1]){
+ solid(c+j*3.48,y+1.86,front,.24,H,.21,WHITE)
+ solid(c+j*offset,y+3.29,front,1.84,.86,.226,cream)
+ doorway(c+j*offset,y,front,1.69,2.85,sign)
+ }
+ box(c,y+3.18,front+sign*.22,1.73,.43,.1,TEAL)
+ label(room,c,y+3.18,front+sign*.28,1.62,.38,'#fff9dc',sign>0?0:PI,'Microsoft YaHei','#24565d')
+ box(c+f*3.52,y+1.86,z+sign*(out-.22),.32,H,.35,cream)
+ box(c+f*3.52,y+1.86,back-sign*.18,.4,H,.35,cream)
+ detail(id+'F'+n,x,y+1.6,z,41)
+ if(type==='teach')classroom(c,y,n,k,Z,width);else specialty(c,y,Z,k,n,kind,width)
+ finish();continue
+ }
  info.rooms.push({c,Z,room,n})
- if(Math.abs(c-x)<w/2-5)solid(c+f*4.5,y+H/2,Z,.195,H,12,WHITE)
+ if(Math.abs(c-x)<w/2-5){
+ let wallX=c+f*4.5
+ if(id==='staff')officeDivider(wallX,y)
+ else solid(wallX,y+H/2,Z,.195,H,12,WHITE)
+ }
  for(let a of [front,back]){
  let b=a===back,shade=b?brick:WHITE
  solid(c,y+.52,a,b?9:5.32,1.04,.218,b?shade:0xe9e4d7,b?'brick':'glaze')
@@ -1711,11 +1852,11 @@ function wing(id,name,x,z,N,place,type='teach',count=4,sign=1){
  roof(x,h+.37,cz,w+1.1,d+.92,2.26)
  if(type!=='dorm')roof(x,h+.67,cz,d+1.83,10.65,2.68,PI/2)
  for(let s of [-1,1]){
- box(x+s*4.71,h/2,cz+d/2+.04,.58,h,.69,cream)
- box(x+s*4.71,h/2,cz-d/2-.04,.58,h,.69,cream)
+ box(core+s*4.71,h/2,cz+d/2+.04,.58,h,.69,cream)
+ box(core+s*4.71,h/2,cz-d/2-.04,.58,h,.69,cream)
  }
- box(x,3.28,cz+d/2+.77,8.34,.55,2.35,cream)
- label(name,x,3.288,cz+d/2+1.957,4.72,.414,'#734328')
+ box(core,3.28,cz+d/2+.77,8.34,.55,2.35,cream)
+ label(name,core,3.288,cz+d/2+1.957,4.72,.414,'#734328')
  owner=null
 }
 
@@ -1803,11 +1944,8 @@ function links(){
  owner=null
  bridge('cross'+s,'年级连廊',s*37.5,5.84,3,3.68,5,false,p)
  bridge('office'+s,'办公楼连廊',s*34,-29.25,4,33.5,5,true,6,[[-46,-42.32,-s],[-23.68,-20,-s]])
- bridge('books'+s,'老馆连廊',s*34,-61,4,30,3,true,16,[[-76,-72,-s]])
- for(let n=1;n<5;n++){
- owner=campusParts[(n<3?'books':'office')+s]
- railing(34*s,BASE+n*H,n<3?-75.9:-45.88,4)
- }
+ owner=campusParts['office'+s]
+ for(let n=0;n<5;n++)solid(34*s,BASE+n*H+1.86,-45.88,4,H,.24,cream)
  owner=null
  }
 }
@@ -1896,8 +2034,7 @@ function hall(id,name,x,z,w,d,N,kind,index,dy=H,height=N*dy,sx=x-w/2+6){
  else level(x,z,w,d,n,N,sx,z,'terrazzo',dy)
  for(let s of [-1,1]){
  let X=x+s*(w/2-.12),Z=z+s*d/2
- let sideOpen=id==='old'
- let skip=sideOpen?4.25:0
+ let skip=0
  let sideEntry=id==='gym'&&s===1&&n===1
  if(sideEntry){
  for(let f of [-1,1]){
@@ -1919,13 +2056,7 @@ function hall(id,name,x,z,w,d,N,kind,index,dy=H,height=N*dy,sx=x-w/2+6){
  box(X+s*.18,y+h*.5,v-1.83,.21,h,.331,cream)
  }
  
- if(id==='old'&&s===1&&n<2){
- for(let j=-4;j<=4;j++)solid(x+7.7*j,y+h/2,Z-.55,.34,h,.34,cream)
- if(n)railing(x,y,Z-.45,w)
- box(x,y+h-.105,Z-.32,w+.38,.313,.58,cream)
- continue
- }
- let door=n===0&&!(id==="library"&&s<0)||id==='old'&&s<0
+ let door=id==='old'?s<0:n===0&&!(id==='library'&&s<0)
  let q=door?2.2:0,a=w/2-q,K=Math.ceil(a/4.3),b=a/K
  for(let f of [-1,1])for(let j=0;j<K;j++){
  let c=x+f*(q+(j+.5)*b)
@@ -1963,6 +2094,7 @@ function hall(id,name,x,z,w,d,N,kind,index,dy=H,height=N*dy,sx=x-w/2+6){
  for(let j=-3;j<=3;j++)box(x+4.1*j,top+.51,z,1.27,.36,d*.68,0xbdd0d3)
  }
  }
+ if(id==='old')return
  box(x,3.42,z+d/2+.91,10,.481,2.42,cream)
  label(name,x,3.45,z+d/2+2.142,5.09,.427,'#624122')
  for(let s of [-1,1]){
@@ -1999,10 +2131,6 @@ function oldRooms(){
  for(let n=0;n<3;n++){
  let y=BASE+n*H
  if(n===2){
- for(let side of [-1,1]){
- solid(side*31.84,y+3.315,-74.01,.24,.81,4.03,cream)
- for(let d of [-1,1])solid(side*31.84,y+1.46,-74.01+1.665*d,.24,2.92,.76,cream)
- }
  info.archive.push({x:0,w:64,n,name:'航空航天展厅'})
  label('航 空 航 天 展 厅',0,y+3.17,-75.86,5.12,.62,'#f9ebbe',0,'Microsoft YaHei','#183757')
  box(0,y+3.49,-76,5.36,.061,.25,0xb9a882)
@@ -2248,7 +2376,7 @@ function gymSteps(){
  const edge=-109.5,x=-96,w=7.32,z=39,end=-106.45,len=x-end,h=5.12,Y=BASE+h
  owner.boxes.push(new T.Box3(V(edge,0,z-w/2),V(x,Y+.2,z+w/2)))
  buildings.push([(edge+x)/2,z,x-edge,w,0,owner])
- flights.push({owner,x,z,dir:-1,y:BASE,rise:h,len,rad:w/2,grand:true,axisX:true})
+ flights.push({owner,x,z,dir:-1,y:BASE,rise:h,len,rad:w/2,grand:true,steps:32,axisX:true})
  slab((edge+end)/2,z,end-edge,w,Y)
  solid((edge+end)/2,2.47,z,end-edge,4.94,w,brick,'brick')
  for(let f of [-1,1])railing((edge+end)/2,Y,z+f*(w/2-.1),end-edge)
@@ -2272,7 +2400,7 @@ function athletics(){
  let Y=BASE+5.12
  for(let n=0;n<2;n++){
  let y=n?Y:BASE
- detail('court'+n,-125,y+1,39,62)
+ detail('court'+n,-125,y+1,39,62);scope.court=n
  box(-123.65,y+.009,39,27.75,.017,34,n?0xe6b581:0xe77d45)
  for(let j=-3;j<=3;j++){
  let z=39+j*4.76
@@ -2293,8 +2421,10 @@ function athletics(){
  }
  box(x,y+.779,z,2.74,.007,.013,WHITE)
  box(x,y+.86,z,.024,.178,1.66,0x182341);box(x,y+.954,z,.029,.016,1.66,WHITE)
+ detail("tableProps",-125,BASE+1,39,62)
  ell(x+.713,y+.803,z+.191,.056,.056,.056,WHITE)
  disk(x-.79,y+.791,z-.478,.2,.02,0xc53c33,.157);box(x-.913,y+.797,z-.478,.134,.02,.038,OAK)
+ detail("court0",-125,BASE+1,39,62);scope.court=0
  if(i<3){solid(x+3.51,y+.384,z,.066,.756,4.7,0x152f70);box(x+3.81,y+.765,z,.092,.034,4.7,WHITE)}
  }
  }else{
@@ -2622,11 +2752,14 @@ function culture(){
  }
  owner=null
 }
+function bambooZ(x){return -65+1.37*sin(x*.185)+.42*sin(x*.37)}
 function bamboo(){
- let x=0,z=-65
- path(0,z,61,2.15,0x978260,'stone',.053)
- path(0,z,4.26,14.03,0xe2d8c6,'tile',.055)
- for(let j=-40;j<=40;j++)if(Math.abs(j)>3)box(j*.741,.055,z,.675,.073,2.08,j%3?0xd4cabb:0xbfb7ac,'stone',-.022+.042*ran())
+ const z=-65
+ for(let j=-44;j<44;j++){
+ let x=j*.74,X=x+.74,A=bambooZ(x),B=bambooZ(X)
+ connect(x,A,X,B,2.01,0x8f8a78,'stone',.056)
+ box((x+X)/2,.048,(A+B)/2,1.89,.075,Math.hypot(.74,B-A)-.045,j%3?0xd6ccba:0xc5b9a4,'stone',Math.atan2(.74,B-A))
+ }
  let tex=paint(512,512,c=>{
  for(let j=0;j<13;j++){
  let a=ran()*6.28,l=90+ran()*152
@@ -2640,15 +2773,15 @@ function bamboo(){
  }
  })
  material('bamboo',{map:tex,side:T.DoubleSide,alphaTest:.38})
- for(let side of [-1,1])for(let s of [-1,1])for(let j=0;j<92;j++){
- let X=side*(3.35+j*.291+ran()*.25),Z=z+s*(1.46+ran()*4.82),h=4.8+ran()*4.63
+ for(let s of [-1,1])for(let j=0;j<106;j++){
+ let X=-30.8+j*.586+ran()*.29,mid=bambooZ(X),Z=mid+s*(1.62+ran()*(3.47-s*(mid-z))),h=4.8+ran()*4.63
  pole(X,h/2,Z,.094,h,pick([0x637839,0x75944c,0x98a35b]))
  for(let t=0;t<7;t++)pole(X,.38+t*h/8,Z,.111,.036,0x45592c)
  for(let k=0;k<3;k++)plane(X,h*(.59+.174*k),Z-s*.4,3.11,2.89,'bamboo',ran()*PI,k===2?-1.08:-.27)
- if(j%4===0)bush(X,Z,.87+ran()*.54)
+ if(j%7===0)bush(X,Z,.79+ran()*.42)
  }
  stone(74,-22,4.6,1.93,'一品梅园')
- for(let j=0;j<12;j++)tree(56+(j%2)*24,-51+Math.floor(j/2)*4.52,7+ran()*2,3)
+ for(let j=0;j<12;j++)tree(56+(j%2)*34.5,-51+Math.floor(j/2)*4.52,7+ran()*2,3)
  path(68,-38,31,23,0x769746,'grass',.036)
  path(68,-38,3,25,0xe8dacc,'tile',.046)
  for(let f of [-1,1]){
@@ -2679,8 +2812,8 @@ function interiors(){
  tiled('redTile',1.39)
  for(let s of [-1,1]){
  let id=s<0?'east':'west',name=s<0?'高一':'高二',p=s<0?9:10
- wing(id,name+'教学楼',62*s,0,5,p)
- wing(id+'Lab',name+'实验楼',62*s,30,5,p,'lab',4,-1)
+ wing(id,name+'教学楼',62*s,0,5,p,'teach',5)
+ wing(id+'Lab',name+'实验楼',62*s,30,5,p,'lab',5,-1)
  path(62*s,15,38,13,0x779852,'grass',.04)
  for(let j=0;j<5;j++)tree(s*(48+j*7),15,6.8+ran()*2,j%2?0:3)
  }
@@ -2688,26 +2821,41 @@ function interiors(){
  wing('staff','教师办公楼',0,-50,5,6,'office',6)
  links();arch();libraries();athletics();culture();bamboo()
  for(let x of [64,97,120,155])for(let j=0;j<4;j++)tree(x,-218-2.14*j,7.1+ran()*3,0)
+ // 办公楼与高三楼之间留出东西步道和通往门厅的十字路口。
+ path(0,-33,64,18.68,0xe0dace,'tile',.039)
+ path(0,-33,64,8.4,0xeae4d9,'tile',.041)
  for(let s of [-1,1]){
- for(let i=0;i<6;i++){
- let x=s*(8.5+i*3.68)
- for(let z of [-33.1]){
- tree(x,z,5.63+ran()*2.2,i%3?0:3)
- bush(x,z+1.33,1.69)
+ for(let side of [-1,1]){
+ let z=-33+side*6.05,X=s*17.5
+ path(X,z,25.4,3.14,0x819d50,'grass',.051)
+ for(let edge of [-1,1]){
+ box(X,.109,z+edge*1.57,25.5,.135,.145,0xaaa69c,'stone')
+ box(X+edge*12.69,.109,z,.14,.135,3.13,0xaaa69c,'stone')
+ }
+ for(let j=0;j<4;j++){
+ let x=s*(7.35+j*6.65)
+ tree(x,z+side*.28,5.1+ran()*1.44,(j+(side>0?1:0))%3?0:3)
+ for(let off of [-1,1])bush(x+off*1.58,z+.29*side,.78+ran()*.36)
+ }
+ for(let j=0;j<19;j++){
+ let x=s*(5.62+1.32*j),col='petal'+(Math.floor(j/5)+(side>0?1:0))%3
+ plane(x,.397,z-side*.96,1.46,.64,col,.15*sin(j),.12*side)
+ plane(x,.435,z-side*.74,1.37,.76,col,.16*cos(j),-1.17)
  }
  }
- path(17*s,-33.1,25,10,0x759343,'grass',.034)
  path(17*s,-65,28,13.55,0x829c4c,'grass',.034)
  }
  for(let z of [-99,-47])path(110,z,124,5,0xddcfb9,'tile',.025)
  for(let i=0;i<6;i++)for(let x of [61,150])tree(x,-85+6.88*i,8.37+ran()*2,i%2?2:0)
- for(let x of [90,99,107,139,148,159]){tree(x,-51,7.66,3);bush(x,-49,2.4)}
+ for(let x of [92,99,107,139,148,159]){tree(x,-51,7.66,3);bush(x,-49,2.4)}
  for(let i=0;i<3;i++)for(let j=0;j<2;j++){
  let z=-117-i*40,x=81+55*j
  wing('dorm'+i+j,'学生公寓 '+(i*2+j+1),x,z,6,18,'dorm')
  for(let k=0;k<6;k++)tree(x-19+k*7.4,z-15,7+ran()*2)
  }
 }
+
+
 
 
 
@@ -2724,19 +2872,51 @@ function cube(p,x,y,z,w,h,d,c){return shape(p,BOX,c,x,y,z,w,h,d)}
 function garment(p,x,y,z,w,h,d,c,top=1,bot=1){
  return shape(p,new T.CylinderGeometry(.5*top,.5*bot,1,16),c,x,y,z,w,h,d)
 }
+const coat=0x192f52,storm=0x243f66,zipper=0x101f39,skyTrim=0x18a5ec
+let crestMap
+function schoolJacket(parent,hero=false,accent=skyTrim){
+ let p=joint(parent)
+ p.name='淮中冲锋衣'
+ if(hero){p.rotation.y=PI;p.scale.set(.98,.88,.98)}
+ // 正面朝向局部 +Z，折叠风帽留在肩背间
+ garment(p,0,.249,0,.466,.633,.331,coat,1.08,.956)
+ garment(p,0,-.053,0,.452,.043,.322,zipper)
+ oval(p,0,.497,0,.524,.203,.342,storm)
+ oval(p,0,.454,-.135,.391,.315,.211,coat)
+ oval(p,0,.568,-.129,.373,.138,.235,storm)
+ oval(p,0,.592,-.113,.314,.11,.203,accent)
+ garment(p,0,.573,0,.249,.107,.232,coat,1.13,.97)
+ garment(p,0,.616,0,.266,.032,.243,accent)
+ cube(p,0,.242,.17,.029,.584,.016,zipper)
+ cube(p,0,.244,.18,.006,.58,.004,0x657691)
+ cube(p,0,.48,.186,.018,.052,.009,0xb5c4cc)
+ for(let f of [-1,1]){
+ let flap=oval(p,f*.08,.547,.126,.159,.072,.062,accent);flap.rotation.z=f*.44
+ let pocket=cube(p,f*.147,.115,.134,.021,.167,.016,zipper);pocket.rotation.z=-f*.39;pocket.rotation.y=f*.42
+ let panel=oval(p,f*.175,.441,.125,.095,.032,.022,accent);panel.rotation.y=f*.54;panel.rotation.z=f*.18
+ oval(p,f*.119,.448,-.158,.23,.034,.022,accent).rotation.y=-f*.27
+ }
+ if(!crestMap)crestMap=paint(160,160,c=>{
+ c.translate(80,80)
+ for(let [r,col] of [[79,'#ee3941'],[74,'#fff5cd'],[56,'#ce1930']]){c.fillStyle=col;c.beginPath();c.arc(0,0,r,0,TAU);c.fill()}
+ c.fillStyle='#fffbec';c.font='bold 69px KaiTi,serif';c.textAlign='center';c.fillText('淮',0,17)
+ c.font='bold 15px Arial';c.fillText('1902',0,39)
+ })
+ let patch=new T.Mesh(new T.PlaneGeometry(.087,.087),new T.MeshBasicMaterial({map:crestMap,alphaTest:.38}))
+ patch.position.set(.103,.391,.163);patch.rotation.y=.27;p.add(patch)
+}
+function jacketArm(shoulder,elbow,sign,accent=skyTrim){
+ oval(shoulder,0,-.028,0,.176,.193,.19,storm)
+ garment(shoulder,0,-.155,0,.169,.261,.181,coat,1.03,.921)
+ oval(elbow,0,0,0,.16,.135,.17,coat)
+ garment(elbow,0,-.111,0,.148,.244,.159,coat,1.066,.864)
+ garment(elbow,0,-.235,0,.122,.057,.127,zipper)
+ cube(elbow,sign*.061,-.225,0,.013,.024,.094,accent)
+}
 function buildHero(){
  body=joint(scene);torsoBase=joint(body,0,.916);torso=joint(torsoBase)
- oval(torso,0,.009,0,.392,.229,.282,navy)
- garment(torso,0,.238,0,.431,.47,.278,navy2,1.108,.938)
- oval(torso,0,.438,0,.486,.162,.262,navy)
- garment(torso,0,.039,0,.393,.078,.264,navy)
- for(let y of [.016,.045])garment(torso,0,y,0,.399,.012,.269,sole)
+ schoolJacket(torso,true)
  garment(torso,0,.539,0,.127,.168,.133,skin)
- garment(torso,0,.504,0,.184,.073,.188,sole,.84,1.18)
- oval(torso,0,.477,-.032,.246,.071,.212,navy)
- cube(torso,0,.252,-.141,.013,.454,.016,0xe5e2dc)
- oval(torso,-.121,.379,-.126,.065,.065,.022,0xcf4040)
- oval(torso,-.121,.379,-.137,.043,.043,.012,0xeae6d6)
  face=joint(torso,0,.556,0)
  oval(face,0,.121,-.022,.244,.298,.245,skin)
  oval(face,0,.176,.014,.285,.267,.288,hair)
@@ -2753,37 +2933,9 @@ function buildHero(){
  }
  oval(face,0,.096,-.144,.024,.026,.022,skin)
  oval(face,0,.064,-.132,.048,.006,.007,0xa56052)
- // Canvas backpack with twin straps and zip pocket
- for(let s of [-1,1]){
- oval(torso,s*.162,.309,.014,.077,.418,.267,0x273c43)
- cube(torso,s*.151,.344,-.114,.048,.293,.039,0x354854).rotation.z=s*.11
- cube(torso,s*.144,.243,-.138,.052,.044,.016,0x909995)
- }
- let bag=joint(torso,0,.265,.184)
- garment(bag,0,-.025,0,.353,.324,.221,0x416567,1,.991)
- oval(bag,0,.127,0,.368,.162,.22,0x497173)
- oval(bag,0,-.174,0,.365,.112,.22,0x345354)
- garment(bag,0,.061,0,.376,.022,.229,0x243d41)
- cube(bag,0,-.088,.092,.275,.148,.082,0x365753)
- cube(bag,0,-.028,.138,.274,.014,.012,0xe3a469)
- cube(bag,.094,-.047,.15,.012,.04,.012,0xeacb91)
- cube(bag,0,.108,.109,.079,.047,.008,0xd5af72)
- for(let s of [-1,1]){
- oval(bag,s*.155,-.09,.023,.089,.129,.103,0x2b4950)
- cube(bag,s*.134,-.084,.096,.017,.136,.029,0x477476)
- }
- garment(bag,-.17,-.029,.034,.061,.159,.061,0x849e9e)
- garment(bag,-.17,.061,.034,.043,.028,.043,0xdde6e8)
- cube(bag,0,.111,.114,.058,.012,.007,0x7b5731)
  for(let s of [-1,1]){
  let shoulder=joint(torso,.243*s,.426,0),elbow=joint(shoulder,0,-.282,0)
- oval(shoulder,0,-.014,0,.151,.176,.151,gray)
- garment(shoulder,0,-.164,0,.151,.263,.149,gray,1,.79)
- for(let q of [-1,1])cube(shoulder,s*.065,-.149,q*.021,.013,.259,.013,sole)
- oval(elbow,0,0,0,.121,.117,.124,gray)
- garment(elbow,0,-.118,0,.122,.239,.124,gray,1.035,.807)
- garment(elbow,0,-.243,0,.103,.069,.108,navy)
- for(let y of [-.231,-.253])garment(elbow,0,y,0,.106,.012,.111,sole)
+ jacketArm(shoulder,elbow,s)
  oval(elbow,0,-.318,-.013,.085,.143,.102,skin);oval(elbow,-s*.028,-.31,-.058,.039,.073,.039,skin)
  arms.push({shoulder,elbow,s})
  let hip=joint(torsoBase,.102*s,-.014,0),knee=joint(hip,0,-.401,0),foot=joint(knee,0,-.386,0)
@@ -2885,7 +3037,7 @@ function support(x,z,y){
  }
  if(cell)for(let f of cell[1]){
  if(f.owner?.gone)continue
- if(Math.abs(f.axisX?z-f.z:x-f.x)>f.rad+.008)continue
+ if(Math.abs(f.axisX?z-f.z:x-f.x)>f.rad+.042)continue
  let t=(f.axisX?x-f.x:z-f.z)*f.dir/f.len
  if(t<-.018||t>1.018)continue
  let u=clamp(t,0,1),h=f.y+(f.steps?Math.ceil(u*f.steps)/f.steps:u)*(f.rise||H)
@@ -2940,7 +3092,7 @@ function jumpClear(x,z,h,base){
 function jumpSide(x,z){
  let s=surface(x,z,jumpFloor,player.y)
  if(!s){
- if(jumpVelocity<=0&&below(x,z,player.y+1.73)<player.y-1.31&&clearAt(x,z,player.y)){
+ if(jumpVelocity<=0&&support(x,z,player.y)<player.y-1.31&&below(x,z,player.y+1.73)<player.y-1.31&&clearAt(x,z,player.y)){
  falling=true;fallSpeed=-jumpVelocity;jumping=onLowObject=false;player.x=x;player.z=z
  }
  return
@@ -3077,7 +3229,7 @@ function nearbyGround(){
 }
 let falling=false,fallSpeed=0,onRoof=false
 function below(x,z,ceiling){
- let best=support(x,z,.16)
+ let best=Math.max(.059,support(x,z,ceiling-.273))
  for(let q of landable.get(Math.floor(x/8)*256+Math.floor(z/8))||[]){
  if(q.owner?.gone||q.y>ceiling)continue
  let u=Math.abs((x-q.x)*q.c-(z-q.z)*q.s),v=Math.abs((x-q.x)*q.s+(z-q.z)*q.c)
@@ -3108,7 +3260,7 @@ function dropTick(dt){
  fallSpeed=Math.min(43,fallSpeed+24*dt)
  player.y=Math.max(target,player.y-fallSpeed*dt)
  if(player.y<=target+.001){
- falling=false;fallSpeed=0;onRoof=target>.28;jumpFloor=target
+ falling=false;fallSpeed=0;onRoof=target>.28&&Math.abs(support(player.x,player.z,target)-target)>.05;jumpFloor=target
  }
 }
 function roofStep(x,z){
@@ -3140,6 +3292,7 @@ function fly(){
 function walk(dt){
  dtFrame=dt
 
+ if(onRoof&&!jumping&&Math.abs(support(player.x,player.z,player.y)-player.y)<.055)onRoof=false
  if(!air&&onRoof&&!jumping&&below(player.x,player.z,player.y+.08)<player.y-.48){onRoof=false;falling=true;return}
  let u=(key.KeyD||key.ArrowRight?1:0)-(key.KeyA||key.ArrowLeft?1:0)+joy[0],v=(key.KeyW||key.ArrowUp?1:0)-(key.KeyS||key.ArrowDown?1:0)-joy[1]
  let fast=key.ShiftLeft||key.ShiftRight||(Math.hypot(...joy)>.9&&(runMode||flyMode||air)),inside=zoneAt(player.x,player.z,player.y)
@@ -3193,8 +3346,10 @@ function walk(dt){
 
 
 // 课间活动和教室里的同学
+
+
 const play=(()=>{
-let active='',done=false,actors=[],pupil,group,hoopBall,socBall,marker,elapsed,lastTime,zoneZ,hoops=0,tries=0,charge=null,shotData=null,aimValue=.6,points,carrier,loose,delay,ballX,ballZ,heldFor,msgTime,tackling,aiWait,stickXY=[0,0],paused=false,hiddenHud=false,freeLook
+let active='',done=false,actors=[],pupil,group,hoopBall,socBall,marker,elapsed,lastTime,zoneZ,hoops=0,tries=0,charge=null,shotData=null,band=.08,aimValue=.6,points,carrier,loose,delay,ballX,ballZ,heldFor,msgTime,tackling,aiWait,stickXY=[0,0],paused=false,hiddenHud=false,freeLook
 const txt=(id,v)=>{if($(id).textContent!==v)$(id).textContent=v}
 function circle(p,r,w,c,y=.02){
  let mesh=new T.Mesh(new T.RingGeometry(r-w,r,36),new T.MeshBasicMaterial({color:c,transparent:true,opacity:.88,side:T.DoubleSide}))
@@ -3202,35 +3357,29 @@ function circle(p,r,w,c,y=.02){
 }
 function student(p,index){
  let self=index<0,blue=index<3,root=joint(p),skinTone=[skin,0xc88762,0xe7ae80,0xf1c598,0xcb936e,0xeeb98e][Math.max(0,index)]
- let shirt=self?0xf7f9fe:blue?0x1673ea:0xf64334,trim=self?navy:0xf7f9ef
+ let trim=0xf7f9ef,accent=index===2||index===4?0xf54070:skyTrim
  let shade=circle(root,.37,.37,0x14271e,.022);shade.material.opacity=.22;shade.scale.y=.68
- let hips=joint(root,0,.86,0),feet=[],hands=[]
- garment(hips,0,.284,0,.438,.592,.292,shirt,1.15,.93)
- garment(hips,0,.022,0,.415,.105,.274,navy)
- oval(hips,0,.52,0,.49,.182,.297,shirt)
+ let hips=joint(root,0,.86,0),feet=[],hands=[],knees=[],elbows=[]
+ schoolJacket(hips,false,accent)
  garment(hips,0,.608,0,.17,.14,.164,skinTone)
- garment(hips,0,.58,0,.228,.07,.216,trim,1,.92)
+ let bib=joint(hips)
  let head=joint(hips,0,.799,.01)
  oval(head,0,0,0,.345,.41,.337,skinTone)
  oval(head,0,.095,-.025,.38,.309,.373,hair)
  for(let k=-2;k<3;k++)oval(head,k*.06,.122-.014*Math.abs(k),.117,.111,.141+.018*sin(k*4),.114,hair).rotation.z=-.24
  for(let f of [-1,1]){
  let arm=joint(hips,f*.229,.495,0),leg=joint(hips,f*.105,-.01,0);hands.push(arm);feet.push(leg)
- garment(arm,0,-.109,0,.144,.261,.164,shirt,.99,.92)
- oval(arm,0,-.025,0,.143,.158,.162,shirt)
- garment(arm,0,-.24,0,.138,.039,.149,trim)
- garment(arm,0,-.396,.022,.105,.295,.115,skinTone)
- oval(arm,0,-.56,.037,.116,.159,.125,skinTone)
+ let elbow=joint(arm,0,-.262,.013)
+ elbows.push(elbow);jacketArm(arm,elbow,f,accent)
+ oval(elbow,0,-.298,.024,.116,.159,.125,skinTone)
  garment(leg,0,-.177,0,.201,.407,.231,navy)
- garment(leg,0,-.512,0,self?.176:.129,.395,.164,self?navy:skinTone)
- garment(leg,0,-.654,0,self?.175:.147,.217,.17,self?navy:trim)
- oval(leg,0,-.771,.047,.19,.143,.337,0xfaf7ee)
- cube(leg,0,-.82,.047,.18,.04,.29,navy)
+ let knee=joint(leg,0,-.37,0);knees.push(knee)
+ garment(knee,0,-.173,0,.177,.442,.188,navy,1.04,.87)
+ oval(knee,0,-.401,.047,.19,.143,.337,0xfaf7ee)
+ cube(knee,0,-.45,.047,.18,.04,.29,navy)
  oval(head,f*.17,-.01,0,.049,.093,.061,skinTone)
  oval(head,f*.067,-.008,.16,.024,.034,.016,hair)
  if(self){
- cube(arm,0,.011,.043,.098,.036,.148,0xd43f43)
- cube(hips,f*.159,.569,.07,.15,.031,.067,0xca3135)
  let ring=shape(head,new T.TorusGeometry(.051,.0055,6,20),0x373843,f*.067,-.009,.17,1,.86,1)
  cube(head,f*.146,.001,.082,.011,.012,.167,0x272732)
  }
@@ -3238,17 +3387,17 @@ function student(p,index){
  for(let side of [-1,1])cube(head,side*.016,-.09,.15,.036,.008,.014,0x91493c).rotation.z=side*.23
  if(self){
  cube(head,0,0,.173,.038,.009,.011,hair)
- cube(hips,0,.285,.149,.011,.534,.016,navy)
- oval(hips,-.115,.427,.139,.061,.065,.018,0x245baa)
- oval(hips,-.115,.427,.149,.033,.039,.012,0xf1f4f8)
  }else{
+ let jerseyCol=blue?0x078aff:0xff3120
+ for(let f of [-1,1])oval(bib,.19*f,.504,0,.124,.197,.355,jerseyCol)
+ garment(bib,0,.247,0,.489,.519,.396,jerseyCol,1.064,.977)
  let num=paint(128,128,g=>{g.fillStyle='white';g.textAlign='center';g.font='bold 112px Arial';g.fillText([8,7,4,9,6,2][index],64,106)})
  for(let f of [-1,1]){
  let jersey=new T.Mesh(new T.PlaneGeometry(.252,.274),new T.MeshBasicMaterial({map:num,transparent:true}))
- jersey.position.set(0,.31,.161*f);jersey.rotation.y=f<0?PI:0;hips.add(jersey)
+ jersey.position.set(0,.27,.212*f);jersey.rotation.y=f<0?PI:0;bib.add(jersey)
  }
  }
- return {root,hips,feet,hands,head,index,f:blue?1:-1,phase:0,kick:0}
+ return {root,bib,hips,knees,elbows,feet,hands,head,index,f:blue?1:-1,phase:0,kick:0}
 }
 let teacher
 function makeTeacher(){
@@ -3327,14 +3476,636 @@ function init(){
  group=joint(scene);group.visible=false
  for(let i=0;i<6;i++)actors.push(student(group,i))
  marker=circle(group,1.35,.18,0xffea6d,.106)
- socBall=ball(false);hoopBall=ball(true)
+ socBall=ball(false);hoopBall=ball(true);equipment()
 }
-function field(){
- if(air||shot>=0||flyMode||falling||player.y>.32||!$('modal').hidden)return ''
- let {x,z}=player
+
+// 跑道贴图使用 1024 × 2048 的圆角矩形，依照弧长换算成各道 400 米。
+let race,duel,court,gear,shuttle,ping,spot,bat=[],ring
+const sprinting=()=>active==='race',rally=()=>active==='ping'||active==='bad'
+function sportsVenue(){
+ let {x,z,y}=player
+ if(!campusParts.gym.gone&&x>-138&&x< -109.7&&z>21.5&&z<56.8){
+ let i=clamp(Math.round((x+134.24)/7.02),0,3)
+ if(Math.abs(y-BASE)<.48){
+ let j=clamp(Math.round((z-26.7)/8.08),0,3)
+ court={x:-134.24+7.02*i,z:26.7+j*8.08,y:BASE};return 'ping'
+ }
+ if(Math.abs(y-BASE-5.12)<.48){
+ court={x:-134.24+7.02*i,z:z<39?31:47,y:BASE+5.12};return 'bad'
+ }
+ }
+ if(y>.32)return ''
+ let dist=Math.hypot((x+119)/44,Math.max(0,Math.abs(z+124)-40.5)/40.5)
+ if(dist<1.035)return 'race'
  if(Math.abs(x)<40&&Math.abs(z+178)<41)return 'football'
  if(Math.abs(x+55)<14.48&&Math.abs(z+60+21*clamp(Math.round((-z-60)/21),0,6))<8.4)return 'basket'
  return ''
+}
+function lane(n){
+ let r=512-12.5-n*13,rx=88*r/1024,rz=162*r/2048,pts=[],len=0
+ function addPt(x,z){let p=pts.at(-1);if(p)len+=Math.hypot(p.x-x,p.z-z);pts.push({x,z,len})}
+ addPt(-rx,37.82)
+ for(let i=0;i<=96;i++)addPt(-rx*cos(i*PI/96),40.5+rz*sin(i*PI/96))
+ for(let i=0;i<=96;i++)addPt(rx*cos(i*PI/96),-40.5-rz*sin(i*PI/96))
+ addPt(-rx,37.82)
+ return d=>{
+ let l=((d%400+400)%400)*len/400,lo=0,hi=pts.length-1
+ while(hi-lo>1){let m=(lo+hi)>>1;if(pts[m].len>l)hi=m;else lo=m}
+ let a=pts[lo],b=pts[hi],t=(l-a.len)/(b.len-a.len)
+ return V(-119+a.x+(b.x-a.x)*t,.065,-124+a.z+(b.z-a.z)*t)
+ }
+}
+function beginRace(){
+ race={v:0,metres:0,last:-10,foot:0,stamina:100,pace:0,combo:0,max:0,best:0,boost:false,step:.444,feedback:'',until:0,hits:0,steps:0}
+ try{race.best=Number(localStorage.getItem('hz400tempo'))||0}catch{}
+ for(let a of actors){
+ a.lane=lane([4,1,2,3,5,6][a.index]);a.time=[0,57,52.8,60.4,55,64][a.index]+Math.random()*1.6-.8
+ a.phase=a.index*.6
+ }
+ txt('sLeft','400 米');txt('sRight','第 1 / 6')
+ txt('playHint','交替按 A、D 踩绿区 · 空格切换冲刺')
+ txt('stepLeft','A　左脚');txt('kickBtn','右脚　D')
+ $('turbo15').classList.remove('lit15')
+}
+function sectionPace(r){
+ let d=r.metres
+ return d<24?['起跑',.468-.003*d]:d<112?['弯道',.396]:d<199?['直道',.294]:d<306?['弯道',.417]:['直道',.302]
+}
+function stride(side){
+ let r=race,t=elapsed-3
+ if(t<0||t-r.last<.085)return
+ let first=!r.steps,miss=side===r.foot,e=first?0:t-r.last-r.step,dev=Math.abs(e)
+ let good=!miss&&dev<=.054,great=good&&dev<=.027
+ r.steps++;r.last=t;r.foot=side;r.combo=good?r.combo+1:0;r.max=Math.max(r.max,r.combo)
+ if(good)r.hits++
+ let quality=miss?0:great?1:good?.84:dev<.107?.45:.13
+ r.pace=r.pace*.58+quality*.42
+ r.stamina=Math.max(0,r.stamina-(good?.15:.48))
+ if(!good)r.v*=miss?.74:.93
+ r.feedback=miss?'换脚':great?'精准':good?'踩中':e<0?'太快，放慢':'太慢，提速'
+ r.until=t+.5
+ r.step=sectionPace(r)[1]*(r.boost?.84:1)+(r.stamina<12?.045:0)
+}
+function raceStep(dt){
+ let r=race,t=elapsed-3
+ if(t<0){txt('shout','准备　'+Math.ceil(-t));return}
+ let idle=t-r.last>r.step+.18
+ if(idle){r.combo=0;r.pace*=Math.exp(-dt*2)}
+ if(r.boost&&r.steps)r.stamina=Math.max(0,r.stamina-dt*3.35)
+ if(r.stamina<1)r.boost=false
+ let tired=r.stamina<12?.74:1
+ let target=idle?0:(3.45+4.41*r.pace+Math.min(10,r.combo)*.049+(r.boost?1.32:0))*tired
+ r.v+=(target-r.v)*(1-Math.exp(-dt*(target?2.54:3.45)))
+ r.metres=Math.min(400,r.metres+r.v*dt)
+ if(r.metres>=400||t>=95){
+ let rank=1+actors.slice(1).filter(a=>a.time<t).length
+ let pb=r.metres>=400&&(!r.best||t<r.best)
+ if(pb)try{localStorage.setItem('hz400tempo',t.toFixed(2))}catch{}
+ endSport('田径场 · 400 米',r.metres<400?'未完赛':t.toFixed(2)+' 秒',(r.metres<400?'完成 '+Math.floor(r.metres)+' 米':'第 '+rank+' 名'+(pb?' · 个人最佳':''))+'　节奏命中 '+Math.round(100*r.hits/(r.steps||1))+'% · 最长 '+r.max+' 连击')
+ }
+}
+function showRace(){
+ let r=race,t=Math.max(0,elapsed-3),rank=1
+ for(let a of actors){
+ let d=a.index?400*Math.max(0,t-.86*(1-Math.exp(-t*1.8)))/(a.time-.86):r.metres
+ if(a.index&&d>r.metres)rank++
+ let s=Math.min(d,409+a.index*.25),pos=a.lane(s),dir=a.lane(s+1).sub(a.lane(s-1)).normalize()
+ let v=a.index?d>s||!t?0:8:r.v,phase=s*1.76+a.phase
+ a.root.position.copy(pos);a.root.rotation.y=Math.atan2(dir.x,dir.z)
+ a.hips.position.y=.86+.056*Math.abs(sin(phase))*v/9
+ a.hips.rotation.x=.025*v+(t?0:.28)
+ for(let j=0;j<2;j++){
+ let swing=sin(phase)*(j?1:-1)*v/9
+ a.feet[j].rotation.x=-swing*.82-.29
+ a.knees[j].rotation.x=(.48+Math.max(0,cos(phase)*(j?1:-1))*.96)*v/9
+ a.hands[j].rotation.x=swing*.86+.39
+ a.elbows[j].rotation.x=-1.38
+ a.hands[j].rotation.z=(j?1:-1)*.19
+ }
+ }
+ let a=actors[0],pos=a.root.position,behind=a.lane(r.metres-4.72)
+ marker.position.set(pos.x,.116,pos.z)
+ lens(61,.08);camera.position.set(behind.x,2.38,behind.z);camera.lookAt(a.lane(r.metres+3.1).setY(1.14))
+ txt('points',Math.floor(r.metres)+' m');txt('sRight','第 '+rank+' / 6');txt('clockText',t.toFixed(2)+' s')
+ let progress=r.steps?clamp((t-r.last)/r.step,0,1.42):0
+ let hot=r.steps&&Math.abs(progress-1)*r.step<=.054
+ if(elapsed>=3)txt('shout',!r.steps?'跑！任选一脚起步':(t<r.until?r.feedback+(r.combo>1?' × '+r.combo:''):'继续迈步')+(r.stamina<12?' · 体力不足':''))
+ $('beatCursor').style.left=(progress/1.42*100)+'%'
+ $('beatTarget').style.width=(.108/r.step/1.42*100)+'%'
+ $('stepLeft').classList.toggle('next',!!hot&&r.foot===1);$('kickBtn').classList.toggle('next',!!hot&&r.foot===-1)
+ $('turbo15').classList.toggle('lit15',r.boost)
+ txt('turbo15',r.boost?'收力':'冲刺')
+ txt('beatText',(r.boost?'冲刺':sectionPace(r)[0])+' · '+Math.round(60/r.step)+' 步/分　'+(r.foot===0?'准备':r.foot===1?'← 左脚':'右脚 →'))
+ txt('effortText',r.v.toFixed(1)+' m/s　体力 '+Math.ceil(r.stamina)+'%')
+ $('effortFill').style.width=r.stamina+'%'
+}
+function endSport(name,score,summary){
+ done=true;$('match').classList.add('done');$('result').hidden=false
+ txt('eventName',name);txt('finalScore',score);txt('recap',summary)
+}
+
+function equipment(){
+ gear=joint(group);gear.visible=false
+ ping=oval(gear,0,0,0,.087,.087,.087,0xffeb8c)
+ shuttle=joint(gear)
+ oval(shuttle,0,0,0,.103,.112,.103,0xffdd52)
+ garment(shuttle,0,.106,0,.165,.169,.165,0xfffdf4,1,.36)
+ garment(shuttle,0,.045,0,.085,.025,.085,0x235064)
+ spot=circle(gear,.23,.033,0xffdd85)
+ for(let i=0;i<2;i++){
+ let g=joint(gear),face=joint(g),paddle=joint(g);bat.push({g,face,paddle})
+ let c=i?0xe45247:0x219bff
+ cube(paddle,0,.085,0,.045,.243,.049,0xb28257)
+ oval(paddle,0,.27,0,.236,.253,.028,c)
+ cube(face,0,.242,0,.027,.482,.027,0xe8ecf1)
+ cube(face,0,.074,0,.043,.19,.043,c)
+ shape(face,new T.TorusGeometry(.164,.015,6,24),c,0,.606,0,1,1.24,1)
+ for(let j=-3;j<=3;j++){
+ let l=Math.sqrt(1-j*j/16)
+ cube(face,j*.041,.606,0,.004,.404*l,.005,0xe6ece3)
+ cube(face,0,.606+j*.05,0,.323*l,.004,.005,0xe6ece3)
+ }
+ }
+}
+function beginDuel(){
+ let bad=active==='bad'
+ duel={bad,x:[0,0],depth:[bad?3.9:1.635,bad?3.9:1.635],count:0,best:0,pause:2,t:0,swing:[-5,-5],aim:0,front:false,width:bad?2.16:.56,streak:0,lastDest:0,types:[],over:0,reach:0}
+ for(let b of bat){b.face.visible=bad;b.paddle.visible=!bad}
+ ping.visible=!bad;shuttle.visible=bad
+ txt('sLeft','你');txt('sRight','对手');txt('stepLeft','A　左');txt('aimRight','D　右')
+ txt('playHint',matchMedia('(pointer:coarse)').matches?'移动到位后点击球 · 金区自动进攻':(bad?'A/D 左右　W/S 前后':'A/D 左右')+' · 空格击球 · 金区自动进攻')
+ say(bad?'判断前后场，再选左右落点':'先选左右站位，等球弹起',1.9)
+}
+function serveDuel(){
+ let q=duel
+ q.fatigue=0;q.count=0;q.x=[0,0];q.depth.fill(q.bad?3.9:1.635);q.swing[1]=elapsed
+ q.aim=0;q.front=false;q.streak=0;q.lastDest=0
+ launchDuel(1,Math.random()<.5?-1:1,false,'发球',1.47)
+}
+function launchDuel(from,dir,front,type,duration){
+ let q=duel
+ q.from=from;q.src=q.x[from];q.dep=q.depth[from];q.dir=dir;q.frontBall=front;q.to=dir*q.width
+ q.target=q.bad?(front?1.88:5.21):1.635
+ q.t=0;q.type=type;q.time=duration;q.pause=0
+ q.curve=type==='侧旋'?dir*.31:0
+ q.fast=['扣杀','快攻','拉球'].includes(type)
+ q.hotStart=q.fast?.768:q.bad?.795:.81
+ q.hotEnd=1.035;q.perfect=q.fast?.9:.925
+ q.narrow=q.fast?.068:.057
+ q.react=.145+Math.random()*.105
+ if(from===1){q.aim=0;q.front=false}
+}
+function scoreDuel(who,reason){
+ let q=duel
+ points[who]++;q.pause=1.55
+ say(reason+' · '+(who?'对手得分':'你得分'),1.47)
+ if(points[who]===5)endSport((q.bad?'羽毛球':'乒乓球')+' · 五分赛',points.join(' : '),(who?'对手获胜':'你赢了！')+'　最长回合 '+q.best+' 拍')
+}
+function inReach(q,i){
+ return Math.abs(q.x[i]-q.to)<(q.bad?.93:.266)&&Math.abs(q.depth[i]-q.target)<1.02
+}
+function hitZone(q){return !q.pause&&q.from===1&&q.t>=q.hotStart&&q.t<=q.hotEnd&&inReach(q,0)}
+function swingDuel(){
+ let q=duel
+ if(q.pause||q.from!==1)return
+ q.swing[0]=elapsed
+ if(q.t<q.hotStart)return scoreDuel(1,'出手太早')
+ if(!inReach(q,0))return scoreDuel(1,'没跑到落点')
+ let e=q.t-q.perfect,perfect=Math.abs(e)<=q.narrow
+ const attack=perfect
+ // 抢前点击斜线，等球到身侧打直线。
+ let dir=e<0?-q.dir:q.dir
+ q.streak=dir===q.lastDest?q.streak+1:0;q.lastDest=dir
+ q.count++;q.best=Math.max(q.best,q.count)
+ let front=q.bad&&attack&&q.frontBall
+ let type=q.bad?(attack?front?'放网':'扣杀':'高远球'):(attack?'拉球':'挡球')
+ let duration=q.bad?(attack?front?.83:.72:1.36):(attack?.67:1.08)
+ if(!perfect)duration+=.11
+ launchDuel(0,dir,front,type,duration)
+ q.fatigue+=.056+(Math.abs(q.x[1]-q.to)/q.width)*.048+(attack?.078:0)
+ q.react+=(attack?.105:0)+Math.max(0,q.fatigue-.19)*.219
+ q.react-=Math.min(.13,q.streak*.075)
+ q.speed=(q.bad?5.36:1.33)*(1+Math.min(.18,q.streak*.1))*clamp(1.05-q.fatigue*.45,.45,1)
+ if(q.fatigue>=1.13)q.speed=0
+ say(type+' · '+(e<0?'斜线':'直线')+(perfect?'　精准':''),.51)
+}
+function duelStep(dt){
+ let q=duel
+ if(q.pause>0){q.pause-=dt;if(q.pause<=0)serveDuel();return}
+ q.t+=dt/q.time
+ let side=1-q.from,t=q.t
+ // 玩家移动到所选区域。对手读球、回中，并预判连续的同侧进攻。
+ let x=side?q.to:q.aim*q.width,z=side?q.target:q.bad?(q.front?1.88:5.21):1.635
+ let move=side?q.speed:q.bad?8.82:2.41
+ if(!side||t*q.time>q.react){
+ let dx=x-q.x[side],dz=z-q.depth[side],scale=Math.min(1,move*dt/(Math.hypot(dx,dz)||1))
+ q.x[side]+=scale*dx;q.depth[side]+=scale*dz
+ }
+ if(t>.18){
+ let rest=q.from
+ q.x[rest]+=((rest===1?q.lastDest*Math.min(.44,q.streak*.24)*q.width:0)-q.x[rest])*dt*1.6
+ if(q.bad)q.depth[rest]+=(3.88-q.depth[rest])*dt*1.56
+ }
+ if(side&&t>=.982){
+ if(!inReach(q,1)||q.fatigue>=1.13)return scoreDuel(0,q.fatigue>.72?'对手回防不及':'打到空当')
+ q.swing[1]=elapsed;q.count++;q.best=Math.max(q.best,q.count)
+ let dir=Math.random()<.67?-q.dir:q.dir,fast=q.count>2&&(q.streak>0||Math.random()<.43)
+ let front=q.bad&&Math.random()<(q.frontBall?.24:.51)
+ let type=q.bad?(front?'吊球':fast?'扣杀':'高远球'):(fast?'快攻':Math.random()<.6?'侧旋':'推挡')
+ let duration=q.bad?(front?1.26:fast?1.08:1.51):(fast?.9:1.17)
+ launchDuel(1,dir,front,type,duration-Math.min(.14,q.count*.009))
+ }else if(!side&&t>q.hotEnd)scoreDuel(1,inReach(q,0)?'出手太晚':'错过落点')
+}
+function showDuel(){
+ let q=duel,{x,z,y}=court,b=q.bad,t=clamp(q.t,0,1),len=b?4.65:1.635
+ let pos=(u,h,v)=>b?V(x+u,y+h,z+v):V(x+v,y+h,z-u)
+ for(let i=0;i<2;i++){
+ let a=actors[i?3:0],d=i?-1:1,sw=clamp((elapsed-q.swing[i])/.34,0,1),m=sin(sw*PI)
+ a.root.position.copy(pos(q.x[i]-d*(b?.53:.36),b?.06:.02,d*(q.depth[i]+(b?.47:.345))))
+ a.root.rotation.y=b?(i?0:PI):-d*PI/2
+ a.hips.rotation.x=.16;
+ let step=sin(elapsed*18)*(q.pause?0:Math.min(.4,Math.abs((i===1-q.from?q.to:0)-q.x[i])))
+ a.feet[0].rotation.x=step;a.feet[1].rotation.x=-step;a.hands[0].rotation.set(b?-2.13-m*.8:-1.13-m*.49,0,-.66)
+ a.hands[1].rotation.set(-.33,0,.31)
+ let g=bat[i].g
+ g.position.copy(a.hands[0].localToWorld(V(0,-.56,.037)).sub(group.position))
+ g.rotation.set(-d*(b?.63:.32),b?0:PI/2,d*(.7-1.11*m),'YXZ')
+ }
+ let ball=b?shuttle:ping
+ let h=b?(q.dep<3?1.33:2.12)*(1-t)+(q.frontBall?1.29:2.08)*t+(q.fast?2.2:q.frontBall?5.55:9.25)*t*(1-t):t<.68?1.09-.302*t/.68+(q.fast?1.58:2.64)*t*(.68-t):.788+.302*(t-.68)/.32+2.35*(t-.68)*(1-t)
+ ball.visible=!q.pause;spot.visible=!q.pause
+ let side=q.from?1:-1
+ ball.position.copy(pos((q.src||0)*(1-t)+(q.to||0)*t+(q.curve||0)*sin(PI*t),h,side*((q.target||len)*t-(q.dep||len)*(1-t))))
+ if(b)ball.rotation.x=-side*(.66+1.7*(1-t))
+ spot.position.copy(pos(q.to||0,b?.077:.798,side*(b?q.target||len:.61)));spot.scale.setScalar(b?1.73:.59)
+ let hot=hitZone(q)
+ spot.material.color.setHex(hot?0x4eff94:0xffe083)
+ $('kickBtn').classList.toggle('next',!!hot)
+ let incoming=!q.pause&&q.from===1,perfect=hot&&Math.abs(q.t-q.perfect)<=q.narrow
+ $('kickBtn').classList.toggle('goldHit',!!perfect)
+ $('hitFill').style.left=(incoming?Math.min(1,q.t/q.hotEnd)*100:0)+'%'
+ if(incoming){
+ let start=q.hotStart/q.hotEnd*100,mid=q.perfect/q.hotEnd*100,w=q.narrow/q.hotEnd*100
+ $('hitBar').style.background='linear-gradient(90deg,#526663 '+start+'%,#41b88a '+start+'% '+(mid-w)+'%,#ffca54 '+(mid-w)+'% '+(mid+w)+'%,#41b88a '+(mid+w)+'%)'
+ txt('shout',q.type+'　'+(q.dir<0?'← 左':'右 →')+(b?q.frontBall?' · 前场':' · 后场':'')+(inReach(q,0)?'　已到位':''))
+ }
+ for(let [id,yes] of [['stepLeft',q.aim<0],['aimRight',q.aim>0],['front15',q.front],['back15',!q.front]])$(id).classList.toggle('lit15',!!yes)
+ txt('kickBtn',matchMedia('(pointer:coarse)').matches?'击球':'击球 · 空格')
+ 
+ txt('points',points.join(' : '));txt('clockText',q.count+' 拍'+(q.fatigue>.6?' · 对手疲劳':''))
+ lens(b?56:51,.06)
+ camera.position.copy(pos(b?.6:.47,b?4.15:2.94,b?9.53:3.37))
+ camera.lookAt(pos(0,b?1.52:.95,b?1.34:.39))
+}
+
+// 双楼追逐。两栋楼各开放三层，沿两端连廊及各自楼梯通行。
+let mission,officeScene,returnSpot,wardens=[],files18=[],gates18=[]
+function badge18(p,name,color){
+ const map=paint(192,96,(c,w,h)=>{
+ c.fillStyle=color;c.beginPath();c.roundRect(2,2,w-4,h-4,32);c.fill()
+ c.fillStyle='#fff';c.textAlign='center';c.font='bold 67px Microsoft YaHei';c.fillText(name,96,72)
+ })
+ let plate=new T.Sprite(new T.SpriteMaterial({map,transparent:true,depthWrite:false}));p.add(plate)
+ plate.position.y=2.18;plate.scale.set(.74,.37,1)
+}
+function warden18(i){
+ const root=joint(officeScene),suit=i?0x254880:0x854238,shirt=0xf5f1df,ink=0x282427
+ const name=i?'凯':'清',chest=joint(root,0,.918,0),limbs=[]
+ root.name=name
+ circle(root,.43,.38,0x202027,.019).material.opacity=.2
+ garment(chest,0,.245,0,.521,.68,.359,suit,1.08,.97)
+ oval(chest,0,.51,0,.586,.18,.359,suit)
+ garment(chest,0,.601,0,.19,.144,.178,skin)
+ cube(chest,0,.404,.188,.151,.299,.017,shirt)
+ cube(chest,0,.381,.204,.052,.34,.019,i?0xa54137:0x213a5e)
+ let head=joint(chest,0,.785,.025)
+ oval(head,0,.012,0,.338,.411,.339,skin)
+ oval(head,0,.112,-.036,.367,.273,.374,ink)
+ oval(head,-.056,.146,.085,.28,.105,.171,ink).rotation.z=i?-.16:.24
+ for(let f of [-1,1]){
+ let leg=joint(chest,.125*f,-.035,0),arm=joint(chest,.277*f,.478,0)
+ limbs.push({leg,arm,f})
+ garment(leg,0,-.386,0,.21,.792,.248,0x283447,1,.83)
+ oval(leg,0,-.801,.061,.199,.147,.355,ink)
+ garment(arm,0,-.269,0,.169,.622,.182,suit,1.03,.77)
+ oval(arm,0,-.62,.051,.13,.164,.143,skin)
+ oval(head,.066*f,0,.164,.024,.033,.015,ink)
+ cube(head,.067*f,.044,.157,.074,.012,.015,ink).rotation.z=.15*f
+ oval(head,.163*f,-.014,0,.039,.087,.056,skin)
+ if(!i)shape(head,new T.TorusGeometry(.054,.006,5,20),ink,.066*f,0,.18,1,.84,1)
+ }
+ if(!i)cube(head,0,.002,.18,.031,.008,.012,ink)
+ cube(head,0,-.08,.153,.071,.008,.018,0x8d4831)
+ badge18(root,name,i?'#2451a0':'#b33627')
+ return {root,name,limbs,chest,i}
+}
+const chaseTotal=24
+function inPlay20(x,z){
+ let a=Math.abs(x)
+ return (a<=32&&z>=-57.61&&z<=-42.9&&!(x> -4.98&&x<.03&&z< -52.5))||
+ (a<=32&&z>=-23.23&&z<=-8.4)||(a<=6.44&&z>=-9&&z<=-7.98)||
+ (a>=32&&a<=35.28&&z>=-45.38&&z<=-20.48)
+}
+function setupOffice(){
+ officeScene=joint(scene);officeScene.visible=false;wardens=[warden18(0),warden18(1)]
+ for(let i=0;i<chaseTotal;i++){
+ let g=joint(officeScene),folder=joint(g,0,1.15,0)
+ const paper=0xfffae5
+ cube(folder,0,0,0,.61,.432,.102,0xf19825)
+ cube(folder,-.181,.224,0,.25,.089,.087,0xffcd65)
+ cube(folder,0,.041,0,.548,.381,.109,paper)
+ for(let f of [-1,1]){
+ let face=cube(folder,0,-.028,f*.079,.601,.384,.054,0xffb41c);face.material.emissive.setHex(0x985007)
+ cube(folder,0,.016,f*.114,.376,.113,.012,paper)
+ cube(folder,0,.016,f*.125,.226,.021,.012,0x704222)
+ }
+ let ring=circle(g,.5,.041,0xffdb66,.029)
+ let spark=shape(g,new T.OctahedronGeometry(.108),0xffeb88,0,1.72,0,1,1.4,1);spark.material.emissive.setHex(0xb67a10)
+ files18.push({g,folder,ring})
+ }
+ for(let j=0;j<12;j++){
+ let g=joint(officeScene);gates18.push(g)
+ for(let k=0;k<2;k++){
+ let tape=cube(g,0,.72+.45*k,0,1,.1,.04,0xffc959)
+ for(let t=-4;t<=4;t++)cube(g,t*.11,.72+.45*k,0,.042,.12,.048,0x1a3243).rotation.z=-.33
+ }
+ }
+}
+function nav18(base){
+ let nodes=[],adj=[],maps=Array.from({length:3},()=>new Map())
+ function add(x,y,z){let i=nodes.length;nodes.push(V(x,y,z));adj.push([]);return i}
+ function link(a,b){if(a===undefined||b===undefined)return;adj[a].push(b);adj[b].push(a)}
+ for(let d=0;d<3;d++){
+ let y=base+d*H,map=maps[d]
+ for(let u=-70;u<=70;u++)for(let v=-115;v<=-17;v++){
+ let x=u/2,z=v/2,k=u*256+v
+ if(!inPlay20(x,z)||x>=-5&&x<=0&&z<-46.5||x>=-10.2&&x<=-7.1&&z< -12.75&&z> -19.1||!clearAt(x,z,y,.307)||Math.abs(support(x,z,y)-y)>.018)continue
+ let i=add(x,y,z);map.set(k,i)
+ for(let offset of [1,256,257,255]){
+ let j=map.get(k-offset)
+ if(j===undefined||offset>=255&&offset!==256&&(!map.has(k-256)||!map.has(k-offset+256)))continue
+ let b=nodes[j]
+ if(clearAt((x+b.x)/2,(z+b.z)/2,y,.307))link(i,j)
+ }
+ }
+ }
+ for(let d=0;d<2;d++)for(let [up,down,edge,at] of [[-1.5,-3.5,-46.54,-46],[-8,-9.5,-12.76,-12.5]]){
+ let last=maps[d].get(up*512+2*at),top=maps[d+1].get(down*512+2*at)
+ if(last===undefined||top===undefined)continue
+ for(let [x,z,height] of [[up,edge,0],[up,edge-3.98,.5],[up,edge-5,.5],[down,edge-5,.5],[down,edge-3.98,.5],[down,edge,1]]){
+ let a=nodes[last],b=V(x,base+(d+height)*H,z),n=Math.ceil(a.distanceTo(b)*2)
+ for(let j=1;j<=n;j++){let p=a.clone().lerp(b,j/n),id=add(p.x,p.y,p.z);link(last,id);last=id}
+ }
+ link(last,top)
+ }
+ const queue=new Int32Array(nodes.length),back=new Int32Array(nodes.length)
+ function nearest(p){
+ let best=-1,dist=Infinity
+ for(let i=0;i<nodes.length;i++){
+ if(seen&&!seen[i])continue
+ let a=nodes[i],val=(a.x-p.x)**2+(a.z-p.z)**2+4*(a.y-p.y)**2
+ if(val<dist){best=i;dist=val}
+ }
+ return best
+ }
+ function route(start,goal){
+ back.fill(-1);back[start]=start;queue[0]=start
+ for(let head=0,end=1;head<end&&back[goal]<0;head++){
+ let i=queue[head]
+ for(let j of adj[i])if(back[j]===-1){queue[end++]=j;back[j]=i}
+ }
+ let ids=[]
+ if(back[goal]>=0)for(let j=goal;j!==start;j=back[j])ids.push(j)
+ return ids.reverse()
+ }
+ let seen=null,start=nearest(V(0,base,-44));seen=new Uint8Array(nodes.length)
+ queue[0]=start;seen[start]=1
+ for(let i=0,end=1;i<end;i++)for(let j of adj[queue[i]])if(!seen[j]){seen[j]=1;queue[end++]=j}
+ let rooms=Array.from({length:6},()=>new Map())
+ let pools=['staff','senior'].map(id=>spaces.find(s=>s.owner.id===id).rooms)
+ for(let [d,map] of maps.entries())for(let id of map.values()){
+ if(!seen[id])continue
+ let {x,z,y}=nodes[id],office=z< -42
+ if(Math.abs(x)>31.3||!(office?z< -47.5:z> -18.75&&z< -8.9))continue
+ let room=pools[office?0:1].find(a=>a.n===d&&Math.abs(x-a.c)<(a.width||9)/2-.62&&Math.abs(z-a.Z)<(a.depth||12)/2-.56)
+ if(!room||!clearAt(x,z,y,.38))continue
+ let m=rooms[2*d+(office?0:1)]
+ if(!m.has(room))m.set(room,[])
+ m.get(room).push(id)
+ }
+ return {nodes,nearest,route,rooms,seen}
+}
+function drawFiles20(nav){
+ let ids=[]
+ for(let rooms of nav.rooms){
+ let choices=[...rooms].sort((a,b)=>a[0].c-b[0].c)
+ for(let half of [choices.slice(0,3),choices.slice(3)]){
+ for(let k=0;k<2;k++){
+ let pool=half.splice(Math.floor(Math.random()*half.length),1)[0][1]
+ ids.push(pool[Math.floor(Math.random()*pool.length)])
+ }
+ }
+ }
+ return ids
+}
+function openOffice(){
+ if(['staff','senior','office-1','office1'].some(id=>campusParts[id]?.gone))cannon.reset()
+ if(!officeScene)setupOffice()
+ if(!returnSpot)returnSpot={pos:player.clone(),yaw,pitch,third}
+ let y=BASE,start=clamp(Math.round((returnSpot.pos.y-BASE)/H),0,2)
+ let m=mission={y,nav:mission?.nav||nav18(y),found:0,energy:100,run:false,exhaust:false,dx:0,dz:0,mapAt:-1,grace:3,start}
+ officeScene.visible=true;group.visible=false
+ player.set(0,y+start*H,-44.1);third=false;mouseFree=true;pitch=-.06;yaw=PI/2;walkWeight=0;resetJump()
+ let ids=drawFiles20(m.nav)
+ for(let [i,file] of files18.entries()){
+ file.id=ids[i];file.g.position.copy(m.nav.nodes[file.id]);file.g.visible=true;file.d=Math.floor(i/8)
+ }
+ for(let h of wardens){
+ let i=h.i
+ h.node=m.nav.nearest(V(i?18:-26,y+H*start,i?-22:-44));h.root.position.copy(m.nav.nodes[h.node]);h.next=null;h.path=[];h.replan=0;h.phase=0
+ }
+ let fence=0
+ function gate(x,h,z,width,angle=0){
+ let g=gates18[fence++];g.position.set(x,h,z);g.scale.x=width;g.rotation.y=angle
+ }
+ for(let d=0;d<3;d++){
+ for(let f of [-1,1])gate(34*f,y+H*d,-20.26,3.65)
+ gate(d?5.72:0,y+H*d,-8.23,d?1.75:13.5)
+ }
+ gate(-1.55,y+2*H,-46.46,2.15)
+ gate(-7.88,y+2*H,-12.68,1.48)
+ gate(0,y,-42.82,4.1)
+ for(let i=0;i<gates18.length;i++)gates18[i].visible=i<fence
+ txt('sLeft','追逐');txt('sRight','档案');txt('passBtn','疾跑')
+ txt('playHint',matchMedia('(pointer:coarse)').matches?'左侧摇杆移动 · 右侧滑动转向 · 点疾跑切换':'WASD 移动　Shift 疾跑　两侧连廊换楼　R 重开')
+ say('两栋楼各 3 层 · 靠近黄点收集档案',3.4)
+ drawOffice()
+}
+
+function closeOffice(){
+ officeScene.visible=false;let prev=returnSpot;returnSpot=null;mission=null
+ player.copy(prev.pos);yaw=facing=prev.yaw;pitch=prev.pitch;third=prev.third;walkWeight=0;resetJump()
+ if(document.pointerLockElement)document.exitPointerLock()
+}
+function finishOffice(who){
+ if(document.pointerLockElement)document.exitPointerLock()
+ endSport('双楼 · 档案追逐',who?'你被'+who+'抓住了':'档案收集完成',mission.found+' / '+chaseTotal+' 份　·　用时 '+elapsed.toFixed(1)+' 秒')
+}
+function sight18(p,q){
+ let n=Math.ceil(p.distanceTo(q)/.16)
+ for(let i=1;i<n;i++)if(!clearAt(p.x+(q.x-p.x)*i/n,p.z+(q.z-p.z)*i/n,p.y+(q.y-p.y)*i/n,.046,1.47))return false
+ return true
+}
+function caught20(p){
+ let dx=Math.abs(p.x-player.x),dz=Math.abs(p.z-player.z)
+ if(Math.abs(p.y-player.y)>.88||dx>3.35||dz>3.35)return false
+ // 同一条走廊里迎面交错也算被拦住，门墙仍能阻挡。
+ let lane=z=>z>=-45.98&&z<=-42.84?1:z>=-23.33&&z<=-20.03?2:0
+ let side=a=>Math.abs(a.x)>=32&&a.z>=-45.46&&a.z<=-20.36?Math.sign(a.x):0
+ let cross=lane(p.z)&&lane(p.z)===lane(player.z)&&dx<1.04||
+ side(p)&&side(p)===side(player)&&dz<1.04
+ return (cross||dx*dx+dz*dz<1.53**2)&&sight18(p,player)
+}
+function hunt18(h,dt){
+ let m=mission,nav=m.nav,p=h.root.position
+ h.replan-=dt
+ if(h.replan<=0){
+ let t=player.clone()
+ let stair=(player.z< -46.25&&player.x> -5&&player.x<0)||(player.x> -10.25&&player.x< -7&&player.z< -12.5&&player.z> -19.4)
+ let dist=p.distanceTo(player)
+ if(h.i&&dist>5){
+ let lead=wardens[0].root.position
+ if(lead.distanceTo(p)<8||stair){
+ // 分头巡查另一个区域，不在楼梯口叠在一起。
+ let target=files18.filter(f=>f.g.visible&&f.g.position.distanceTo(lead)>13).sort((a,b)=>a.g.position.distanceTo(p)-b.g.position.distanceTo(p))[0]
+ if(target)t.copy(target.g.position)
+ else t.set(p.x>0?-20:20,p.y,p.z< -33?-22:-44)
+ }else if(Math.abs(p.y-player.y)<1){
+ let corridor=player.z< -33?-44:-22
+ if(Math.abs(player.x)>32){t.z=m.dz>0?-22:-44;t.x=Math.sign(player.x)*33.5}
+ else{
+ let dir=Math.abs(m.dx)>.2?Math.sign(m.dx):Math.sign(player.x-lead.x)||1
+ t.x=clamp(player.x+dir*5.5,-31,31);t.z=corridor
+ }
+ }
+ }
+ h.path=nav.route(h.next??h.node,nav.nearest(t))
+ h.replan=dist<6?.12:h.i?.42:.25
+ }
+ let speed=(h.i?5.06:5.38)+.012*m.found
+ let walk=speed*dt
+ if(elapsed<m.grace)walk=0
+ let moved=false
+ while(walk>.00001){
+ if(h.next===null)h.next=h.path.shift()??null
+ if(h.next===null)break
+ let q=nav.nodes[h.next],d=p.distanceTo(q)
+ if(d>.0001){
+ moved=true
+ let turn=Math.atan2(q.x-p.x,q.z-p.z)-h.root.rotation.y
+ h.root.rotation.y+=Math.atan2(sin(turn),cos(turn))*Math.min(1,dt*15)
+ }
+ if(d>walk){p.lerp(q,walk/d);break}
+ p.copy(q);walk-=d;h.node=h.next;h.next=null
+ }
+ h.phase+=dt*speed*2.78
+ for(let {leg,arm,f} of h.limbs){
+ let a=moved?.63*f*sin(h.phase):0
+ leg.rotation.x=a;arm.rotation.x=-a-.41;arm.rotation.z=.1*f
+ }
+ h.chest.position.y=.918+Math.abs(sin(h.phase))*.047
+ if(caught20(p))finishOffice(h.name)
+}
+function officeStep(dt){
+ const m=mission
+ let u=+(!!(key.KeyD||key.ArrowRight))-Number(!!(key.KeyA||key.ArrowLeft))+stickXY[0]
+ let v=+(!!(key.KeyW||key.ArrowUp))-Number(!!(key.KeyS||key.ArrowDown))-stickXY[1],len=Math.hypot(u,v)
+ let fast=(key.ShiftLeft||key.ShiftRight||m.run)&&!m.exhaust&&len>.1
+ m.energy=clamp(m.energy+dt*(fast?-18:len>.1?15:20),0,100)
+ if(m.energy===0){m.exhaust=true;m.run=false}
+ if(m.energy>28)m.exhaust=false
+ let speed=(fast?8.24:4.65)/Math.max(1,len)
+ m.dx=(u*cos(yaw)-v*sin(yaw))*speed;m.dz=(-v*cos(yaw)-u*sin(yaw))*speed
+ function move(x,z){
+ if(!inPlay20(x,z))return
+ let y=support(x,z,player.y)
+ if(y<m.y-.01||y>m.y+2*H+.01||y<player.y-.29||!clearAt(x,z,y))return
+ player.set(x,y,z)
+ }
+ move(player.x+m.dx*dt,player.z);move(player.x,player.z+m.dz*dt)
+ walkWeight=Math.min(1,len);step+=dt*speed*walkWeight*1.7
+ for(let h of wardens)if(caught20(h.root.position)){finishOffice(h.name);return}
+ for(let f of files18)if(f.g.visible&&f.g.position.distanceTo(player)<1.19&&sight18(f.g.position,player)){
+ f.g.visible=false;m.found++;m.energy=Math.min(100,m.energy+20)
+ if(m.found===chaseTotal){finishOffice('');return}
+ let left=files18.filter(o=>o.g.visible&&o.d===f.d).length
+ say(left?'已收集档案　'+m.found+' / '+chaseTotal:'本层已集齐 · 去 '+(1+files18.filter(f=>f.g.visible).sort((a,b)=>Math.abs(a.d-f.d)-Math.abs(b.d-f.d))[0].d)+' 楼',1.65)
+ }
+ for(let h of wardens){hunt18(h,dt);if(done)break}
+}
+function drawOffice(){
+ let m=mission,d=Math.round((player.y-m.y)/H),l=d+1
+ for(let [i,f] of files18.entries())if(f.g.visible){
+ f.folder.rotation.y=elapsed*1.57+i;f.folder.position.y=1.17+.106*sin(elapsed*3+i)
+ f.ring.scale.setScalar(.94+.12*sin(elapsed*3+i))
+ }
+ txt('points',m.found+' / '+chaseTotal);txt('clockText',l+' 楼　'+Math.floor(elapsed)+' s')
+ txt('passBtn',m.exhaust?'恢复中':m.run?'走路':'疾跑')
+ $('energy18').style.width=m.energy+'%'
+ let threat=wardens.filter(h=>Math.abs(h.root.position.y-player.y)<1).sort((a,b)=>a.root.position.distanceTo(player)-b.root.position.distanceTo(player))[0]
+ let dist=threat?.root.position.distanceTo(player)??99
+ $('match').classList.toggle('warning18',dist<5)
+ if(elapsed>msgTime)txt('shout',dist<7?threat.name+' 距你 '+dist.toFixed(1)+' 米':'')
+ if(elapsed>=m.mapAt){
+ m.mapAt=elapsed+.075
+ const ctx=$('map18').getContext('2d')
+ ctx.resetTransform();ctx.clearRect(0,0,760,544);ctx.translate(380,591);ctx.scale(10,10)
+ ctx.fillStyle='#41636a'
+ for(let x of [-34,34])ctx.fillRect(x-1.8,-45.9,3.6,25.85)
+ ctx.fillRect(-32,-58,64,15.7);ctx.fillRect(-32,-23.68,64,15.68)
+ for(let s of spaces)if(s.owner.id==='staff'||s.owner.id==='senior'){
+ let staff=s.owner.id==='staff'
+ for(let r of s.rooms)if(r.n===d){
+ let w=r.width||9,h=r.depth||12,z=r.Z
+ ctx.fillStyle=staff?'#1c3a42':'#233f49'
+ ctx.fillRect(r.c-w/2+.17,z-h/2+.18,w-.34,h-.36)
+ let front=staff?z+h/2:-20
+ for(let f of r.offset===0?[0]:[-1,1])ctx.fillRect(r.c+f*(r.offset??3.55)-.69,front-.58,1.38,1.16)
+ }
+ }
+ ctx.fillStyle='#749591';for(let x of [-23,-14,5,14,23])ctx.fillRect(x-.58,-57.72,1.16,1.5)
+ ctx.textAlign='center'
+ for(let [x,z,w] of [[-2.64,-49.5,4.3],[-8.65,-15.8,3.3]]){
+ ctx.fillStyle='#a0d8df';ctx.fillRect(x-w/2,z-3,w,6)
+ ctx.font='bold 3px sans-serif';ctx.fillStyle='#0e3035';ctx.fillText(d===2?'↓':d?'↕':'↑',x,z+.94)
+ }
+ ctx.font='bold 3.25px Microsoft YaHei';ctx.fillStyle='#f0faf7'
+ for(let [name,base,offset] of [['办公楼',-37.4,0],['高三楼',-26,4]]){
+ let left=files18.slice(d*8+offset,d*8+offset+4).filter(f=>f.g.visible).length
+ ctx.fillText(name+'  '+left+'/4',0,base)
+ }
+ ctx.fillStyle='#ffdc7d';ctx.font='bold 3.25px Microsoft YaHei'
+ ctx.fillText([0,1,2].map(k=>(k+1)+'F  '+files18.filter(f=>f.g.visible&&f.d===k).length+'/8').join('   ·   '),0,-31.75)
+ for(let f of files18)if(f.g.visible&&f.d===d){
+ let {x,z}=f.g.position
+ ctx.save();ctx.translate(x,z);ctx.rotate(PI/4);ctx.fillStyle='#ffe16a';ctx.fillRect(-.98,-.98,1.96,1.96);ctx.restore()
+ }
+ for(let h of wardens){
+ let {x,y,z}=h.root.position
+ if(Math.round((y-m.y)/H)!==d)continue
+ ctx.fillStyle=h.i?'#4594ff':'#fa5f57';ctx.beginPath();ctx.arc(x,z,1.95,0,TAU);ctx.fill()
+ ctx.fillStyle='#fff';ctx.font='bold 2.65px sans-serif';ctx.fillText(h.name,x,z+.92)
+ }
+ ctx.save();ctx.translate(player.x,player.z);ctx.rotate(-yaw);ctx.scale(1.37,1.37);ctx.fillStyle='#7affc3';ctx.beginPath();ctx.moveTo(0,-1.85);ctx.lineTo(1.13,1.06);ctx.lineTo(0,.64);ctx.lineTo(-1.13,1.06);ctx.fill();ctx.restore()
+ ctx.resetTransform()
+ }
+ refresh()
+}
+
+function field(){
+ if(air||shot>=0||flyMode||falling||jumping||!$('modal').hidden)return ''
+ if(zoneAt(player.x,player.z,player.y)?.owner.id==='staff')return 'chase'
+ return sportsVenue()
 }
 let lastOffer=''
 function near(t){
@@ -3358,7 +4129,7 @@ function near(t){
  let place=field()||(atDesk?'teacher':greet?'class':'')
  if(place===lastOffer)return
  lastOffer=place;$('invite').hidden=!place
- $('invite').innerHTML=place?'<kbd>E</kbd> '+({teacher:'和小彩老师打招呼',class:'和同学打招呼',football:'课间足球 · 3 对 3',basket:'罚球挑战 · 五次投篮'})[place]:''
+ $('invite').innerHTML=place?'<kbd>E</kbd> '+({chase:'双楼追逐 · 收集档案',teacher:'和小彩老师打招呼',class:'和同学打招呼',football:'课间足球 · 3 对 3',basket:'罚球挑战 · 五次投篮',race:'田径场 · 400 米',ping:'乒乓球 · 五分赛',bad:'羽毛球 · 五分赛'})[place]:''
 }
 function say(msg,t=1.15){txt('shout',msg);msgTime=elapsed+t}
 function start(){
@@ -3369,33 +4140,39 @@ function start(){
  return
  }
  hiddenHud=$('hud').hidden;freeLook=mouseFree
- if(document.pointerLockElement)document.exitPointerLock()
+ if(which!=='chase'&&document.pointerLockElement)document.exitPointerLock()
  if(cannon.enabled)cannon.toggle()
  active=which;zoneZ=-60-21*clamp(Math.round((-player.z-60)/21),0,6)
  $('hud').hidden=true;$('match').hidden=false;$('invite').hidden=true;lastOffer=''
  $('toast').classList.remove('show');drag=null;upTap=0;joy=[0,0]
  body.visible=avatarShadow.visible=teacher.root.visible=pupil.root.visible=false;personalLamp.intensity=0
- for(let s of sets)s.inst.visible=false
+ for(let s of sets)s.inst.visible=rally()&&s.court===(active==='bad'?1:0)
  group.visible=true;restart()
 }
 function restart(){
  resetPad()
  let foot=active==='football'
  key={};stickXY=[0,0];done=false;paused=false;lastTime=performance.now();elapsed=0;points=[0,0];tries=hoops=0;charge=shotData=null
- $('match').className=active;$('result').hidden=true
+ $('stepLeft').classList.remove('next');$('kickBtn').classList.remove('next');txt('shout','');msgTime=0
+ $('match').className=active;$('result').hidden=true;$('kickBtn').style.opacity='';txt('passBtn','传球')
+ if(active==='chase'){openOffice();return}
  txt('sLeft',foot?'蓝队':'罚球挑战');txt('sRight',foot?'红队':'命中')
  txt('playHint',foot?'WASD 移动　空格 射门 / 断球　J 传球':'按住空格或投篮键，在绿色区域松开')
  txt('kickBtn',foot?'射门':'按住投篮')
  for(let a of actors){
- a.root.visible=foot||a.index===0;a.root.scale.setScalar(foot?1.51:1);a.kick=0
- for(let j of a.feet.concat(a.hands))j.rotation.set(0,0,0)
+ a.bib.visible=foot;a.root.visible=foot||sprinting()||a.index===0||rally()&&a.index===3;
+ a.hips.position.y=.86;a.hips.rotation.set(0,0,0);a.root.scale.setScalar(foot?1.51:1);a.kick=0
+ for(let j of a.feet.concat(a.hands,a.knees,a.elbows))j.rotation.set(0,0,0)
  }
- marker.visible=socBall.visible=foot;hoopBall.visible=!foot
- if(foot){kickoff(1);say('你是蓝队 8 号　向右进攻 →',3.5)}
+ marker.visible=foot||sprinting();socBall.visible=foot;hoopBall.visible=active==='basket';gear.visible=rally()
+ if(sprinting())beginRace()
+ else if(rally())beginDuel()
+ else if(foot){kickoff(1);say('你是蓝队 8 号　向右进攻 →',3.5)}
  else{readyShot();say('在绿区松开，试试空心球',2.8)}
  renderGame()
 }
 function leave(){
+ if(active==='chase'){closeOffice();$('match').className='';$('kickBtn').style.opacity=''}
  active='';group.visible=false;$('match').hidden=true;$('hud').hidden=hiddenHud;mouseFree=freeLook;key={};joy=[0,0];upTap=0;resetPad()
  mode();pose(performance.now());refresh();locationUpdate();drawMap();near(performance.now())
 }
@@ -3408,13 +4185,13 @@ function finishGame(){
 }
 // 五球罚篮。出手时锁定力度，命中后穿网，下落与反弹分段计算。
 function readyShot(){
- aimValue=[.59,.69,.52,.63,.56][tries];shotData=charge=null
- $('sweet').style.left=(aimValue-.11)*100+'%';$('sweet').style.width='22%';$('needle').style.left='0%'
+ band=.081-tries*.005;aimValue=.45+Math.random()*.34;shotData=charge=null
+ $('sweet').style.left=(aimValue-band)*100+'%';$('sweet').style.width=(band*200)+'%';$('needle').style.left='0%'
 }
-function power(t){let v=(t-charge)/935%2;return v>1?2-v:v}
+function power(t){let v=(t-charge)/(920-tries*24)%2;return v>1?2-v:v}
 function release(){
  if(charge===null||done||shotData)return
- let q=power(performance.now()),error=q-aimValue,hit=Math.abs(error)<=.11
+ let q=power(performance.now()),error=q-aimValue,hit=Math.abs(error)<=band
  $('needle').style.left=100*q+'%'
  shotData={hit,time:elapsed,dx:hit?error*.51:Math.sign(error)*(.56+Math.abs(error)*2.87),scored:false}
  charge=null
@@ -3448,24 +4225,29 @@ function kickoff(team){
  for(let a of actors){
  let [x,z]=starts[a.index]
  if(team<0){if(!a.index)x=-7;if(a.index===3)x=z=0}
- Object.assign(a,{x,z,dx:a.f,dz:0,run:0,kick:0})
+ Object.assign(a,{x,z,dx:a.f,dz:0,run:0,kick:0,recover:0,carrySide:0})
  }
- delay=0;loose=null;aiWait=.89;tackling=0;take(actors[team>0?0:3])
+ delay=0;carrier=null;loose=null;aiWait=.89;tackling=0;take(actors[team>0?0:3])
 }
 function take(a){
+ let old=carrier||loose?.by
+ if(old&&old.f!==a.f){
+ old.recover=1.84;aiWait=1.02
+ a.carrySide=(a.z>13?-1:a.z<-13?1:a.z>old.z?1:-1)
+ a.dx=a.f*.81;a.dz=a.carrySide*.586
+ }else a.carrySide=a.z>0?-1:1
  carrier=a;loose=null;heldFor=0;ballX=a.x+.94*a.dx;ballZ=a.z+.94*a.dz
 }
-function kick(a,pass=false){
- let target
- if(pass){
+function kick(a,pass=false,target=null){
+ if(pass&&!target){
  let options=actors.filter(b=>b!==a&&b.f===a.f)
  let value=b=>(b.x-a.x)*(a.dx*.5+a.f*.5)+(b.z-a.z)*a.dz-.24*gap(a,b)
  target=options.sort((b,c)=>value(c)-value(b))[0]
  }
- let x=target?target.x:36.64*a.f,z=target?target.z:a.index?(Math.random()-.5)*6.6:a.dz*2.46
+ let x=target?clamp(target.x+target.dx*target.run*1.6,-34,34):36.64*a.f,z=target?clamp(target.z+target.dz*target.run*1.6,-20,20):a.index?(Math.random()-.5)*6.6:a.dz*2.46
  let d=Math.hypot(x-ballX,z-ballZ)||1,v=pass?28:a.index?27:37
  if(!pass&&Math.abs(x-a.x)>19)z+=(Math.random()-.5)*Math.min(29,(Math.abs(x-a.x)-19)*1.29)
- loose={x:ballX,z:ballZ,vx:(x-ballX)*v/d,vz:(z-ballZ)*v/d,age:0,by:a,pass,duration:d/v}
+ loose={x:ballX,z:ballZ,vx:(x-ballX)*v/d,vz:(z-ballZ)*v/d,age:0,by:a,pass,target,duration:d/v}
  a.kick=.29;carrier=null
  if(!a.index)say(pass?'传球':'射门！',.69)
 }
@@ -3475,7 +4257,7 @@ function action(pass){
  if(carrier===me)kick(me,pass)
  else if(!pass&&tackling<=0){
  tackling=.48;me.kick=.24
- if(carrier?.f===-1&&gap(me,carrier)<3.16){
+ if(carrier?.f===-1&&gap(me,carrier)<3.16&&heldFor>.38){
  take(me);aiWait=1.28;say('断球成功！',.78)
  }else if(!carrier&&Math.hypot(me.x-ballX,me.z-ballZ)<3.25){take(me);aiWait=1}
  else if(carrier?.f===1)kick(carrier,true)
@@ -3501,30 +4283,57 @@ function football(dt){
  aiWait-=dt;tackling-=dt;heldFor+=dt
  let me=actors[0],X=Number(!!(key.KeyD||key.ArrowRight))-Number(!!(key.KeyA||key.ArrowLeft))+stickXY[0],Z=Number(!!(key.KeyS||key.ArrowDown))-Number(!!(key.KeyW||key.ArrowUp))+stickXY[1]
  run(me,X,Z,carrier===me?9.5:12,dt)
- let target=carrier||{x:ballX,z:ballZ}
+ let target=carrier||{x:ballX+loose.vx*.15,z:ballZ+loose.vz*.15}
+ for(let a of actors)a.recover-=dt
  for(let f of [1,-1]){
- let team=actors.filter(a=>a.f===f&&a!==me).sort((a,b)=>gap(a,target)-gap(b,target))
+ let team=actors.filter(a=>a.f===f&&a!==me)
+ let pressCost=a=>gap(a,target)+(a.recover>0?60:0)+(loose?.target===a?-7:0)
+ team.sort((a,b)=>pressCost(a)-pressCost(b))
  for(let [i,a] of team.entries()){
- let x,z,v
+ let x,z,v=8.85
  if(carrier===a){
  let range=36-a.x*f
- x=36*f;z=sin(elapsed*1.63+a.index)*Math.min(6,range*.34);v=f===1?7.9:7.4
- if((range<13&&heldFor>.35||range<3)||(f===1&&heldFor>1.3&&gap(a,me)<27&&range>=13)){
- kick(a,range>=13);continue
+ let rivals=actors.filter(b=>b.f!==f).sort((b,c)=>gap(a,b)-gap(a,c)),guard=rivals[0],dist=gap(a,guard)
+ let canPass=actors.filter(b=>b.f===f&&a!==b&&gap(a,b)>5&&gap(a,b)<32)
+ function value(b){
+ let dx=b.x-a.x,dz=b.z-a.z
+ let space=Math.min(...rivals.map(r=>gap(r,b)))
+ let lane=Math.min(...rivals.map(r=>{
+ let k=clamp(((r.x-a.x)*dx+(r.z-a.z)*dz)/(dx*dx+dz*dz),0,1)
+ return Math.hypot(r.x-a.x-k*dx,r.z-a.z-k*dz)
+ }))
+ return f*dx*.56+Math.min(space,10)*.67+(lane<1.95?-22:0)+(b===me?2:0)
  }
+ let mate=canPass.sort((b,c)=>value(c)-value(b))[0]
+ if((range<12.5&&Math.abs(a.z)<8&&heldFor>.34)||range<4){kick(a);continue}
+ if(mate&&heldFor>.36&&value(mate)>2.1&&(dist<4.8||heldFor>1.91||a.recover>0)){kick(a,true,mate);continue}
+ let side=a.carrySide
+ if(dist<6&&Math.abs(a.z-guard.z)>1.1)side=Math.sign(a.z-guard.z)
+ x=a.x+f*7;z=clamp(a.z*.69+(dist<6||heldFor<.77?side*5.7:side*1.64),-15,15)
+ if(range<16)z*=.38
+ v=heldFor<.69?10.3:8.62
  }else if(carrier?.f===f){
- x=i===0?clamp(ballX+f*10,-31,31):clamp(ballX-f*19,-29,29)
- z=(a.index%2?-1:1)*(8+3*sin(elapsed))+.17*ballZ;v=7.5
+ let lane=a.index%3===1?-1:1
+ x=clamp(carrier.x+f*(a.index%3===2&&carrier.x*f>4?-9:9),-31,31)
+ z=clamp(lane*(10+2*sin(elapsed*.94+a.index))+.22*ballZ,-17,17);v=8.5
+ }else if(a.recover>0){
+ x=a.x-f*5;z=clamp(ballZ*.6+(a.index%2?7:-7),-15,15);v=5.8
  }else if(i===0){
- x=target.x;z=target.z;v=f>0?7.83:9.06
- if(carrier&&aiWait<=0&&heldFor>.62&&gap(a,carrier)<1.58){
+ x=target.x+(carrier?carrier.dx*1.37:0);z=target.z+(carrier?carrier.dz*1.37:0)
+ v=carrier?9.47:10.3
+ if(carrier&&aiWait<=0&&heldFor>.69&&gap(a,carrier)<1.76){
+ const front=(a.x-carrier.x)*carrier.dx+(a.z-carrier.z)*carrier.dz
+ if(front>-.28||!carrier.run){
  let stolen=carrier===me
- take(a);aiWait=1.17
+ take(a)
  if(stolen)say('球被断了，追上去！',.86)
+ continue
+ }
  }
  }else{
- x=i===2?-30*f:clamp(ballX-11*f,-29,29)
- z=i===2?clamp(ballZ*.25,-3.8,3.8):ballZ*.64;v=7.72
+ let home=i===2||team.length===2
+ x=home?clamp(-f*22+ballX*.32,-32,32):clamp(ballX-9*f,-30,30)
+ z=home?clamp(ballZ*.36,-5,5):ballZ*.6+(a.index%2?4:-4)
  }
  let d=Math.hypot(x-a.x,z-a.z)
  run(a,x-a.x,z-a.z,Math.min(v,d/dt),dt)
@@ -3550,7 +4359,7 @@ function football(dt){
  let drag=Math.exp(-dt*(b.pass&&b.age>b.duration?.97:.23))
  b.vx*=drag;b.vz*=drag
  for(let a of actors){
- if(a===b.by&&b.age<.42)continue
+ if(a===b.by&&b.age<.52||a.recover>.51&&a!==me)continue
  if(gap(a,b)<(b.pass?1.71:a===me?1.47:1.03)){take(a);aiWait=.82;break}
  }
  }
@@ -3577,7 +4386,9 @@ function showPitch(){
  lens(54,.47);camera.position.set(x,h,-178+z+h*.65);camera.lookAt(x,0,-178+z)
 }
 function renderGame(){
- if(active==='football')showPitch()
+ if(sprinting())showRace()
+ else if(rally())showDuel()
+ else if(active==='football')showPitch()
  else{
  basket();txt('points',String(hoops));txt('clockText','第 '+Math.min(5,tries+1)+' / 5 球')
  lens(Math.max(48,Math.min(79,39/camera.aspect)),.105)
@@ -3587,18 +4398,45 @@ function renderGame(){
 function tick(t){
  if(done||paused){lastTime=t;return}
  let delta=Math.max(0,(t-lastTime)/1000);lastTime=t
- if(active==='football'){
+ if(active==='chase'){
+ let rest=Math.min(delta,.16)
+ while(rest>0&&!done){let dt=Math.min(1/85,rest);elapsed+=dt;officeStep(dt);rest-=dt}
+ if(!done)drawOffice()
+ return
+ }
+ if(sprinting()||rally()){
+ let left=Math.min(1,delta)
+ while(left>0&&!done){let dt=Math.min(.016,left);left-=dt;elapsed+=dt;if(rally())duelStep(dt);else raceStep(dt)}
+ }else if(active==='football'){
  let end=Math.min(60,elapsed+delta)
  while(elapsed<end){let dt=Math.min(1/90,end-elapsed);football(dt);elapsed+=dt}
  if(elapsed>=60)finishGame()
  }else elapsed+=delta
- if(elapsed>msgTime)txt('shout','')
+ if(!sprinting()&&!(rally()&&!duel.pause&&duel.from===1)&&elapsed>msgTime)txt('shout','')
  renderGame()
 }
 function down(k){
  if(k==='Escape')return leave()
  if(k==='KeyR')return restart()
  if(done)return
+ if(active==='chase'){
+ if(k==='KeyJ')mission.run=!mission.run
+ return
+ }
+ if(sprinting()){
+ if(k==='KeyA'||k==='ArrowLeft')stride(-1)
+ if(k==='KeyD'||k==='ArrowRight')stride(1)
+ if(k==='Space'&&race.stamina>5)race.boost=!race.boost
+ return
+ }
+ if(rally()){
+ if(k==='Space')swingDuel()
+ if(k==='KeyW'||k==='ArrowUp')duel.front=true
+ if(k==='KeyS'||k==='ArrowDown')duel.front=false
+ if(k==='KeyA'||k==='ArrowLeft')duel.aim=-1
+ if(k==='KeyD'||k==='ArrowRight')duel.aim=1
+ return
+ }
  if(k==='Space'){
  if(active==='basket'){if(!shotData&&charge===null)charge=performance.now()}
  else action(false)
@@ -3611,6 +4449,9 @@ function blur(){charge=null;resetPad()}
 document.addEventListener('visibilitychange',()=>{if(active){paused=document.hidden;lastTime=performance.now();blur()}})
 $('out').onclick=$('backGame').onclick=leave
 $('again').onclick=restart;$('invite').onclick=start
+for(let [id,k] of [['turbo15','Space'],['front15','KeyW'],['back15','KeyS']])$(id).onpointerdown=e=>{e.preventDefault();down(k)}
+$('stepLeft').onpointerdown=e=>{e.preventDefault();down('KeyA')}
+$('aimRight').onpointerdown=e=>{e.preventDefault();down('KeyD')}
 $('kickBtn').onpointerdown=e=>{e.preventDefault();e.currentTarget.setPointerCapture(e.pointerId);down('Space')}
 $('kickBtn').onpointerup=()=>up('Space')
 $('kickBtn').onpointercancel=blur;$('passBtn').onpointerdown=e=>{e.preventDefault();down('KeyJ')}
@@ -3624,8 +4465,9 @@ pad.onpointermove=e=>{
  stickXY=[x/L,z/L];pad.firstChild.style.transform='translate('+stickXY[0]*32+'px,'+stickXY[1]*32+'px)'
 }
 pad.onlostpointercapture=resetPad
-return {get active(){return active},start,near,init,down,up,blur,tick}
+return {get active(){return active},get looking(){return active==='chase'&&!done},start,near,init,down,up,blur,tick}
 })()
+
 
 
 const icons={sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/>',set:'<path d="M2 17h20M5 21h14M6 14a6 6 0 0 1 12 0M12 2v3M3 6l2 2m14 0 2-2"/>',moon:'<path d="M20 15A9 9 0 0 1 9 3a9.5 9.5 0 1 0 11 12Z"/>',snap:'<path d="M2 7h5l2-3h6l2 3h5v13H2Z"/><circle cx="12" cy="13" r="4"/>',full:'<path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4.5 2.6c-1.5 1-1.5 1.3-1.5 2.6M12 17h.01"/>',map:'<path d="m2 6 7-3 6 3 7-3v15l-7 3-6-3-7 3zM9 3v15m6-12v15"/>',fly:'<path d="m2 11 20-8-8 19-3-8zM11 14 22 3"/>',foot:'<circle cx="14" cy="4" r="2"/><path d="m6 13 2-5 5-1 3 5 4 1M4 21l6-5 3-9m-2 6 5 3 1 6"/>',pin:'<path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/>',close:'<path d="m6 6 12 12M18 6 6 18"/>',arrow:'<path d="m9 6 6 6-6 6"/>',mouse:'<rect x="5" y="2" width="14" height="20" rx="7"/><path d="M12 6v4"/>'}
@@ -3650,7 +4492,7 @@ let stops=[
  ['体育馆',-128.5,39,-128,54,0,.04],
  ['排球场',-119,-221,-116,-212,.14,.06],
  ['老图书馆',0,-80,0,-74,0,.03],
- ['竹林小径',18,-65,3,-65,-PI/2,-.015],
+ ['竹林小径',18,-65,3,bambooZ(3),-PI/2,-.015],
  ['学生公寓',81,-117,81,-111,0,.02],
  ['高一实验楼',-62,30,-62,24,PI,.01],
  ['高二实验楼',62,30,62,24,PI,.01]
@@ -3677,7 +4519,7 @@ let lastMouse=null,lockSince=-Infinity,lockSample=-Infinity
 function releaseLook(){lastMouse=null;drag=null;lockSample=-Infinity}
 function mouseTurn(e){
  const locked=document.pointerLockElement===canvas,t=performance.now()
- if(play.active||shot!==-1||!$('modal').hidden||(!locked&&!mouseFree)){lastMouse=null;return}
+ if((play.active&&!play.looking)||shot!==-1||!$('modal').hidden||(!locked&&!mouseFree)){lastMouse=null;return}
  if(!locked){
  if(e.target!==canvas){lastMouse=null;return}
  const prev=lastMouse
@@ -3715,7 +4557,7 @@ function warp(x,y,z,a,b){
 function jump(i,quiet=false){$('toast').classList.remove('show');let [n,x,z,X,Z,a,b]=stops[i];current=i;discover(i,quiet);warp(X,support(X,Z,.158),Z,a,b)}
 function toRoom(i,n){
  let x=i===0?-62:62
- discover(i===0?9:10);warp(x+12.92,BASE+H*n,-5.99,PI/2,-.021)
+ discover(i===0?9:10);warp(x+(i===0?11.15:16.25),BASE+H*n,-6.52,PI/2,-.021)
 }
 
 // 校方照片的近似观景角度。只改镜头，返回时保留角色原先的地点与视角。
@@ -3782,13 +4624,14 @@ function locationUpdate(){
  else if(Math.abs(x)<38&&z<-93)n='升旗广场',j=7,d=0
  else if(x>54&&z<-97)n='宿舍区'
  else if(Math.abs(x)<31&&Math.abs(z+65)<6.98)n='竹林小径',j=17,d=0
+ if(Math.hypot(x-83.2,z+40.3)<11)n='一品梅园 · 天鹅池'
  let info=zoneAt(x,z,player.y)
  if(info){
  let t=clamp(Math.round((player.y-BASE)/(info.dy||H)),0,info.n-1)
  j=info.place;d=0
  if(info.kind==='lab')j=x<0?19:20
- let room=info.rooms?.find(a=>a.n===t&&Math.abs(a.c-x)<(a.width||9)/2-.01&&Math.abs(a.Z-z)<5.98)
- let hall=info.owner.id==='senior'&&z>=-20&&x>-10&&x<(t?-4.37:6.9)
+ let room=info.rooms?.find(a=>a.n===t&&Math.abs(a.c-x)<(a.width||9)/2-.01&&Math.abs(a.Z-z)<(a.depth||12)/2-.02)
+ let hall=info.owner.id==='senior'&&z>=-20&&x>-10.4&&x<(t?-4.37:6.9)
  let title=hall?(x<-6.9?'楼梯间':t?'纵向走廊':'大厅'):info.owner.id==='central'&&t?'活动空间':info.kind==='wash'?(z<13.44?'男卫生间':z>16.56?'女卫生间':'直饮水'):info.kind==='library'&&t===0&&z>-.9&&Math.abs(x+126)<3.6?'校史馆入口':info.kind==='gym'?(t?'羽毛球馆':'乒乓球馆'):info.kind==='old'?((z< -76?info.archive.find(a=>a.n===t&&Math.abs(a.x-x)<a.w/2)?.name:null)||(t===1?'科技创新':t===2?'航空航天':'阅览区')):room?.room
  n=info.name+(info.n>1?' '+(t+1)+'F':'')+(title?' · '+title:'')
  }
@@ -3811,17 +4654,17 @@ function roomMap(ctx,w,h,info){
  rect(0,-3.5,14,9,'#f1e7d4')
  rect(-6.9,-16.15,.31,7.7,'#81765e')
  rect(-6.9,-9.3,.31,2.6,'#81765e')
- rect(-8.45,-19.89,3.1,.32,'#81765e')
- rect(-8.45,-8.11,3.1,.32,'#81765e')
+ rect(-8.65,-19.89,3.5,.32,'#81765e')
+ rect(-8.65,-8.11,3.5,.32,'#81765e')
  rect(-6.9,-11.45,.41,1.50,'#d8b382')
  }
- for(let {c,Z,room,n,width=9,mid,offset=3.555} of info.rooms){
+ for(let {c,Z,room,n,width=9,mid,offset=3.555,depth=12} of info.rooms){
  if(n!==t)continue
- rect(c,Z,width,12,'#778e86');rect(c,Z,width-.39,11.63,mid?'#f1d498':'#efdbbc')
- for(let j of [-1,1])if(info.kind!=='lab'||Math.abs(c+j*offset-info.x)>=6)rect(c+j*offset,Z+s*6,doorSpan(info.owner.id==='senior'?1.69:1.745)-.121,.72,'#fff9ea')
+ rect(c,Z,width,depth,'#778e86');rect(c,Z,width-.39,depth-.37,mid?'#f1d498':'#efdbbc')
+ for(let j of offset?[-1,1]:[0])rect(c+j*offset,Z+s*depth/2,doorSpan(!offset?1.8:info.owner.id==='senior'||info.count===5?1.69:1.745)-.121,.72,'#fff9ea')
  if(mid)rect(5.717,-8,doorSpan(1.793)-.121,.72,'#fff9ea')
  for(let j of [-1,0,1])rect(c+.35,Z+j*3,Math.min(width-1.7,5.18),1.36,'#bd926a')
- ctx.fillStyle='#26484e';ctx.textAlign='center';ctx.font='bold '+(16/k)+'px Microsoft YaHei';ctx.fillText(room.split(' ')[0],c,Z+s*5+.47,width-.45)
+ ctx.fillStyle='#26484e';ctx.textAlign='center';ctx.font='bold '+(16/k)+'px Microsoft YaHei';ctx.fillText(room.split(' ')[0],c,Z+s*(depth/2-1)+.47,width-.45)
  }
  let x=info.stair,sw=info.stairWidth
  rect(x,info.core+.34,sw,6.2,'#527e81');rect(x,info.core-1.64,sw,2.15,'#a4bebb')
@@ -3852,6 +4695,9 @@ function drawMap(big=false){
  ctx.fill()}
  if(!campusParts['guard'+s].gone)rect(s*21,97,7,5,'#b77860')
  }
+ rect(0,-65,64,13.9,'#729656')
+ for(let f of [-1,1])rect(0,-65+f*5.65,64,.55,'#525954')
+ for(let x=-32;x<32;x+=.56)circle(x,bambooZ(x),1,'#dfd2bb')
  for(let [x,z,r] of woods)circle(x,z,r*.4,'#6d9664')
  for(let [x,z,a,b,r,part] of buildings){if(part?.gone){rect(x,z,a,b,"#c7c6b9",r);continue}rect(x+1,z+2,a,b,'#897061',r);rect(x,z,a,b,'#cd866b',r);rect(x,z,Math.max(.3,a-3),Math.max(.3,b-3),'#da967a',r)}
  for(let f of [-1,1])for(let k=0;k<2;k++)circle(f*(24.9+k*1.8),-97.8-k*14.5,6.6,'#5f8c54')
@@ -3866,7 +4712,7 @@ function drawMap(big=false){
  for(let i=0;i<7;i++)rect(-55,-60-i*21,28,15,'#689a85')
  for(let i=0;i<5;i++)rect(-151+i*16,-221,10,20,'#689a85')
  rect(-55,-213,27,25,'#42998c')
- for(let k=0;k<28;k++)rect(-155-2.55*sin(.16*k),-28+2.72*k,9+1.54*sin(.57*k),2.84,'#68a7b3')
+ ctx.fillStyle='#4b9eaa';ctx.beginPath();ctx.ellipse(83.2,-40.3,5.75,9.6,0,0,TAU);ctx.fill()
  if(big){
  ctx.save();ctx.resetTransform();ctx.fillStyle='#294d42';ctx.font='bold 19px Microsoft YaHei';ctx.fillText('↓ 北 · 解放东路',31,h-28);ctx.restore()
  }
@@ -3900,9 +4746,9 @@ $('over').onclick=overview;$('fly').onclick=fly;$('camera').onclick=viewSwitch
  $('room').onclick=()=>toRoom(Number($('side').value),Number($('level').value))
  $('lib').onclick=()=>{jump(4)}
  $('arts').onclick=()=>warp(118.13,BASE+H,28.1,-.08,-.044)
- $('steps').onclick=()=>{let i=Number($('side').value);discover(i===0?9:10);warp((i?62:-62)-1.555,BASE,5.92,0,.19)}
- $('pc').onclick=()=>warp(83.74,BASE+4*H,27.38,1.93,-.091)
- $('pc2').onclick=()=>warp(74.8,BASE+4*H,27.38,1.93,-.091)
+ $('steps').onclick=()=>{let i=Number($('side').value);discover(i===0?9:10);warp((i?65.6:-65.6)-1.555,BASE,5.92,0,.19)}
+ $('pc').onclick=()=>warp(83.95,BASE+4*H,27.38,1.93,-.091)
+ $('pc2').onclick=()=>warp(76.75,BASE+4*H,27.38,1.93,-.091)
  $('music').onclick=()=>warp(123.14,BASE,27.55,-1.14,-.061)
  $('gallery9').onclick=()=>warp(120.31,BASE,51.7,-1.743,-.06)
  $('lobby9').onclick=()=>warp(110.79,BASE+H,27,-PI/2,-.015)
@@ -3913,6 +4759,10 @@ $('over').onclick=overview;$('fly').onclick=fly;$('camera').onclick=viewSwitch
  $('history').onclick=()=>warp(-126,BASE,.16,PI,.087)
  $('gymStairs').onclick=()=>warp(-92.67,.059,40.31,PI/2,.265)
  $('badminton').onclick=()=>warp(-130,BASE+5.12,54.21,-.37,-.09)
+ $('chaseGo').onclick=()=>warp(0,BASE,-44.1,PI/2,-.055)
+ $('running14').onclick=()=>warp(-157.3,.059,-99,PI,-.08)
+ $('pond14').onclick=()=>warp(76.38,.059,-40.22,-PI/2,-.18)
+ $('table14').onclick=()=>warp(-125.17,BASE,42.86,PI/2,-.21)
  $('hoops').onclick=()=>warp(-55,.059,-81,-PI/2,.13)
  $('pitchGo').onclick=()=>warp(0,.059,-178,-PI/2,-.03)
  $('tod').onclick=()=>lighting((phase+1)%3)
@@ -3934,7 +4784,7 @@ onkeydown=e=>{
 onkeyup=e=>{key[e.code]=false;if(play.active)play.up(e.code)};canvas.onpointercancel=()=>{drag=null;joyStop()}
 onblur=()=>{releaseLook();if(play.active)play.blur();key={};drag=null;joyStop();joy=[0,0];upTap=0}
 function look(x,y){
- if(shot>=0||play.active||!Number.isFinite(x+y))return
+ if(shot>=0||(play.active&&!play.looking)||!Number.isFinite(x+y))return
  if(air){az-=x*.004;elev=clamp(elev+y*.0035,.24,1.53)}
  else {yaw-=x*.0025;pitch=clamp(pitch-y*.0028,-1.45,1.45)}
 }
@@ -3944,7 +4794,7 @@ function noLock(){
  updateHints();toast('移动鼠标即可转向 · Esc 暂停转向')
 }
 canvas.onpointerdown=e=>{
- if(play.active)return
+ if(play.active&&!play.looking)return
  if(e.pointerType==='mouse'&&e.button===0&&cannon.canUse()&&(mouseFree||document.pointerLockElement))cannon.fire()
  if(shot!==-1||document.pointerLockElement||!$('modal').hidden)return
  if(e.pointerType==='mouse'){
@@ -3957,7 +4807,7 @@ canvas.onpointerdown=e=>{
  if(air){let t=performance.now();if(t-tapTime<300)dist=dist<154?311:dist*.64;tapTime=t}
  canvas.setPointerCapture(e.pointerId)
  let pt=appPt(e),W=rotated?innerHeight:innerWidth
- if(pt.x<W*.5){if(joyId===null)joyStart(e,pt);return}
+ if(!play.looking&&pt.x<W*.5){if(joyId===null)joyStart(e,pt);return}
  if(drag===null)drag={id:e.pointerId,x:e.clientX,y:e.clientY}
 }
 const touchLook=3
@@ -3975,7 +4825,7 @@ document.onmousemove=mouseTurn
 document.onpointerlockchange=()=>{
  releaseLook();lockSince=performance.now()
  let locked=document.pointerLockElement===canvas
- mouseFree=locked||!$('modal').hidden||shot!==-1
+ mouseFree=locked||play.looking||!$('modal').hidden||shot!==-1
  cannon.reticle()
  if(locked&&(!$('modal').hidden||shot!==-1)){document.exitPointerLock();return}
  updateHints()
@@ -4055,7 +4905,7 @@ function loop(t){
  play.tick(t);sky.position.copy(camera.position);prepareView();renderer.render(scene,camera);requestAnimationFrame(loop);return
  }
  if($('modal').hidden){
- play.near(t)
+ swim(t);play.near(t)
  haloTime.value=t*.001;if(shot===-1){walk(dt);pose(t)}refresh()
  if(t-checkTime>155){locationUpdate();if($('mini').offsetWidth)drawMap();checkTime=t}
  let pos=flag.geometry.attributes.position
@@ -4336,5 +5186,7 @@ start().catch(e=>{console.error(e);$('status').innerText=e.message})
 
 
 </script></html>
+
+
 
 
